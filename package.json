@@ -1,0 +1,15 @@
+{
+  "name": "software-testing-hw04",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HW04 - AI-First Web Automation Testing on EShop (23120199 - Huynh Duc Thinh)",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:list": "playwright test --config=tests/playwright.config.ts --list --reporter=list"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}

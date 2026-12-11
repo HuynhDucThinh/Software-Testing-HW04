@@ -1,0 +1,2 @@
+# Preserve exact bytes of Playwright HTML reports (prevent CRLF conversion breaking report integrity)
+reports/** -text
