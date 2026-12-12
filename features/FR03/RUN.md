@@ -33,3 +33,22 @@
 | `FR03-SR-TC04` | Fail | Fail | Fail | `POST /api/forgot-password` trả HTTP `404` khi Email viết IN HOA toàn bộ |
 
 > **Trạng thái:** Chờ sinh viên rà soát ở **Bước 5/7 (Human Review)** và ghi nhận xét vào `features/FR03/review_sv.md`.
+
+## Lượt thử 2 (sau 6 commit sửa `5/7a`–`5/7f`, chỉ chạy Chromium)
+
+- **Thời điểm:** `2026-12-12T19:42:24+07:00` · thư mục nháp `tests/_demo/trial2_fr03/` (không nộp)
+- **Kết quả:** 6 Pass / 9 Fail / 0 Blocked (Lượt thử 1: 2 Pass / 13 Fail).
+- **Lỗi `strict mode violation` đã hết.** 9 TC trước đó gãy ở đầu Bước 2 nay chạy tới oracle.
+
+| TC | Kết quả | Dữ kiện quan sát |
+|---|---|---|
+| EP-TC09 | Pass | `POST /api/reset-password` đã gửi, alert "Mã OTP không đúng hoặc có lỗi xảy ra." (OTP sai thực sự được backend kiểm) |
+| EP-TC16, BV-TC02 | Pass | Không gửi `POST /api/reset-password`; alert "Mật khẩu quá yếu!" do form chặn ở client |
+| EP-TC02, BV-TC03, BV-TC06 | Fail | Mật khẩu đúng đặc tả cũng bị form chặn ở client ("Mật khẩu quá yếu!"), không gửi API |
+| EP-TC01 | Fail | OTP hiển thị 4 chữ số (mong đợi 6) |
+| EP-TC22, EP-TC31 | Fail | Form Bước 2 không có ô Xác nhận mật khẩu |
+| EP-TC29 | Fail | Không có chỉ báo Bước 1/2, 2/2 và không có nút Quay lại đăng nhập trong khung form |
+| EP-TC30 | Fail | Ô Email `type="text"` (không phải `email`) nên request vẫn được gửi (mục 8 của review) |
+| SR-TC04 | Fail | Email viết hoa trả 404 (HW02 Q6: câu hỏi mở, không lập bug) |
+
+**Còn chờ lâu:** EP-TC30, BV-TC03, BV-TC06 vẫn mất ≈ 5.4s do assertion `toHaveAttribute` / `toHaveURL` dùng timeout mặc định 5s (chưa nằm trong phạm vi 5/7d).
