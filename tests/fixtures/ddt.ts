@@ -282,8 +282,41 @@ export class BackendApiClient {
 
   async getProducts() {
     return this.request<
-      Array<{ id: number; name: string; price: number | string; category_id: number }>
+      Array<{
+        id: number;
+        name: string;
+        price: number | string;
+        description?: string;
+        imageUrl?: string;
+        category_id: number;
+      }>
     >('GET', '/api/products');
+  }
+
+  async getProductById(id: number) {
+    return this.request<{
+      id: number;
+      name: string;
+      price: number | string;
+      description: string;
+      imageUrl: string;
+      category_id: number;
+    }>('GET', `/api/products/${id}`);
+  }
+
+  async updateProduct(
+    id: number,
+    payload: {
+      name: string;
+      price: number;
+      description: string;
+      imageUrl: string;
+      category_id: number;
+    }
+  ) {
+    return this.request<{ message?: string; error?: string }>('PUT', `/api/products/${id}`, {
+      body: payload,
+    });
   }
 
   async getMyOrders(token: string) {

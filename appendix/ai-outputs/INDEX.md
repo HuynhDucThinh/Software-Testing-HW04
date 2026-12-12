@@ -18,3 +18,4 @@
 | `2026-12-12T20:29:01+07:00` | `FR14` | `step3` | `FR14/step3/assertions.md` | `6be73adb1e2988f6…` |
 | `2026-12-12T21:01:43+07:00` | `FR08` | `step1` | `FR08/step1/FR08.json` | `2f7975bff0e789cc…` |
 | `2026-12-12T21:01:43+07:00` | `FR08` | `step1` | `FR08/step1/selection.md` | `c29968b712d96627…` |
+| `2026-12-12T21:10:52+07:00` | `FR08` | `step2` | `FR08/step2/shop-checkout.page.ts.txt` | `76381494c8e924cc…` |
