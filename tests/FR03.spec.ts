@@ -91,7 +91,7 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
         { type: 'UI Oracle', description: tc.ui_oracle }
       );
 
-      const fp = new ForgotPasswordPage(page, A.form_container_heading);
+      const fp = new ForgotPasswordPage(page, A.form_container_heading, A.otp_banner_prefix);
       const user = await freshUser(tc.tc_id);
       const emailToType =
         tc.inputs.email_mode === 'fresh_registered'

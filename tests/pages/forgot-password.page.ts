@@ -29,7 +29,7 @@ export class ForgotPasswordPage {
   readonly resetPasswordButton: Locator;
   readonly backToStep1Button: Locator;
 
-  constructor(page: Page, formHeading = 'Quên Mật Khẩu') {
+  constructor(page: Page, formHeading = 'Quên Mật Khẩu', otpBannerPrefix = 'Mã OTP của bạn là:') {
     this.page = page;
     this.heading = page.getByRole('heading', { name: formHeading, exact: true });
     // Exact parent card <div> of <h2>Quên Mật Khẩu</h2> (excludes top navbar)
@@ -41,7 +41,8 @@ export class ForgotPasswordPage {
       .locator('input');
     this.getOtpButton = this.formCard.getByRole('button', { name: 'Lấy mã OTP', exact: true });
 
-    this.otpBanner = this.formCard.locator('form > div').filter({ hasText: 'Mã OTP' });
+    // Chỉ khớp hộp thông báo xanh (tiền tố lấy từ assumptions), không khớp nhãn ô nhập 'Mã OTP (4 số)'
+    this.otpBanner = this.formCard.locator('form > div').filter({ hasText: otpBannerPrefix });
     this.otpInput = this.formCard
       .locator('form > div', { has: page.locator('label', { hasText: /Mã OTP/i }) })
       .locator('input');
