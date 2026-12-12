@@ -1,12 +1,18 @@
 # Bug Report Index — HW04 Automation Testing (`23120199`)
 
 > Repository Issues: https://github.com/HuynhDucThinh/Software-Testing-HW04/issues  
-> Quy ước: AI chỉ trích xuất dữ kiện thất bại và ảnh bằng chứng từ `results.json`; toàn bộ tiêu đề, bước tái hiện, kết quả mong đợi/thực tế, phân tích nguyên nhân gốc và mức độ nghiêm trọng do sinh viên tự viết (`🔒`).
+> Quy ước: Mã lỗi HW04 đánh số liên tiếp `BUG-01..BUG-11` kèm cột đối chiếu trực tiếp sang mã lỗi gốc của báo cáo HW02 (`BUG-001..BUG-013`). Các lỗi hồi quy kế thừa mô tả do chính sinh viên `23120199` đã viết ở HW02; các lỗi phát hiện mới ở HW04 do sinh viên tự viết (`🔒`).
 
-| Bug ID | Feature | Nguồn phát hiện | Test Cases Fail | File chi tiết | Trạng thái SV viết | GitHub Issue |
+| Bug ID (HW04) | Đối chiếu HW02 | Feature | Test Cases Fail | File chi tiết | Trạng thái nội dung | GitHub Issue |
 |---|---|---|---|---|---|---|
-| `BUG-01` | `FR-03` | Hồi quy HW02 (`BUG-001`) | `FR03-EP-TC01`, `FR03-EP-TC02` | [BUG-01.md](./BUG-01.md) | Kế thừa HW02 (SV viết) | [#1](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/1) |
-| `BUG-02` | `FR-03` | Hồi quy HW02 (`BUG-003`) | `FR03-EP-TC29`, `EP-TC30`, `EP-TC31`, `EP-TC22`, `EP-TC02` | [BUG-02.md](./BUG-02.md) | Kế thừa HW02 (SV viết) | [#2](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/2) |
-| `BUG-03` | `FR-03` | **Mới ở HW04 Web UI** | `FR03-BV-TC03`, `FR03-BV-TC06`, `FR03-EP-TC02` | [BUG-03.md](./BUG-03.md) | SV tự viết | [#3](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/3) |
+| `BUG-01` | Hồi quy `BUG-001` | `FR-03` | `FR03-EP-TC01`, `FR03-EP-TC02` | [BUG-01.md](./BUG-01.md) | Kế thừa HW02 (SV viết) | [#1](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/1) |
+| `BUG-02` | Hồi quy `BUG-003` | `FR-03` | `FR03-EP-TC29`, `EP-TC30`, `EP-TC31`, `EP-TC22`, `EP-TC02` | [BUG-02.md](./BUG-02.md) | Kế thừa HW02 (SV viết) | [#2](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/2) |
+| `BUG-03` | **Mới ở HW04 UI** | `FR-03` | `FR03-BV-TC03`, `FR03-BV-TC06`, `FR03-EP-TC02` | [BUG-03.md](./BUG-03.md) | SV tự viết | [#3](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/3) |
+| `BUG-04` | Hồi quy `BUG-009` | `FR-14` | `FR14-EP-TC28` | [BUG-04.md](./BUG-04.md) | Kế thừa HW02 (chờ SV duyệt) | _Chờ mở Issue #4_ |
+| `BUG-05` | Hồi quy `BUG-010` | `FR-14` | `FR14-EP-TC31`, `EP-TC13`, `EP-TC17`, `SR-TC01` | [BUG-05.md](./BUG-05.md) | Kế thừa HW02 (chờ SV duyệt) | _Chờ mở Issue #5_ |
+| `BUG-06` | Hồi quy `BUG-011` | `FR-14` | `FR14-EP-TC23` | [BUG-06.md](./BUG-06.md) | Kế thừa HW02 (chờ SV duyệt) | _Chờ mở Issue #6_ |
+| `BUG-07` | Hồi quy `BUG-013` | `FR-14` | `FR14-EP-TC30`, `FR14-OB-TC01` | [BUG-07.md](./BUG-07.md) | Kế thừa HW02 (chờ SV duyệt) | _Chờ mở Issue #7_ |
 
-> Lưu ý: `FR03-SR-TC04` (Email viết IN HOA ở Bước 1 trả `404`) được xếp là **Câu hỏi mở (`Q6`)** do đặc tả không quy định email có phân biệt hoa/thường hay không — không lập Bug Report.
+> **Lưu ý về các ca Fail thuộc Câu hỏi mở đặc tả (không lập Bug Report):**
+> - `FR03-SR-TC04` (Email viết IN HOA ở Bước 1 trả `404`): **Câu hỏi mở `Q6`** — đặc tả `FR-03` không quy định email phân biệt chữ hoa/thường.
+> - `FR14-BV-TC05` (Tên danh mục dài `256` ký tự): **Câu hỏi mở `Q1/Q8`** — đặc tả `FR-14` không quy định trực tiếp cận trên độ dài tên danh mục (`255` ký tự là giả định tham chiếu từ `FR-15`).
