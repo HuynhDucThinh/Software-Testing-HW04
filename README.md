@@ -25,8 +25,8 @@ _Bảng sinh tự động bởi `python tools/summary.py` từ dữ liệu `repo
 |---|---|
 | Số lượng tính năng (Features) | 3 (`FR-03`, `FR-08`, `FR-14`) |
 | Số Test Cases tự động hóa (Data-Driven) | 30 (`FR-03`: 15, `FR-08`: 0, `FR-14`: 15) |
-| Số lượt chạy trình duyệt chính thức (Browser Runs) | 3 / 9 |
-| Tổng lượt thực thi (Executed / Passed / Failed / Blocked) | 45 / 18 / 27 / 0 |
+| Số lượt chạy trình duyệt chính thức (Browser Runs) | 6 / 9 |
+| Tổng lượt thực thi (Executed / Passed / Failed / Blocked) | 90 / 36 / 54 / 0 |
 | Số commit chạm file test script (`tests/*.spec.ts`) | 10 (yêu cầu ≥ 8) |
 
 | Feature | Browser | Executed | Passed | Failed | Blocked | Report · `Run by` |
@@ -34,6 +34,9 @@ _Bảng sinh tự động bởi `python tools/summary.py` từ dữ liệu `repo
 | `FR03` | `chromium` | 15 | 6 | 9 | 0 | `reports/FR03_chromium_20261212T194811/` · `23120199 · 2026-12-12T19:48:11+07:00` |
 | `FR03` | `firefox` | 15 | 6 | 9 | 0 | `reports/FR03_firefox_20261212T194843/` · `23120199 · 2026-12-12T19:48:43+07:00` |
 | `FR03` | `webkit` | 15 | 6 | 9 | 0 | `reports/FR03_webkit_20261212T195004/` · `23120199 · 2026-12-12T19:50:04+07:00` |
+| `FR14` | `chromium` | 15 | 6 | 9 | 0 | `reports/FR14_chromium_20261212T204241/` · `23120199 · 2026-12-12T20:42:41+07:00` |
+| `FR14` | `firefox` | 15 | 6 | 9 | 0 | `reports/FR14_firefox_20261212T204322/` · `23120199 · 2026-12-12T20:43:22+07:00` |
+| `FR14` | `webkit` | 15 | 6 | 9 | 0 | `reports/FR14_webkit_20261212T204500/` · `23120199 · 2026-12-12T20:45:00+07:00` |
 <!-- SUMMARY:END -->
 
 ---

@@ -33,3 +33,14 @@
 | `FR14-SR-TC01` | Fail | Fail | Fail | `POST=200 \| UI_rows=4 \| DB_rows=4` — Không `trim()` và không chặn trùng tên khác hoa/thường |
 
 > **Trạng thái:** Chờ sinh viên tự rà soát ở **Bước 5/7 (Human Review)** trước khi lập `features/FR14/review_sv.md`.
+
+## Lượt chạy chính thức (Official Runs — Bước 6/7, sau commit `5/7a` `42d03ce`)
+
+- **Thực thi bởi:** Sinh viên trực tiếp trên máy cá nhân (`Run by: 23120199`).
+- **Kết quả chính thức (nhất quán 100% trên cả 3 trình duyệt, 0 Blocked):**
+
+| Trình duyệt | Thư mục HTML Report chính thức | Định danh `Run by` | Pass | Fail | Blocked | Thời gian | Dung lượng |
+|---|---|---|---:|---:|---:|---:|---:|
+| `chromium` | `reports/FR14_chromium_20261212T204241/` | `23120199 · 2026-12-12T20:42:41+07:00` | 6 | 9 | 0 | 23.6s | 1.62 MB |
+| `firefox` | `reports/FR14_firefox_20261212T204322/` | `23120199 · 2026-12-12T20:43:22+07:00` | 6 | 9 | 0 | 71.5s | 1.65 MB |
+| `webkit` | `reports/FR14_webkit_20261212T204500/` | `23120199 · 2026-12-12T20:45:00+07:00` | 6 | 9 | 0 | 47.3s | 3.17 MB |
