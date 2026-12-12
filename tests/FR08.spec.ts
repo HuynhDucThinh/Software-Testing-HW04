@@ -279,13 +279,13 @@ async function ensureCleanSeedProducts(
   }
 }
 
-test.describe(`${DATA.feature} — ${DATA.feature_name} (Data-Driven Suite)`, () => {
+test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
   test.beforeEach(async ({ api, resetDb }) => {
     await ensureCleanSeedProducts(api, resetDb);
   });
 
   for (const tc of DATA.testcases) {
-    test(`${tc.tc_id} [${tc.type}/${tc.technique}] ${tc.title}`, async (
+    test(`${tc.tc_id} ${tc.title}`, async (
       { page, browser, dialogs, api, freshUser },
       testInfo
     ) => {
@@ -344,6 +344,7 @@ test.describe(`${DATA.feature} — ${DATA.feature_name} (Data-Driven Suite)`, ()
             await shop.backHomeButton.click();
             await prodsPromise;
             await shop.navbarCartLink.click();
+            await shop.cartHeading.or(shop.cartEmptyHeading).waitFor({ state: 'visible' });
           });
 
           await expect
@@ -488,12 +489,13 @@ test.describe(`${DATA.feature} — ${DATA.feature_name} (Data-Driven Suite)`, ()
 
           await step(testInfo, 'Trigger inline error message on /checkout form', async () => {
             await shop.couponInput.fill(invalidCode);
-            await expect.soft(shop.couponInput).toHaveValue(invalidCode);
             const couponApi = waitApi(page, 'POST', '/api/apply-coupon');
             await shop.applyCouponButton.click();
             await couponApi;
             await shop.couponErrorParagraph.waitFor({ state: 'visible' });
           });
+
+          await expect.soft(shop.couponInput).toHaveValue(invalidCode);
 
           await expect.soft(shop.couponErrorParagraph).toBeVisible();
           const [errBox, btnBox] = await Promise.all([
@@ -635,9 +637,11 @@ test.describe(`${DATA.feature} — ${DATA.feature_name} (Data-Driven Suite)`, ()
 
           await step(testInfo, 'Click Thoát on Header to clear auth token while on /checkout', async () => {
             await shop.navbarLogoutButton.click();
-            await expect.soft(shop.navbarLogoutButton).toHaveCount(0, {
-              timeout: STATIC_DOM_TIMEOUT,
-            });
+            await shop.navbarLogoutButton.waitFor({ state: 'detached' });
+          });
+
+          await expect.soft(shop.navbarLogoutButton).toHaveCount(0, {
+            timeout: STATIC_DOM_TIMEOUT,
           });
 
           const { postStatus } = await submitCheckoutAndSettle(page, shop, dialogs, testInfo);
@@ -820,6 +824,7 @@ test.describe(`${DATA.feature} — ${DATA.feature_name} (Data-Driven Suite)`, ()
             await shop.backHomeButton.click();
             await prodsPromise;
             await shop.navbarCartLink.click();
+            await shop.cartHeading.or(shop.cartEmptyHeading).waitFor({ state: 'visible' });
           });
 
           const cartRowsAfterFirst = await shop.cartTableRows.count();
@@ -883,6 +888,7 @@ test.describe(`${DATA.feature} — ${DATA.feature_name} (Data-Driven Suite)`, ()
             await shop.backHomeButton.click();
             await prodsPromise;
             await shop.navbarCartLink.click();
+            await shop.cartHeading.or(shop.cartEmptyHeading).waitFor({ state: 'visible' });
           });
 
           await expect

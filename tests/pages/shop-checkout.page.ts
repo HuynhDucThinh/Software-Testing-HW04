@@ -8,13 +8,6 @@ export interface ParsedRgbColor {
   raw: string;
 }
 
-export interface CartRowSnapshot {
-  name: string;
-  priceText: string;
-  quantityText: string;
-  subtotalText: string;
-}
-
 export interface ShopCheckoutPageOptions {
   webBaseUrl: string;
   routeHome: string;
@@ -180,20 +173,6 @@ export class ShopCheckoutPage {
       .locator('div, label')
       .filter({ hasText: kwPattern })
       .locator('input, textarea');
-  }
-
-  async readCartRows(): Promise<CartRowSnapshot[]> {
-    return this.cartTableRows.evaluateAll((rows) =>
-      rows.map((tr) => {
-        const cells = tr.querySelectorAll('td');
-        return {
-          name: (cells[0]?.textContent ?? '').trim(),
-          priceText: (cells[1]?.textContent ?? '').trim(),
-          quantityText: (cells[2]?.textContent ?? '').trim(),
-          subtotalText: (cells[3]?.textContent ?? '').trim(),
-        };
-      })
-    );
   }
 
   async readBackgroundColor(target: Locator): Promise<ParsedRgbColor> {
