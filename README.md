@@ -24,7 +24,7 @@ _Bảng sinh tự động bởi `python tools/summary.py` từ dữ liệu `repo
 | Chỉ số | Giá trị |
 |---|---|
 | Số lượng tính năng (Features) | 3 (`FR-03`, `FR-08`, `FR-14`) |
-| Số Test Cases tự động hóa (Data-Driven) | 15 (`FR-03`: 15, `FR-08`: 0, `FR-14`: 0) |
+| Số Test Cases tự động hóa (Data-Driven) | 30 (`FR-03`: 15, `FR-08`: 0, `FR-14`: 15) |
 | Số lượt chạy trình duyệt chính thức (Browser Runs) | 3 / 9 |
 | Tổng lượt thực thi (Executed / Passed / Failed / Blocked) | 45 / 18 / 27 / 0 |
 | Số commit chạm file test script (`tests/*.spec.ts`) | 8 (yêu cầu ≥ 8) |
