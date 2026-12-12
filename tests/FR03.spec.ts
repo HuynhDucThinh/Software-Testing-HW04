@@ -137,11 +137,12 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
         if (res.ok()) {
           const body = (await res.json()) as { resetToken?: string };
           apiOtp = String(body.resetToken ?? '');
-          await step(testInfo, 'Wait for Step 2 OTP banner', async () => {
-            await expect(fp.otpBanner).toBeVisible();
-          });
+          await expect.soft(fp.otpBanner, 'Banner OTP phải hiện ở Bước 2').toBeVisible();
         }
-        const uiOtp = res.ok() ? await fp.extractDisplayedOtp(A.otp_banner_prefix) : '';
+        const uiOtp =
+          res.ok() && (await fp.otpBanner.count()) > 0
+            ? await fp.extractDisplayedOtp(A.otp_banner_prefix)
+            : '';
         return { status: res.status(), apiOtp, uiOtp };
       };
 
@@ -260,10 +261,16 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
             await fp.getOtpButton.click();
           });
 
-          const v = await fp.readValidationState(fp.emailInput);
           await expect
-            .poll(() => !v.valid || forgotCalls > 0 || dialogs.items.length > 0, { timeout: 4_000 })
+            .poll(
+              async () => {
+                const s = await fp.readValidationState(fp.emailInput);
+                return !s.valid || forgotCalls > 0 || dialogs.items.length > 0;
+              },
+              { timeout: 4_000 }
+            )
             .toBe(true);
+          const v = await fp.readValidationState(fp.emailInput);
           await attachEvidence(page, testInfo, tc.tc_id, 'malformed-email');
 
           expect.soft(v.valid, 'HTML5 validation phải từ chối email thiếu @').toBe(false);
