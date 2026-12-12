@@ -1,14 +1,15 @@
 /**
- * Spec Template — HW04 Playwright DDT Skill (v1)
+ * Spec Template — HW04 Playwright DDT Skill (v2 — updated with FR-03 pilot lessons)
  *
- * Copy to `tests/<FR>.spec.ts` and customize:
- *   1. Replace `TARGET_FEATURE` ('FR03' | 'FR08' | 'FR14') and `FeatureInputs` / `FeatureAssumptions`.
- *   2. Import the real feature Page Object from `./pages/<feature>.page` (no generic `.first()` locators).
- *   3. Keep all test data & assumption strings in `data/<FR>.json` (zero inline test arrays/keywords).
- *   4. Register `waitApi()` BEFORE clicking submit, and await it INSIDE `step()` so network timeouts
- *      convert cleanly to `Blocked` rather than false SUT failures.
- *   5. Include >= 4 distinct assertion patterns via `expect.soft(...)` driven by the TC oracle.
+ * Rules enforced in v2:
+ *   1. Replace `TARGET_FEATURE` ('FR03' | 'FR08' | 'FR14') and import real Page Object from `./pages/`.
+ *   2. Zero inline test data/keywords; pass unique locator prefixes from `DATA.assumptions` (avoid strict mode violation).
+ *   3. Anchor URL checks with `routeRegex()`; use `STATIC_DOM_TIMEOUT` for already-rendered static DOM assertions.
+ *   4. Wait for final UI reaction (dialog/navigation/DOM change) rather than exiting on raw network response arrival.
+ *   5. Never put hard `expect()` inside `step()`; always re-read DOM inside `expect.poll()` callbacks.
+ *   6. Record `"Quan sát thực tế"` annotation on every TC for transparent HTML Report review.
  */
+import type { TestInfo } from '@playwright/test';
 // When copied into `tests/<FR>.spec.ts`, change import paths to `'./fixtures/ddt'` and `'./pages/<feature>.page'`.
 import {
   attachEvidence,
@@ -23,17 +24,32 @@ import { FeaturePageObjectTemplate } from './page-object.template';
 
 type TargetFeature = 'FR03' | 'FR08' | 'FR14';
 const TARGET_FEATURE: TargetFeature = 'FR03'; // <-- Replace with target feature code
+const STATIC_DOM_TIMEOUT = 1_000;
 
 interface FeatureInputs {
   routePath: string;
   inputValue: string;
   expectedOutcome: 'accepted' | 'rejected';
-  expectedUrlPattern: string;
+  expectedRoute: string;
 }
 
 interface FeatureAssumptions {
   rejectionMessageKeyword: string;
   apiEndpointPath: string;
+}
+
+function routeRegex(routePath: string): RegExp {
+  return new RegExp(`^https?://[^/]+${escapeRegExp(routePath)}(?:[?#]|$)`);
+}
+
+function recordObservation(
+  testInfo: TestInfo,
+  obs: { apiStatus?: number | string; dialog?: string; finalUrl: string }
+): void {
+  testInfo.annotations.push({
+    type: 'Quan sát thực tế',
+    description: `API=${obs.apiStatus ?? 'not-called'} | dialog="${obs.dialog ?? '(none)'}" | URL=${obs.finalUrl}`,
+  });
 }
 
 const DATA = loadData<FeatureInputs, FeatureAssumptions>(TARGET_FEATURE);
@@ -52,14 +68,16 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
 
       const featurePage = new FeaturePageObjectTemplate(page);
 
-      // 1. Navigate & assert initial UI state / DOM attributes (Assertion Patterns 1 & 3)
+      // 1. Navigate & assert initial UI state / static DOM attributes (Patterns 1 & 3)
       await step(testInfo, 'Open feature route', async () => {
         await featurePage.goto(tc.inputs.routePath);
       });
       await expect.soft(featurePage.pageHeading).toBeVisible();
-      await expect.soft(featurePage.primaryField).toHaveAttribute('required', '');
+      await expect
+        .soft(featurePage.primaryField)
+        .toHaveAttribute('required', '', { timeout: STATIC_DOM_TIMEOUT });
 
-      // 2. Fill input, verify DOM value, register API waiter BEFORE submit, and await response inside step()
+      // 2. Register API waiter BEFORE submit, fill & click, then wait for final UI reaction
       const fieldValue = tc.inputs.inputValue === '{fresh_email}' ? user.email : tc.inputs.inputValue;
       const pendingResponse = waitApi(page, 'POST', DATA.assumptions.apiEndpointPath);
 
@@ -70,18 +88,29 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
       });
 
       const response = await step(testInfo, 'Await API response', async () => pendingResponse);
+      await expect
+        .poll(
+          () => dialogs.items.length > 0 || routeRegex(tc.inputs.expectedRoute).test(page.url()),
+          { timeout: 6_000, intervals: [50, 100, 200] }
+        )
+        .toBe(true);
 
-      // 3. Capture post-action screenshot AFTER network/UI settles
+      // 3. Post-action evidence screenshot & factual observation annotation
       await attachEvidence(page, testInfo, tc.tc_id, 'submit');
+      recordObservation(testInfo, {
+        apiStatus: response.status(),
+        dialog: dialogs.last()?.message,
+        finalUrl: page.url(),
+      });
 
-      // 4. Oracle-driven assertions across UI URL, dialog/text content, DOM count, and Backend API state
-      const urlRegex = new RegExp(escapeRegExp(tc.inputs.expectedUrlPattern));
-      await expect.soft(page).toHaveURL(urlRegex);
+      // 4. Oracle-driven assertions across URL, dialog/text, DOM count, and Backend API state
+      await expect
+        .soft(page)
+        .toHaveURL(routeRegex(tc.inputs.expectedRoute), { timeout: STATIC_DOM_TIMEOUT });
 
       const afterCategories = await api.getCategories();
       if (tc.inputs.expectedOutcome === 'accepted') {
         expect.soft(response.ok()).toBe(true);
-        expect.soft(dialogs.items.length).toBe(0);
         expect.soft(afterCategories.body.length).toBeGreaterThanOrEqual(beforeCategories.body.length);
       } else {
         expect.soft(response.status()).toBeGreaterThanOrEqual(400);
@@ -91,7 +120,6 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
         } else {
           await expect.soft(featurePage.statusBanner).toContainText(rejectRegex);
         }
-        // Pattern 4 (API before/after state invariance on rejection):
         expect.soft(afterCategories.body).toEqual(beforeCategories.body);
       }
     });

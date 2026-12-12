@@ -3,19 +3,28 @@ name: hw04_playwright_ddt
 description: Quy trình 7 bước chuyển đổi Test Cases thành kịch bản kiểm thử tự động Playwright Data-Driven đa trình duyệt (Chromium / Firefox / WebKit) trên SUT EShop, có khóa toàn vẹn SHA-1 oracle, đóng băng output AI trước khi Human Review, và tự động tổng hợp kết quả 3 trình duyệt.
 ---
 
-# Agent Skill: `hw04_playwright_ddt` (v1)
+# Agent Skill: `hw04_playwright_ddt` (v2)
 
 Skill này đóng gói quy trình tự động hóa kiểm thử giao diện Web theo chuẩn **AI-First có kỷ luật & Human-in-the-Loop** (Bloom-AI G9.2, G9.3, G9.4). Mỗi bước dừng lại để sinh viên kiểm tra và tạo commit riêng.
+
+> **Lịch sử phiên bản:**
+> - **v1 (`2f78d89`):** Khung 7 bước, 4 script (`hw02_tc.py`, `check_data.py`, `freeze.py`, `merge_reports.py`), khóa SHA-1 oracle, template Page Object & Spec.
+> - **v2 (sau pilot `FR-03`):** Bổ sung các luật phòng tránh lỗi đã phát hiện trong review `FR-03` (`5/7a`–`5/7g`): chống `strict mode violation` bằng tiền tố duy nhất từ `assumptions`, chờ phản ứng UI cuối (`alert`/điều hướng) thay vì thoát khi vừa có `response`, neo URL bằng `routeRegex()`, dùng `STATIC_DOM_TIMEOUT = 1_000` cho phần tử tĩnh đã render, bắt buộc ghi annotation `"Quan sát thực tế"`, cấm `expect()` cứng trong `step()`, và đọc lại DOM bên trong callback của `expect.poll()`.
 
 ## 1. Luật bất biến (Guardrails)
 
 1. **Không sửa Oracle để ép test xanh:** Mọi test case từ HW02 (`source: "HW02"`) phải giữ nguyên văn `expected_hw02` và khớp mã băm `expected_sha1` đối chiếu với `appendix/hw02_baseline_tcs.json`. Các test case mở rộng mới (`source: "HW04-NEW"`) phải trích dẫn nguyên văn đặc tả vào `expected_srs` kèm `expected_sha1`.
 2. **Đóng băng Output AI trước khi sửa:** Trước khi sinh viên review hoặc sửa file ở Bước 1, 2, 3, bắt buộc chạy `freeze.py` lưu vào `appendix/ai-outputs/<FR>/step<k>/` (`*.ts` đổi thành `*.ts.txt`, cấm đặt trong `tests/`). Không bao giờ sửa file đã đóng băng.
-3. **Cấm các anti-pattern gây flaky / che lỗi:**
+3. **Cấm các anti-pattern gây flaky / che lỗi (cập nhật v2 từ pilot `FR-03`):**
    - Cấm `test.describe.configure({ mode: 'serial' })` (1 ca Fail chặn các ca sau).
    - Cấm `waitForTimeout()` (chờ cứng), `catch {}` rỗng, `Promise.race` nuốt lỗi.
-   - Bắt buộc đăng ký `waitApi()` (`waitForResponse`) **trước** thao tác click/submit; chỉ đọc API kiểm tra dữ liệu "sau" khi request đã hoàn tất.
-   - Bắt buộc dùng `escapeRegExp()` trước khi khởi tạo `new RegExp(...)` từ chuỗi động.
+   - Bắt buộc đăng ký `waitApi()` (`waitForResponse`) **trước** thao tác click/submit; khi có `alert()`/điều hướng sau API, phải chờ phản ứng UI cuối cùng hoàn tất thay vì thoát ngay lúc response vừa chạm mạng.
+   - Bắt buộc dùng `escapeRegExp()` trước `new RegExp(...)` và dùng `routeRegex()` neo đầu/cuối (`^https?://[^/]+<route>(?:[?#]|$)`) khi kiểm tra URL.
+   - Cấm lọc locator bằng chuỗi con mơ hồ gây `strict mode violation` (phải truyền tiền tố/nhãn duy nhất từ `assumptions`).
+   - Cấm đặt `expect()` cứng bên trong `step()` (lỗi assertion timeout không phải `TimeoutError`, làm gãy sai cơ chế `Blocked`).
+   - Mọi `expect.poll(...)` kiểm tra trạng thái DOM (`validity`, số dòng bảng…) phải **đọc lại DOM bên trong callback**, không chụp biến tĩnh trước vòng lặp.
+   - Dùng `STATIC_DOM_TIMEOUT = 1_000` cho các assertion kiểm phần tử/thuộc tính tĩnh sau khi trang đã render xong để tránh chờ thừa 5s.
+   - Bắt buộc đính kèm annotation `"Quan sát thực tế"` (dữ kiện quan sát, hộp thoại, trạng thái API, URL cuối) vào mỗi TC để minh bạch hóa HTML Report.
 4. **Phân tách lỗi hạ tầng và lỗi SUT:** Chỉ `TimeoutError` hạ tầng mới chuyển sang `Blocked` qua `step()`; lỗi assertion phải báo `Fail` trung thực.
 5. **Vùng khóa cá nhân (`🔒`):** AI không chạy 9 lượt HTML report chính thức thay sinh viên, không gợi ý trước lỗi trong lúc sinh viên tự review Bước 5, không viết mô tả Bug Report / AI Critique / Gap Analysis.
 
