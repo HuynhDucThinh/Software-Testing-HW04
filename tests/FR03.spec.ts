@@ -200,7 +200,7 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
 
           expect.soft(resetRes, 'POST /api/reset-password phải được gửi khi mật khẩu hợp lệ').not.toBeNull();
           expect.soft(dialogs.last()?.message ?? '').toMatch(SUCCESS_DIALOG_RE);
-          await expect.soft(page).toHaveURL(routeRegex(A.route_login));
+          await expect.soft(page).toHaveURL(routeRegex(A.route_login), { timeout: STATIC_DOM_TIMEOUT });
 
           // Backend API State Oracle: OC-OK
           const newLogin = await api.login(user.email, newPwd);
@@ -254,7 +254,9 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
             }
           });
 
-          await expect.soft(fp.emailInput, 'Ô Email phải dùng type="email"').toHaveAttribute('type', 'email');
+          await expect
+            .soft(fp.emailInput, 'Ô Email phải dùng type="email"')
+            .toHaveAttribute('type', 'email', { timeout: STATIC_DOM_TIMEOUT });
           await step(testInfo, 'Fill malformed email and click submit', async () => {
             await fp.emailInput.fill(emailToType);
             await expect.soft(fp.emailInput).toHaveValue(emailToType);
@@ -411,7 +413,7 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
               .soft(resetRes, 'POST /api/reset-password phải được gửi cho mật khẩu hợp lệ')
               .not.toBeNull();
             expect.soft(dialogs.last()?.message ?? '').toMatch(SUCCESS_DIALOG_RE);
-            await expect.soft(page).toHaveURL(routeRegex(A.route_login));
+            await expect.soft(page).toHaveURL(routeRegex(A.route_login), { timeout: STATIC_DOM_TIMEOUT });
             expect.soft(newLogin.status, 'Đăng nhập bằng mật khẩu mới phải trả 200 (OC-OK)').toBe(200);
             expect.soft(oldLogin.status, 'Đăng nhập bằng mật khẩu cũ phải trả 401 (OC-OK)').toBe(401);
           } else {
