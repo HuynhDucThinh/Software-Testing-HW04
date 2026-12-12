@@ -19,3 +19,5 @@
 | `2026-12-12T21:01:43+07:00` | `FR08` | `step1` | `FR08/step1/FR08.json` | `2f7975bff0e789cc…` |
 | `2026-12-12T21:01:43+07:00` | `FR08` | `step1` | `FR08/step1/selection.md` | `c29968b712d96627…` |
 | `2026-12-12T21:10:52+07:00` | `FR08` | `step2` | `FR08/step2/shop-checkout.page.ts.txt` | `76381494c8e924cc…` |
+| `2026-12-12T21:14:09+07:00` | `FR08` | `step3` | `FR08/step3/FR08.spec.ts.txt` | `6712f627aa5964c2…` |
+| `2026-12-12T21:14:09+07:00` | `FR08` | `step3` | `FR08/step3/assertions.md` | `5180ebbdece2e71b…` |
