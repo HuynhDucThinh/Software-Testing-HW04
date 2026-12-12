@@ -1,7 +1,11 @@
 # Bảng Assertion Patterns — `FR-03` (Quên mật khẩu & Đặt lại mật khẩu)
 
-- **Spec:** `tests/FR03.spec.ts` (100% Data-Driven lặp qua `data/FR03.json`, không hardcode mảng dữ liệu inline).
-- **Cơ chế Assertion:** Toàn bộ assertion dùng `expect.soft(...)` để mỗi TC ghi nhận đầy đủ mọi điểm sai lệch trong cùng một lượt chạy.
+- **Spec:** `tests/FR03.spec.ts` (đã cập nhật sau rà soát Bước 5 `5/7a`–`5/7g`, commit `19ecc94`; 100% Data-Driven lặp qua `data/FR03.json`, không hardcode mảng dữ liệu inline).
+- **Cơ chế Assertion & Đồng bộ (sau Bước 5):**
+  - Toàn bộ assertion dùng `expect.soft(...)` để mỗi TC ghi nhận đầy đủ mọi điểm sai lệch trong cùng một lượt chạy.
+  - Kiểm tra URL bằng `routeRegex()` neo đầu/cuối (`^https?://[^/]+<route>(?:[?#]|$)`), tránh khớp nhầm chuỗi con (`5/7c`).
+  - Các assertion phần tử/thuộc tính tĩnh sau khi trang đã render và kiểm tra `toHaveURL` sau khi phản ứng UI đã ổn định dùng `STATIC_DOM_TIMEOUT = 1_000` (`5/7d`, `5/7g`).
+  - Chờ phản ứng cuối cùng ở Bước 2 (`alert()` hoặc điều hướng `/login`) thay vì thoát sớm khi vừa nhận response (`5/7b`), kèm annotation `"Quan sát thực tế"` ghi OTP, trạng thái gọi `POST /api/reset-password`, nội dung `alert()` và URL cuối (`5/7e`).
 - **Số kiểu Assertion sử dụng:** **4 kiểu độc lập** (vượt mức tối thiểu ≥ 3 kiểu của đề bài §6).
 
 ---

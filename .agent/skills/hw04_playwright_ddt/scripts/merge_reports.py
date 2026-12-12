@@ -94,6 +94,8 @@ def normalize_signature(err: str) -> str:
         return "(no error message)"
     s = re.sub(r"http://localhost:\d+", "http://localhost:<port>", err)
     s = re.sub(r"hw04\.[a-z0-9.]*@eshop\.test", "<fresh_email>", s)
+    # Normalize dynamic OTP / token numbers so identical failures across 3 browsers group together
+    s = re.sub(r'(resetToken|OTP)="\d+"', r'\1="<otp>"', s)
     return s[:160]
 
 
