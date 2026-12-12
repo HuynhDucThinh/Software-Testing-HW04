@@ -7,7 +7,7 @@
   - Mỗi TC tạo tài khoản độc lập qua `freshUser()` (`POST /api/register`), hoàn toàn không làm biến đổi đơn hàng của `test@eshop.com` hay ảnh hưởng giữa các TC.
   - Vì `CartContext.jsx` giữ giỏ hàng trong React in-memory state (`useState([])`), sau khi thêm sản phẩm ở Trang chủ (`/`), kịch bản bắt buộc điều hướng bằng thao tác click SPA (link `"Giỏ hàng"` trên Header → nút `"Tiến hành thanh toán"`), **tuyệt đối không gọi `page.goto()` giữa chừng** làm mất state giỏ hàng (trừ các ca chủ đích kiểm tra truy cập trực tiếp `/checkout` khi giỏ rỗng hoặc chưa đăng nhập).
   - Riêng ca `FR08-SR-TC01` (Admin đổi giá sản phẩm `#1` trước lúc checkout) dùng khối `try ... finally` khôi phục lại đúng giá gốc `30,000,000`₫ của sản phẩm `#1` ngay khi ca kết thúc.
-- **Trạng thái duyệt:** `AI đề xuất – chờ SV duyệt`.
+- **Trạng thái duyệt:** `SV đã duyệt` (2026-12-12).
 
 ---
 
