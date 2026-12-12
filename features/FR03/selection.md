@@ -3,7 +3,7 @@
 - **Nguồn đối chiếu:** `appendix/hw02_baseline_tcs.json` (trích từ 45 TC `FR-03` của HW02 — MSSV `23120199`).
 - **Tệp dữ liệu Data-Driven:** `data/FR03.json` (**15 Test Cases**, vượt mức tối thiểu ≥ 12 TC của đề bài).
 - **Cơ chế cô lập dữ liệu:** Mỗi TC tạo một tài khoản độc lập qua `freshUser()` (`POST /api/register`) để các thao tác xin OTP / đặt lại mật khẩu hoàn toàn không làm biến đổi tài khoản `test@eshop.com` hay ảnh hưởng lẫn nhau.
-- **Trạng thái duyệt hiện tại:** `AI suy ra – chờ SV duyệt` (cần sinh viên rà soát và chốt `"SV đã duyệt"` trước khi sang Bước 3 sinh `.spec.ts`).
+- **Trạng thái duyệt:** `SV đã duyệt` (2026-12-12) — sau khi sinh viên yêu cầu sửa N1–N3, N5–N7 so với bản AI đề xuất ban đầu (`appendix/ai-outputs/FR03/step1/`).
 
 ---
 
@@ -11,11 +11,15 @@
 
 | Phân loại | Số lượng | Danh sách mã TC |
 |---|---:|---|
-| **Positive** | 3 | `FR03-EP-TC01`, `FR03-EP-TC02`, `FR03-EP-TC29` |
-| **Negative** | 8 | `FR03-EP-TC04`, `FR03-EP-TC05`, `FR03-EP-TC30`, `FR03-EP-TC31`, `FR03-EP-TC22`, `FR03-EP-TC09`, `FR03-EP-TC10`, `FR03-EP-TC16` |
+| **Positive** | 4 | `FR03-EP-TC01`, `FR03-EP-TC02`, `FR03-EP-TC29`, `FR03-EP-TC31` |
+| **Negative** | 7 | `FR03-EP-TC04`, `FR03-EP-TC05`, `FR03-EP-TC30`, `FR03-EP-TC22`, `FR03-EP-TC09`, `FR03-EP-TC10`, `FR03-EP-TC16` |
 | **Boundary (BVA)** | 3 | `FR03-BV-TC02` (7 ký tự — `LB-1`), `FR03-BV-TC03` (8 ký tự — `LB`), `FR03-BV-TC06` (128 ký tự — `UB`) |
 | **Edge (EG)** | 1 | `FR03-SR-TC04` (Email viết IN HOA ở Bước 1) |
-| **Tổng cộng** | **15** | **7 ca từng Pass ở HW02 + 8 ca từng Fail ở HW02** |
+| **Tổng cộng** | **15** | **6 ca từng Pass ở HW02 + 9 ca từng Fail ở HW02** |
+
+> Quy ước phân loại: dữ liệu vào thuộc lớp hợp lệ → **Positive**; có ít nhất một giá trị thuộc lớp không hợp lệ → **Negative**; điểm biên BVA → **Boundary**; ca đoán lỗi từ thói quen người dùng → **Edge**. Các ca kiểm tra thuộc tính giao diện (EP-TC29, EP-TC31) dùng dữ liệu hợp lệ nên xếp Positive.
+>
+> Mã bug `BUG-003` của EP-TC02/22/29/30/31 lấy theo HW02 Main_Report mục 3.3 (bảng 3.1 của HW02 chỉ ghi "Lỗi UI").
 
 ---
 
@@ -24,20 +28,20 @@
 | # | Mã TC (`tc_id`) | Loại | Kỹ thuật | KQ HW02 | Bug HW02 | Mô tả & Oracle giao diện Web (`ui_oracle`) | Lý do chọn |
 |---:|---|---|---|---|---|---|---|
 | 1 | `FR03-EP-TC01` | Positive | EP | Fail | `BUG-001` | Bước 1 nhập email hợp lệ → sang Bước 2; mã OTP hiển thị trên banner xanh và response phải khớp **6 chữ số** (`^\d{6}$`). | Kiểm tra quy tắc sinh và hiển thị OTP 6 số ngay tại Bước 1. |
-| 2 | `FR03-EP-TC02` | Positive | EP | Fail | `BUG-001`, `BUG-003` | Luồng UI hợp lệ E2E (`NewPass123!`): chỉ báo `Bước 1 / 2` → `Bước 2 / 2`, OTP 6 số, đủ ô *Xác nhận mật khẩu*, đổi thành công về `/login`, mật khẩu mới đăng nhập `200` / cũ `401`. | Kịch bản E2E cốt lõi kiểm tra trọn luồng giao diện và trạng thái CSDL. |
+| 2 | `FR03-EP-TC02` | Positive | EP | Fail | `BUG-001, BUG-003` | Luồng UI hợp lệ E2E (`NewPass123!`): chỉ báo `Bước 1 / 2` → `Bước 2 / 2`, OTP 6 số, đủ ô *Xác nhận mật khẩu*, đổi thành công về `/login`, mật khẩu mới đăng nhập `200` / cũ `401`. | Kịch bản E2E cốt lõi kiểm tra trọn luồng giao diện và trạng thái CSDL. |
 | 3 | `FR03-EP-TC04` | Negative | EP | Pass | — | Bước 1 để trống ô Email (`""`) → HTML5 `required` chặn submit, không gửi `POST /api/forgot-password`, giữ nguyên Bước 1. | Ca đối chứng Pass cho kiểm tra bắt buộc nhập Email trên trình duyệt. |
 | 4 | `FR03-EP-TC05` | Negative | EP | Pass | — | Bước 1 nhập Email chưa đăng ký (`nobody.unregistered@eshop.com`) → API trả 4xx, UI hiện thông báo lỗi, không chuyển sang Bước 2. | Ca đối chứng Pass khi yêu cầu OTP cho tài khoản không tồn tại. |
-| 5 | `FR03-EP-TC30` | Negative | EP | Fail | `BUG-003` | Ô Email dùng `type="email"`; khi nhập `testeshop.com` trình duyệt kích hoạt HTML5 validation (`validity.valid === false`) và chặn gửi request. | Kiểm tra trực tiếp thuộc tính DOM `type="email"` theo đặc tả. |
-| 6 | `FR03-EP-TC29` | Positive | EP | Fail | `BUG-003` | Hiển thị rõ chỉ báo tiến trình `Bước 1 / 2`, nút/link `Quay lại đăng nhập` ở Bước 1, và chỉ báo `Bước 2 / 2` khi sang Bước 2. | Kiểm tra yêu cầu điều hướng & Step Indicator của đặc tả `FR-03` (dòng 52–53). |
-| 7 | `FR03-EP-TC31` | Negative | EP | Fail | `BUG-003` | Tại Bước 2, cả hai ô *Mật khẩu mới* và *Xác nhận mật khẩu* đều tồn tại trên DOM và có `type="password"`. | Kiểm tra che ký tự mật khẩu và cấu trúc form Bước 2. |
+| 5 | `FR03-EP-TC30` | Negative | EP | Fail | `BUG-003` | Ô Email dùng `type="email"`; khi nhập `testeshop.com` trình duyệt kích hoạt HTML5 validation (`validity.valid === false`) và chặn gửi request. | Kiểm tra thuộc tính DOM `type="email"`. **Giả định:** yêu cầu này lấy từ FR-02 (README dòng 44), phần FR-03 không ghi trực tiếp — kế thừa giả định HW02. |
+| 6 | `FR03-EP-TC29` | Positive | EP | Fail | `BUG-003` | Hiển thị rõ chỉ báo tiến trình `Bước 1 / 2`, nút/link `Quay lại đăng nhập` **bên trong khung form** ở Bước 1 (không tính link "Đăng nhập" trên thanh menu), và chỉ báo `Bước 2 / 2` khi sang Bước 2. | Kiểm tra yêu cầu điều hướng & Step Indicator của đặc tả `FR-03` (dòng 52–53). |
+| 7 | `FR03-EP-TC31` | Positive | EP | Fail | `BUG-003` | Tại Bước 2, cả hai ô *Mật khẩu mới* và *Xác nhận mật khẩu* đều tồn tại trên DOM và có `type="password"`. | Kiểm tra cấu trúc form Bước 2 (ô xác nhận: README dòng 57). **Giả định:** `type="password"` cho cả hai ô kế thừa HW02. |
 | 8 | `FR03-EP-TC22` | Negative | EP | Fail | `BUG-003` | Bước 2 nhập *Mật khẩu mới* (`NewPass123!`) khác *Xác nhận mật khẩu* (`MismatchPass999!`) → báo lỗi không khớp, không đổi mật khẩu (`OC-NO`). | Kiểm tra ràng buộc khớp 2 trường mật khẩu trên giao diện Bước 2. |
-| 9 | `FR03-EP-TC09` | Negative | EP | Pass | — | Bước 2 nhập OTP bị sửa sai chữ số cuối + `NewPass123!` → từ chối đổi mật khẩu, hiện thông báo lỗi, mật khẩu cũ vẫn đăng nhập `200`. | Kiểm tra xác thực OTP sai giá trị kết hợp oracle API bảo toàn mật khẩu cũ. |
+| 9 | `FR03-EP-TC09` | Negative | EP | Pass | — | Bước 2 nhập OTP bị sửa sai chữ số cuối + mật khẩu `New Pass123` → request được gửi, hệ thống từ chối (4xx), hiện thông báo lỗi OTP, mật khẩu cũ vẫn đăng nhập `200`. | Kiểm tra xác thực OTP sai giá trị. **Giả định:** dùng mật khẩu lọt qua kiểm tra phía giao diện để chỉ còn biến OTP; dùng mật khẩu đúng đặc tả thì request bị chặn ở trình duyệt, OTP không được kiểm (Pass giả). |
 | 10 | `FR03-EP-TC10` | Negative | EP | Pass | — | Bước 2 để trống ô OTP (`""`) → HTML5 `required` chặn submit, không gửi `POST /api/reset-password`, mật khẩu cũ vẫn đăng nhập `200`. | Ca đối chứng Pass cho ràng buộc bắt buộc nhập mã OTP. |
 | 11 | `FR03-EP-TC16` | Negative | EP | Fail | `BUG-002` | Bước 2 nhập OTP thật + mật khẩu thiếu chữ hoa (`newpass123!`) → từ chối đổi mật khẩu, báo lỗi, mật khẩu cũ vẫn đăng nhập `200`. | Đại diện kiểm tra quy tắc độ mạnh mật khẩu mới trên giao diện Web. |
 | 12 | `FR03-BV-TC02` | Boundary | BVA | Fail | `BUG-002` | Biên dưới không hợp lệ `LB-1 = 7` ký tự (`Abcde1!`) với OTP thật → từ chối đổi mật khẩu, báo lỗi, mật khẩu cũ vẫn đăng nhập `200`. | Cặp biên sát cận dưới phía từ chối (`7` ký tự) đi đôi với `BV-TC03`. |
 | 13 | `FR03-BV-TC03` | Boundary | BVA | Pass | — | Biên dưới hợp lệ `LB = 8` ký tự (`Abcdef1!`) với OTP thật → đổi thành công về `/login`, mật khẩu mới đăng nhập `200` / cũ `401`. | Cặp biên sát cận dưới phía chấp nhận (`8` ký tự) — kiểm chứng tính đồng nhất giữa regex UI và API. |
 | 14 | `FR03-BV-TC06` | Boundary | BVA | Pass | — | Biên trên hợp lệ `UB = 128` ký tự (`Aa1!` + 124 chữ `a`) với OTP thật → đổi thành công về `/login`, đăng nhập mật khẩu mới `200`. | Kiểm tra khả năng nhận chuỗi biên dài hợp lệ trên ô input Web và hoàn tất đổi mật khẩu. |
-| 15 | `FR03-SR-TC04` | Edge | EG | Fail | — (Q6) | Nhập Email đã đăng ký nhưng viết IN HOA toàn bộ ở Bước 1 → xin OTP và hoàn tất đổi mật khẩu ở Bước 2 thành công. | Edge case thực tế về chuẩn hóa chữ hoa/thường khi người dùng gõ Email trên UI. |
+| 15 | `FR03-SR-TC04` | Edge | EG | Fail | — (Q6) | Nhập Email đã đăng ký nhưng viết IN HOA toàn bộ ở Bước 1 → xin OTP và hoàn tất đổi mật khẩu ở Bước 2 thành công. **Giả định (HW02 Q6):** đặc tả không quy định email phân biệt hoa/thường; nếu Fail chỉ ghi nhận câu hỏi mở, không lập bug. | Edge case thực tế về chuẩn hóa chữ hoa/thường khi người dùng gõ Email trên UI. |
 
 ---
 
@@ -45,8 +49,9 @@
 
 Trong `data/FR03.json`, các chuỗi đối chiếu giao diện không nêu nguyên văn từng chữ trong cột `expected_hw02` được tách riêng vào khối `assumptions`:
 - `route_forgot_password`: `"/forgot-password"`, `route_login`: `"/login"`
-- `step1_IndicatorRegex`: `"Bước\\s*1\\s*/\\s*2"`, `step2_IndicatorRegex`: `"Bước\\s*2\\s*/\\s*2"` (theo ví dụ đặc tả README dòng 52)
-- `back_to_login_text_regex`: `"Quay lại đăng nhập|Đăng nhập"` (theo đặc tả README dòng 53)
+- `form_container_heading`: `"Quên Mật Khẩu"` (phạm vi tìm phần tử của form)
+- `step1_indicator_regex`: `"Bước\\s*1\\s*/\\s*2"`, `step2_indicator_regex`: `"Bước\\s*2\\s*/\\s*2"` (theo ví dụ đặc tả README dòng 52)
+- `back_to_login_text_regex`: `"Quay lại đăng nhập"` (theo đặc tả README dòng 53) — chỉ tìm trong khung form; không tính link "Đăng nhập" trên thanh menu và nút "← Quay lại" (về Bước 1)
 - `otp_banner_prefix`: `"Mã OTP của bạn là:"`
 - `success_dialog_keyword`: `"Đổi mật khẩu thành công"`
 - `error_dialog_keywords`: `["Lỗi", "Mật khẩu quá yếu", "Mã OTP không đúng"]`

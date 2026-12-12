@@ -2,13 +2,15 @@
   "feature": "FR03",
   "feature_name": "Quên mật khẩu & Đặt lại mật khẩu (2 bước)",
   "source_baseline": "appendix/hw02_baseline_tcs.json",
-  "assumptions_status": "AI đề xuất – chờ SV duyệt",
+  "assumptions_status": "SV đã duyệt",
   "assumptions": {
     "route_forgot_password": "/forgot-password",
     "route_login": "/login",
-    "step1_IndicatorRegex": "Bước\\s*1\\s*/\\s*2",
-    "step2_IndicatorRegex": "Bước\\s*2\\s*/\\s*2",
-    "back_to_login_text_regex": "Quay lại đăng nhập|Đăng nhập",
+    "form_container_heading": "Quên Mật Khẩu",
+    "step1_indicator_regex": "Bước\\s*1\\s*/\\s*2",
+    "step2_indicator_regex": "Bước\\s*2\\s*/\\s*2",
+    "back_to_login_text_regex": "Quay lại đăng nhập",
+    "back_to_login_scope_note": "Chỉ tìm trong khung form có tiêu đề 'Quên Mật Khẩu'; KHÔNG tính link 'Đăng nhập' trên thanh menu (App.jsx) và KHÔNG tính nút '← Quay lại' (quay về Bước 1).",
     "otp_banner_prefix": "Mã OTP của bạn là:",
     "success_dialog_keyword": "Đổi mật khẩu thành công",
     "error_dialog_keywords": [
@@ -33,7 +35,7 @@
       "expected_hw02": "200; resetToken khớp ^\\d{6}$",
       "expected_sha1": "0384a190e9998bc19f123c0a6f332eedcdb07d5e",
       "ui_oracle": "POST /api/forgot-password trả 200; chuyển sang giao diện Bước 2; hộp thông báo hiển thị mã OTP gồm đúng 6 chữ số (khớp ^\\d{6}$).",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
       "hw02_bug": "BUG-001",
       "notes": "Kiểm tra điều kiện cốt lõi Bước 1 trên Web UI: sinh và hiển thị mã OTP 6 chữ số (phủ BUG-001)."
@@ -56,10 +58,10 @@
       "expected_hw02": "Có chỉ báo \"Bước 1/2\" rồi \"Bước 2/2\"; form đủ trường; reset thành công (README 36, 51–52)",
       "expected_sha1": "62724e215feda7e348220bf166a3aa5ec11ad013",
       "ui_oracle": "Hiển thị chỉ báo 'Bước 1 / 2' rồi 'Bước 2 / 2'; mã OTP 6 chữ số; form Bước 2 có ô Xác nhận mật khẩu; đặt lại thành công chuyển về '/login'; đăng nhập API với mật khẩu mới trả 200 và mật khẩu cũ trả 401.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
-      "hw02_bug": "BUG-001",
-      "notes": "Luồng Positive End-to-End chuẩn đặc tả bao phủ toàn bộ giao diện Bước 1 -> Bước 2 -> chuyển hướng /login và oracle đổi mật khẩu."
+      "hw02_bug": "BUG-001, BUG-003",
+      "notes": "Luồng Positive End-to-End chuẩn đặc tả bao phủ toàn bộ giao diện Bước 1 -> Bước 2 -> chuyển hướng /login và oracle đổi mật khẩu. Mã bug theo HW02 Main_Report mục 3.3 (bảng 3.1 chỉ ghi 'Lỗi UI')."
     },
     {
       "tc_id": "FR03-EP-TC04",
@@ -77,7 +79,7 @@
       "expected_hw02": "REJ (4xx); không có resetToken",
       "expected_sha1": "73cddf405cc657097ce61345c442451a70e12eb5",
       "ui_oracle": "Trình duyệt chặn submit tại Bước 1 bằng HTML5 required (validationMessage khác rỗng); không gửi POST /api/forgot-password; vẫn ở Bước 1.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Pass",
       "hw02_bug": "",
       "notes": "Ca đối chứng Pass cho ràng buộc bắt buộc nhập Email rỗng ở Bước 1."
@@ -97,7 +99,7 @@
       "expected_hw02": "REJ (4xx); không có resetToken",
       "expected_sha1": "73cddf405cc657097ce61345c442451a70e12eb5",
       "ui_oracle": "POST /api/forgot-password trả mã lỗi 4xx; hiện thông báo lỗi cho người dùng; không chuyển sang Bước 2 và không sinh mã OTP.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Pass",
       "hw02_bug": "",
       "notes": "Ca đối chứng Pass khi nhập địa chỉ Email chưa tồn tại trong hệ thống ở Bước 1."
@@ -118,10 +120,10 @@
       "expected_hw02": "Trình duyệt kích hoạt HTML5 validation, chặn gửi form",
       "expected_sha1": "94ba4b573dbb961ed6509fbce110259004afc074",
       "ui_oracle": "Ô nhập Email có thuộc tính type='email'; khi nhập 'testeshop.com' và bấm lấy OTP, trình duyệt báo không hợp lệ HTML5 (validity.valid === false) và chặn gửi request POST /api/forgot-password.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
-      "hw02_bug": "",
-      "notes": "Kiểm tra trực tiếp thuộc tính DOM type='email' và HTML5 format validation trên form Bước 1 (phủ BUG-003)."
+      "hw02_bug": "BUG-003",
+      "notes": "Kiểm tra trực tiếp thuộc tính DOM type='email' và HTML5 format validation trên form Bước 1 (phủ BUG-003). Mã bug theo HW02 Main_Report mục 3.3 (bảng 3.1 chỉ ghi 'Lỗi UI'). GIẢ ĐỊNH: yêu cầu type='email' lấy từ FR-02 (README dòng 44, form đăng nhập); phần FR-03 không ghi trực tiếp — kế thừa giả định của HW02 EP-TC30."
     },
     {
       "tc_id": "FR03-EP-TC29",
@@ -138,17 +140,17 @@
       "expected_hw02": "Hiển thị rõ chỉ báo \"Bước 2 / 2\" (README 52)",
       "expected_sha1": "5d280bd31ffa1f622f8e2a8a67b627de1dd548c7",
       "ui_oracle": "Bước 1 hiển thị chỉ báo tiến trình 'Bước 1 / 2' và liên kết/nút 'Quay lại đăng nhập'; sau khi lấy OTP sang Bước 2 hiển thị rõ chỉ báo 'Bước 2 / 2'.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
-      "hw02_bug": "",
-      "notes": "Kiểm tra yêu cầu giao diện đặc tả FR-03 dòng 52–53 về Step Indicator 2 bước và điều hướng quay về trang đăng nhập."
+      "hw02_bug": "BUG-003",
+      "notes": "Kiểm tra yêu cầu giao diện đặc tả FR-03 dòng 52–53 về Step Indicator 2 bước và điều hướng quay về trang đăng nhập. Mã bug theo HW02 Main_Report mục 3.3 (bảng 3.1 chỉ ghi 'Lỗi UI')."
     },
     {
       "tc_id": "FR03-EP-TC31",
       "hw02_tc_id": "EP-TC31",
       "source": "HW02",
       "title": "UI: Các ô mật khẩu sử dụng type=\"password\"",
-      "type": "Negative",
+      "type": "Positive",
       "technique": "EP",
       "inputs": {
         "flow": "step2_password_inputs_masking",
@@ -158,10 +160,10 @@
       "expected_hw02": "Cả hai ô đều có `type=\"password\"` (ẩn ký tự)",
       "expected_sha1": "38799e48e66a15bcee7c92fb1d334a099d53b13f",
       "ui_oracle": "Tại Bước 2, cả hai ô 'Mật khẩu mới' và 'Xác nhận mật khẩu' đều hiển thị trên DOM và cùng có thuộc tính type='password'.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
-      "hw02_bug": "",
-      "notes": "Kiểm tra bảo mật che ký tự mật khẩu (type='password') và sự hiện diện của trường Xác nhận mật khẩu ở Bước 2."
+      "hw02_bug": "BUG-003",
+      "notes": "Kiểm tra bảo mật che ký tự mật khẩu (type='password') và sự hiện diện của trường Xác nhận mật khẩu ở Bước 2. Mã bug theo HW02 Main_Report mục 3.3 (bảng 3.1 chỉ ghi 'Lỗi UI'). Căn cứ: ô Xác nhận mật khẩu bắt buộc theo README dòng 57; yêu cầu type='password' cho cả hai ô là GIẢ ĐỊNH kế thừa HW02 EP-TC31."
     },
     {
       "tc_id": "FR03-EP-TC22",
@@ -181,10 +183,10 @@
       "expected_hw02": "Báo lỗi không khớp, không đổi mật khẩu (README 35, 59)",
       "expected_sha1": "583fc3d0a30b855e7aa749bc06619bd7f0ceaf76",
       "ui_oracle": "Form Bước 2 có ô Xác nhận mật khẩu; khi nhập hai mật khẩu khác nhau và bấm Đặt lại mật khẩu, giao diện báo lỗi không khớp, không chuyển sang '/login', và mật khẩu cũ vẫn đăng nhập được (HTTP 200).",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
-      "hw02_bug": "",
-      "notes": "Kiểm tra ràng buộc liên biến giữa Mật khẩu mới và Xác nhận mật khẩu trên UI Bước 2 (README dòng 57, 59)."
+      "hw02_bug": "BUG-003",
+      "notes": "Kiểm tra ràng buộc liên biến giữa Mật khẩu mới và Xác nhận mật khẩu trên UI Bước 2 (README dòng 57, 59). Mã bug theo HW02 Main_Report mục 3.3 (bảng 3.1 chỉ ghi 'Lỗi UI')."
     },
     {
       "tc_id": "FR03-EP-TC09",
@@ -198,17 +200,17 @@
         "email_mode": "fresh_registered",
         "email_value": "{fresh_email}",
         "otp_mode": "tamper_last_digit",
-        "new_password": "NewPass123!",
-        "confirm_password": "NewPass123!",
+        "new_password": "New Pass123",
+        "confirm_password": "New Pass123",
         "expect_accepted": false
       },
       "expected_hw02": "REJ (4xx); OC-NO",
       "expected_sha1": "cd74f4b56c712855a119360b12cdc5da33ccffa7",
-      "ui_oracle": "Từ chối đặt lại mật khẩu khi mã OTP sai giá trị; hiển thị thông báo lỗi; không chuyển về '/login'; đăng nhập bằng mật khẩu cũ vẫn trả HTTP 200.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle": "Với mật khẩu mới vượt qua được kiểm tra phía giao diện, request POST /api/reset-password được gửi kèm OTP sai chữ số cuối; hệ thống từ chối (4xx), hiện thông báo lỗi OTP, không chuyển về '/login'; đăng nhập bằng mật khẩu cũ vẫn trả HTTP 200.",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Pass",
       "hw02_bug": "",
-      "notes": "Kiểm tra xử lý mã OTP sai giá trị ở Bước 2 kết hợp oracle bảo toàn mật khẩu cũ trong CSDL."
+      "notes": "Kiểm tra xử lý OTP sai ở Bước 2. GIẢ ĐỊNH: dùng mật khẩu 'New Pass123' (lọt qua kiểm tra mật khẩu phía giao diện) để chỉ còn biến OTP; nếu dùng mật khẩu đúng đặc tả thì request bị chặn ở trình duyệt, OTP không bao giờ được kiểm (Pass giả). HW02 SR-TC03 cho thấy backend chấp nhận mật khẩu có khoảng trắng."
     },
     {
       "tc_id": "FR03-EP-TC10",
@@ -229,7 +231,7 @@
       "expected_hw02": "REJ (4xx); OC-NO",
       "expected_sha1": "cd74f4b56c712855a119360b12cdc5da33ccffa7",
       "ui_oracle": "Khi để trống ô OTP ở Bước 2 và bấm Đặt lại mật khẩu, HTML5 required chặn submit (không gửi POST /api/reset-password), vẫn ở Bước 2 và mật khẩu cũ vẫn đăng nhập được (HTTP 200).",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Pass",
       "hw02_bug": "",
       "notes": "Ca đối chứng Pass cho ràng buộc bắt buộc nhập mã OTP trên form Bước 2."
@@ -253,7 +255,7 @@
       "expected_hw02": "REJ (4xx); OC-NO",
       "expected_sha1": "cd74f4b56c712855a119360b12cdc5da33ccffa7",
       "ui_oracle": "Từ chối mật khẩu mới thiếu chữ cái in hoa ('newpass123!'); hiển thị thông báo lỗi độ mạnh mật khẩu; không chuyển về '/login'; đăng nhập bằng mật khẩu cũ vẫn trả HTTP 200.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
       "hw02_bug": "BUG-002",
       "notes": "Đại diện nhóm lớp tương đương vi phạm quy tắc độ mạnh mật khẩu mới (thiếu chữ in hoa) trên Web UI."
@@ -277,7 +279,7 @@
       "expected_hw02": "REJ (4xx); OC-NO",
       "expected_sha1": "cd74f4b56c712855a119360b12cdc5da33ccffa7",
       "ui_oracle": "Từ chối mật khẩu mới tại biên dưới không hợp lệ LB-1 = 7 ký tự ('Abcde1!'); hiện thông báo lỗi; không chuyển về '/login'; mật khẩu cũ vẫn đăng nhập được (HTTP 200).",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
       "hw02_bug": "BUG-002",
       "notes": "Phân tích giá trị biên cận dưới không hợp lệ (LB-1 = 7 ký tự) của độ dài mật khẩu mới."
@@ -301,7 +303,7 @@
       "expected_hw02": "2xx; OC-OK",
       "expected_sha1": "00e8806f0410df34964b1dd08319416aa8aee062",
       "ui_oracle": "Chấp nhận mật khẩu mới hợp lệ tại biên dưới LB = 8 ký tự ('Abcdef1!') với OTP thật; thông báo đổi mật khẩu thành công và chuyển về '/login'; đăng nhập mật khẩu mới trả 200, mật khẩu cũ trả 401.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Pass",
       "hw02_bug": "",
       "notes": "Phân tích giá trị biên cận dưới hợp lệ (LB = 8 ký tự) — đồng thời kiểm tra tính nhất quán giữa regex kiểm tra mật khẩu trên Web UI và Backend."
@@ -325,7 +327,7 @@
       "expected_hw02": "2xx; OC-OK",
       "expected_sha1": "00e8806f0410df34964b1dd08319416aa8aee062",
       "ui_oracle": "Chấp nhận mật khẩu mới hợp lệ tại biên trên UB = 128 ký tự với OTP thật; chuyển hướng về '/login'; đăng nhập API bằng mật khẩu mới 128 ký tự trả 200 và mật khẩu cũ trả 401.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Pass",
       "hw02_bug": "",
       "notes": "Phân tích giá trị biên cận trên hợp lệ (UB = 128 ký tự) trên giao diện nhập liệu Web."
@@ -348,11 +350,11 @@
       },
       "expected_hw02": "2xx ở cả hai bước; OC-OK",
       "expected_sha1": "38a632415a4d21fc1e02204a145818cab28efbeb",
-      "ui_oracle": "Nhập địa chỉ Email đã đăng ký nhưng viết IN HOA toàn bộ ở Bước 1 vẫn xin được mã OTP sang Bước 2 và đặt lại mật khẩu thành công (đăng nhập mật khẩu mới trả 200).",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle": "Nhập địa chỉ Email đã đăng ký nhưng viết IN HOA toàn bộ ở Bước 1 vẫn xin được mã OTP sang Bước 2 và đặt lại mật khẩu thành công (đăng nhập mật khẩu mới trả 200). (GIẢ ĐỊNH — HW02 Q6: đặc tả không quy định email phân biệt hoa/thường; nếu Fail thì ghi nhận câu hỏi mở, KHÔNG lập bug.)",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
       "hw02_bug": "",
-      "notes": "Edge case thực tế từ người dùng (gõ Email in hoa trên form Quên mật khẩu) kế thừa từ nhóm ca sinh viên bổ sung ở HW02."
+      "notes": "Edge case thực tế từ người dùng (gõ Email in hoa trên form Quên mật khẩu) kế thừa từ nhóm ca sinh viên bổ sung ở HW02. HW02 xếp ca này vào câu hỏi mở Q6, chưa kết luận bug."
     }
   ]
 }
