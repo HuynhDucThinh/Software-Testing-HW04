@@ -67,18 +67,16 @@ function tamperLastDigit(otp: string): string {
 
 async function waitForStep2Reaction(
   page: Page,
-  getResetResponse: () => Response | null,
   getDialogCount: () => number,
   loginRoute: string
 ): Promise<void> {
+  // alert() và navigate('/login') chỉ xảy ra SAU khi request hoàn tất (hoặc ngay khi client chặn),
+  // nên chờ đúng phản ứng UI cuối cùng thay vì dừng ngay khi vừa có response.
   await expect
-    .poll(
-      () =>
-        getResetResponse() !== null ||
-        getDialogCount() > 0 ||
-        page.url().includes(loginRoute),
-      { timeout: 6_000, intervals: [50, 100, 200] }
-    )
+    .poll(() => getDialogCount() > 0 || page.url().includes(loginRoute), {
+      timeout: 6_000,
+      intervals: [50, 100, 200],
+    })
     .toBe(true);
 }
 
@@ -168,7 +166,7 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
             await fp.fillStep2AndSubmit(apiOtp, newPwd, tc.inputs.confirm_password);
           });
           await step(testInfo, 'Wait for Step 2 reaction (response/dialog/navigation)', async () => {
-            await waitForStep2Reaction(page, () => resetRes, () => dialogs.items.length, A.route_login);
+            await waitForStep2Reaction(page, () => dialogs.items.length, A.route_login);
           });
           await attachEvidence(page, testInfo, tc.tc_id, 'e2e-reset');
 
@@ -301,7 +299,7 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
             await step(testInfo, 'Submit mismatched confirm password', async () => {
               await fp.fillStep2AndSubmit(apiOtp, tc.inputs.new_password ?? '', tc.inputs.confirm_password);
             });
-            await waitForStep2Reaction(page, () => resetRes, () => dialogs.items.length, A.route_login);
+            await waitForStep2Reaction(page, () => dialogs.items.length, A.route_login);
           }
 
           await attachEvidence(page, testInfo, tc.tc_id, 'confirm-mismatch');
@@ -361,7 +359,7 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
             await fp.fillStep2AndSubmit(otpToType, newPwd, tc.inputs.confirm_password);
           });
           await step(testInfo, 'Wait for Step 2 reaction', async () => {
-            await waitForStep2Reaction(page, () => resetRes, () => dialogs.items.length, A.route_login);
+            await waitForStep2Reaction(page, () => dialogs.items.length, A.route_login);
           });
           await attachEvidence(page, testInfo, tc.tc_id, 'step2-submit');
 
@@ -414,7 +412,7 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
             await step(testInfo, 'Complete Step 2 after uppercase email', async () => {
               await fp.fillStep2AndSubmit(apiOtp, newPwd, tc.inputs.confirm_password);
             });
-            await waitForStep2Reaction(page, () => resetRes, () => dialogs.items.length, A.route_login);
+            await waitForStep2Reaction(page, () => dialogs.items.length, A.route_login);
             const newLogin = await api.login(user.email, newPwd);
             expect.soft(newLogin.status).toBe(200);
           }
