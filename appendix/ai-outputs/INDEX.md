@@ -7,3 +7,5 @@
 |---|---|---|---|---|
 | `2026-12-12T16:24:46+07:00` | `FR03` | `step1` | `FR03/step1/FR03.json` | `7597f8a995b8d5e9…` |
 | `2026-12-12T16:24:46+07:00` | `FR03` | `step1` | `FR03/step1/selection.md` | `1c0cb5174152cdbb…` |
+| `2026-12-12T19:13:29+07:00` | `FR03` | `step2` | `FR03/step2/forgot-password.page.ts.txt` | `dc3651e4e9f5c508…` |
+| `2026-12-12T19:13:29+07:00` | `FR03` | `step2` | `FR03/step2/login.page.ts.txt` | `5b93a75a03271b0d…` |
