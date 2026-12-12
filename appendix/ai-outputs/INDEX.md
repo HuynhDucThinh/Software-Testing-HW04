@@ -9,3 +9,5 @@
 | `2026-12-12T16:24:46+07:00` | `FR03` | `step1` | `FR03/step1/selection.md` | `1c0cb5174152cdbb…` |
 | `2026-12-12T19:13:29+07:00` | `FR03` | `step2` | `FR03/step2/forgot-password.page.ts.txt` | `dc3651e4e9f5c508…` |
 | `2026-12-12T19:13:29+07:00` | `FR03` | `step2` | `FR03/step2/login.page.ts.txt` | `5b93a75a03271b0d…` |
+| `2026-12-12T19:14:41+07:00` | `FR03` | `step3` | `FR03/step3/FR03.spec.ts.txt` | `c9dee4581c7f8f6c…` |
+| `2026-12-12T19:14:41+07:00` | `FR03` | `step3` | `FR03/step3/assertions.md` | `6176c8fb39681b84…` |
