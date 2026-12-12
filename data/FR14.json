@@ -2,7 +2,7 @@
   "feature": "FR14",
   "feature_name": "Quản lý Danh mục (Category CRUD – Web Admin)",
   "source_baseline": "appendix/hw02_baseline_tcs.json",
-  "assumptions_status": "AI đề xuất – chờ SV duyệt",
+  "assumptions_status": "SV đã duyệt",
   "assumptions": {
     "admin_base_url": "http://localhost:5174",
     "login_heading": "Admin Login",
@@ -51,7 +51,7 @@
       "expected_hw02": "Danh mục mới xuất hiện trong bảng và CSDL sau khi Thêm; biến mất sau khi bấm Xóa (FR-14)",
       "expected_sha1": "206d3116eea65aa3b1092c3b4a5ac04ae086a5b8",
       "ui_oracle": "Sau khi nhập 'Thiết bị gia dụng thông minh' và bấm 'Thêm mới': bảng UI tăng từ 3 lên 4 dòng, hiển thị đúng tên mới và CSDL có bản ghi mới; sau khi bấm 'Xóa' trên dòng vừa tạo: dòng đó biến mất khỏi bảng UI (về lại 3 dòng gốc) và không còn trong GET /api/categories.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Pass",
       "hw02_bug": "",
       "notes": "Luồng Positive E2E cốt lõi kiểm tra trọn vẹn Thêm -> Xem -> Xóa danh mục hợp lệ trên Web Admin (README FR-14 dòng 188)."
@@ -70,7 +70,7 @@
       "expected_hw02": "Nút Thêm màu xanh dương (`B > R, B > G`); nút Xóa màu đỏ (`R > G, R > B`) (README 245, FR-21)",
       "expected_sha1": "042a891a3f2d93fa090bf281c1a417c25d68b53b",
       "ui_oracle": "Tại tab Quản lý Danh mục, nút 'Thêm mới' hiển thị màu nền xanh dương (kênh màu B > R và B > G) và nút 'Xóa' trên dòng danh mục hiển thị màu nền đỏ (kênh màu R > G và R > B) theo FR-21 (README dòng 245).",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Pass",
       "hw02_bug": "",
       "notes": "Ca đối chứng Pass kiểm tra quy chuẩn phân biệt màu sắc trực quan giữa hành động chính (Thêm) và hành động phá hủy (Xóa)."
@@ -90,7 +90,7 @@
       "expected_hw02": "API lưu chuỗi văn bản (không lỗi 500); UI hiển thị dạng text, không render `<img onerror>` và không chạy `alert(1)`",
       "expected_sha1": "fd465bb5f80acd82a21f7357c5dad6fe85f53cc4",
       "ui_oracle": "Khi nhập chuỗi '<img src=x onerror=alert(1)>' và bấm 'Thêm mới': không phát sinh lỗi 500, không kích hoạt hộp thoại alert('1'), chuỗi được React escape hiển thị an toàn dưới dạng văn bản thuần trên bảng danh mục (SEC-04).",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Pass",
       "hw02_bug": "",
       "notes": "Kiểm tra cơ chế hiển thị an toàn chống Stored XSS trên giao diện bảng danh mục Web Admin."
@@ -110,7 +110,7 @@
       "expected_hw02": "HTTP 2xx; lưu trữ nguyên vẹn 100% chuỗi UTF-8 trong CSDL và hiển thị đúng trên Web Admin",
       "expected_sha1": "4c895cce420b9de05d2423faa9618ea53b6a28f6",
       "ui_oracle": "Nhập chuỗi Unicode tiếng Việt kèm ký tự đặc biệt '& - ()' và Emoji '🍜' rồi bấm 'Thêm mới': lưu nguyên vẹn 100% chuỗi UTF-8 trong GET /api/categories và hiển thị khớp chính xác trên dòng mới của bảng Web Admin.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Pass",
       "hw02_bug": "",
       "notes": "Kiểm tra tương thích bảng mã UTF-8 / Unicode tiếng Việt có dấu và ký tự đặc biệt trên UI & SQLite."
@@ -129,7 +129,7 @@
       "expected_hw02": "Nhãn trường Tên danh mục bắt buộc có ký hiệu `*` (README 252, FR-22)",
       "expected_sha1": "baafed196386781f3bdb3d39835cb7a4a2d49f60",
       "ui_oracle": "Form thêm danh mục phải có phần tử nhãn (<label>) cho trường Tên danh mục bắt buộc kèm ký hiệu dấu '*' hiển thị rõ cho người dùng (README FR-14 dòng 189 & FR-22 dòng 252).",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
       "hw02_bug": "BUG-013",
       "notes": "Kiểm tra quy chuẩn giao diện đánh dấu trường bắt buộc bằng ký hiệu '*' trên form Quản lý Danh mục (phủ BUG-013)."
@@ -149,7 +149,7 @@
       "expected_hw02": "Bị chặn hoặc hiển thị thông báo lỗi; `OC-NO` không tạo danh mục rỗng (FR-14, FR-22)",
       "expected_sha1": "66033c108ba4052c29ccf135931a62e8aab921f4",
       "ui_oracle": "Khi để trống ô 'Tên danh mục mới' ('') và bấm 'Thêm mới': giao diện phải chặn submit hoặc hiển thị thông báo lỗi; tổng số danh mục trên bảng UI và trong GET /api/categories giữ nguyên 3 (không tạo dòng rỗng).",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
       "hw02_bug": "BUG-010",
       "notes": "Kiểm tra trực tiếp ràng buộc 'Tên danh mục là bắt buộc, không được để trống' (README FR-14 dòng 189, phủ BUG-010)."
@@ -169,7 +169,7 @@
       "expected_hw02": "`REJ-DATA` (`400`); `OC-NO` (Q2)",
       "expected_sha1": "ae4fce187d25c49b4c6627c62b275f8708bb89ad",
       "ui_oracle": "Khi nhập chuỗi chỉ gồm 5 khoảng trắng ('     ') và bấm 'Thêm mới': hệ thống từ chối tạo danh mục (báo lỗi hoặc chặn submit); danh sách danh mục trên UI và trong GET /api/categories giữ nguyên 3 bản ghi.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
       "hw02_bug": "BUG-010",
       "notes": "Kiểm tra từ chối tên toàn khoảng trắng trên form UI (GIẢ ĐỊNH Q2 kế thừa HW02 từ quy tắc tên bắt buộc không để trống, phủ BUG-010)."
@@ -189,7 +189,7 @@
       "expected_hw02": "`REJ-DATA` (`400`/`409`); không tạo bản ghi trùng tên thứ hai (Q3)",
       "expected_sha1": "fb380f12110cb590097d72835a497c14ac80dadb",
       "ui_oracle": "Khi nhập tên trùng hệt danh mục đã tồn tại ('Điện thoại') và bấm 'Thêm mới': hệ thống từ chối và báo lỗi trùng tên; số dòng tên 'Điện thoại' trên bảng UI vẫn là 1 và tổng danh mục giữ nguyên 3.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
       "hw02_bug": "BUG-010",
       "notes": "Kiểm tra chống tạo danh mục trùng lặp trên UI Web Admin (GIẢ ĐỊNH Q3 kế thừa HW02, phủ BUG-010)."
@@ -210,7 +210,7 @@
       "expected_hw02": "`REJ-DATA` (`400`/`409`); danh mục `id=1` không bị xóa trái phép gây mồ côi sản phẩm",
       "expected_sha1": "61970d805b6df092c2f18939befd19887213f4f2",
       "ui_oracle": "Khi bấm nút 'Xóa' tại dòng danh mục '#1 Điện thoại' (đang có 2 sản phẩm seed tham chiếu category_id=1): hệ thống phải từ chối xóa và thông báo lỗi ràng buộc; dòng '#1 Điện thoại' vẫn còn trên bảng UI và trong GET /api/categories.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
       "hw02_bug": "BUG-011",
       "notes": "Kiểm tra bảo toàn khóa ngoại giữa Danh mục và Sản phẩm khi thao tác Xóa trên Web Admin (R5/Q5 kế thừa HW02, phủ BUG-011)."
@@ -229,7 +229,7 @@
       "expected_hw02": "Bị chặn truy cập hoặc yêu cầu đăng nhập Admin; không hiển thị giao diện thêm/xóa danh mục (FR-12, SEC-03)",
       "expected_sha1": "3480bfbd1a3128e33358b4aabb4461a90acba6fc",
       "ui_oracle": "Khi truy cập Web Admin (:5174) với JWT token của tài khoản thường (role='user'): hệ thống phải chặn quyền truy cập hoặc buộc quay về màn hình 'Admin Login', tuyệt đối không hiển thị tab Quản lý Danh mục và không cho phép thêm/xóa danh mục (FR-12, SEC-03).",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
       "hw02_bug": "BUG-009",
       "notes": "Kiểm tra kiểm soát truy cập phân quyền RBAC trên giao diện Web Admin và API danh mục (phủ BUG-009)."
@@ -249,7 +249,7 @@
       "expected_hw02": "`OC-ADD-OK(\"A\")`: HTTP 2xx; tạo đúng 1 danh mục `name=\"A\"` (độ dài 1)",
       "expected_sha1": "ea55226438d1e0e7bc76d9ac70e2a0e4cbb0e87f",
       "ui_oracle": "Nhập tên danh mục tại biên dưới hợp lệ LB = 1 ký tự ('A') và bấm 'Thêm mới': thêm thành công, bảng UI tăng lên 4 dòng, xuất hiện dòng 'A' và GET /api/categories có bản ghi name='A'.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Pass",
       "hw02_bug": "",
       "notes": "Phân tích giá trị biên cận dưới hợp lệ (LB = 1 ký tự) của trường Tên danh mục."
@@ -269,7 +269,7 @@
       "expected_hw02": "`OC-ADD-OK('A'×255)`: HTTP 2xx; lưu đủ 255 ký tự không bị cắt cụt (Q1)",
       "expected_sha1": "d1413c70bf55379f5932aefbedd158b1937244ce",
       "ui_oracle": "Nhập tên danh mục tại biên trên hợp lệ UB = 255 ký tự ('A'×255) và bấm 'Thêm mới': lưu đủ 255 ký tự không bị cắt cụt trong GET /api/categories và hiển thị dòng mới trên bảng UI.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Pass",
       "hw02_bug": "",
       "notes": "Phân tích giá trị biên cận trên hợp lệ (UB = 255 ký tự — GIẢ ĐỊNH Q1 kế thừa HW02, đối xứng với BV-TC05)."
@@ -289,7 +289,7 @@
       "expected_hw02": "`REJ-DATA` (`400`); `OC-NO` (theo giả định kỹ thuật Q1/Q8)",
       "expected_sha1": "3d44e447acfc64b398de8d967099ade74210d09a",
       "ui_oracle": "Nhập tên danh mục vượt biên trên UB + 1 = 256 ký tự ('A'×256) và bấm 'Thêm mới': bị chặn bởi giới hạn độ dài hoặc từ chối với thông báo lỗi; không tạo bản ghi 256 ký tự trong CSDL. (GIẢ ĐỊNH Q1/Q8 của HW02: đặc tả FR-14 không nêu trực tiếp cận trên 255; nếu Fail chỉ ghi nhận câu hỏi mở, KHÔNG lập bug.)",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
       "hw02_bug": "",
       "notes": "Phân tích giá trị biên vượt cận trên (UB + 1 = 256 ký tự). HW02 xếp ca này vào câu hỏi mở Q1/Q8, không gán bug."
@@ -308,7 +308,7 @@
       "expected_hw02": "(1) API trả `200 OK` với `[]`; (2) Web Admin hiển thị **Empty State** có icon/hình minh họa và thông báo thân thiện (FR-24)",
       "expected_sha1": "54747d33bdeb666147f65ba4f0ceb4cbde45955e",
       "ui_oracle": "Sau khi bấm 'Xóa' hết toàn bộ các danh mục để danh sách về biên đầu ra LB_out = 0 bản ghi: GET /api/categories trả mảng rỗng [] và khu vực danh mục trên Web Admin phải hiển thị Empty State gồm biểu tượng/hình minh họa (svg/img) kèm thông báo hướng dẫn thân thiện (FR-24 README dòng 269).",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
       "hw02_bug": "BUG-013",
       "notes": "Phân tích biên đầu ra (0 danh mục) kết hợp kiểm tra giao diện Empty State trên Web Admin (phủ BUG-013)."
@@ -328,7 +328,7 @@
       "expected_hw02": "Tự động `trim()` và từ chối trùng tên không phân biệt hoa/thường (`400`/`409`); không lưu khoảng trắng thừa",
       "expected_sha1": "c8ba5df1d1f79a50e6cda7a16a53b00038fec5ef",
       "ui_oracle": "Khi nhập '  điện thoại  ' (có khoảng trắng đầu/cuối và viết thường trùng tên với danh mục seed 'Điện thoại') rồi bấm 'Thêm mới': hệ thống phải chuẩn hóa trim() và từ chối tên trùng không phân biệt hoa/thường, giữ nguyên 3 danh mục gốc.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
       "hw02_bug": "BUG-010",
       "notes": "Edge case thực tế từ thao tác copy-paste của quản trị viên: kiểm tra chuẩn hóa trim() và chống trùng tên khác hoa/thường (phủ BUG-010)."

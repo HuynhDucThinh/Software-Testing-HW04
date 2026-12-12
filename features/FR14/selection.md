@@ -4,7 +4,7 @@
 - **Tệp dữ liệu Data-Driven:** `data/FR14.json` (**15 Test Cases**, vượt mức tối thiểu ≥ 12 TC của đề bài).
 - **Cổng giao diện mục tiêu:** Web Admin `http://localhost:5174` (`frontend-admin/src/App.jsx`).
 - **Cơ chế cô lập dữ liệu:** Trước mỗi TC, fixture đối chiếu `GET /api/categories` với 3 danh mục seed (`#1 Điện thoại`, `#2 Laptop`, `#3 Phụ kiện`): nếu 3 danh mục gốc còn nguyên thì xóa nhanh các danh mục phát sinh `id > 3`; nếu TC trước vừa xóa chạm vào danh mục gốc thì tự động gọi `resetDb()` khôi phục CSDL sạch.
-- **Trạng thái duyệt hiện tại:** `AI suy ra – chờ SV duyệt` (cần sinh viên rà soát và chốt `"SV đã duyệt"` trước khi sang Bước 3 sinh `FR14.spec.ts`).
+- **Trạng thái duyệt:** `SV đã duyệt` (2026-12-12).
 
 ---
 
