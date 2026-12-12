@@ -19,18 +19,15 @@
 ## 2. Test Summary Report
 
 <!-- SUMMARY:BEGIN -->
-_Bảng tổng hợp sẽ được cập nhật tự động từ `results.json` sau các lượt chạy chính thức trên 3 trình duyệt._
+_Bảng sinh tự động bởi `python tools/summary.py` từ dữ liệu `reports/*/results.json` và `git log`._
 
 | Chỉ số | Giá trị |
 |---|---|
 | Số lượng tính năng (Features) | 3 (`FR-03`, `FR-08`, `FR-14`) |
-| Số Test Cases tự động hóa (Data-Driven) | _Chờ thực thi_ (mục tiêu ≥ 12 TC/feature) |
-| Số lượt chạy trình duyệt (Browser Runs) | _0 / 9_ (3 features × 3 browsers) |
-| Tổng lượt thực thi TC (Executed / Passed / Failed) | _Chờ thực thi_ |
-| Số commit chạm file test script (`*.spec.ts`) | _Đang cập nhật_ (yêu cầu ≥ 8) |
-| Số lượng Bugs (GitHub Issues) | _Chờ thực thi_ |
-| Video Demo (Task 2 — ≥ 5 phút, tiếng Việt) | _Chờ cập nhật_ |
-| Video Demo Agent Skill | _Chờ cập nhật_ |
+| Số Test Cases tự động hóa (Data-Driven) | 15 (`FR-03`: 15, `FR-08`: 0, `FR-14`: 0) |
+| Số lượt chạy trình duyệt chính thức (Browser Runs) | 0 / 9 |
+| Tổng lượt thực thi (Executed / Passed / Failed / Blocked) | 0 / 0 / 0 / 0 |
+| Số commit chạm file test script (`tests/*.spec.ts`) | 0 (yêu cầu ≥ 8) |
 <!-- SUMMARY:END -->
 
 ---
