@@ -58,6 +58,11 @@ const ERROR_DIALOG_RE = new RegExp(
   'i'
 );
 
+function routeRegex(routePath: string): RegExp {
+  // Neo đầu (host) và cuối (?query/#hash/hết chuỗi) để '/forgot-password?next=/login' không khớp '/login'
+  return new RegExp(`^https?://[^/]+${escapeRegExp(routePath)}(?:[?#]|$)`);
+}
+
 function tamperLastDigit(otp: string): string {
   if (!otp) return '999999';
   const last = otp[otp.length - 1];
@@ -73,7 +78,7 @@ async function waitForStep2Reaction(
   // alert() và navigate('/login') chỉ xảy ra SAU khi request hoàn tất (hoặc ngay khi client chặn),
   // nên chờ đúng phản ứng UI cuối cùng thay vì dừng ngay khi vừa có response.
   await expect
-    .poll(() => getDialogCount() > 0 || page.url().includes(loginRoute), {
+    .poll(() => getDialogCount() > 0 || routeRegex(loginRoute).test(page.url()), {
       timeout: 6_000,
       intervals: [50, 100, 200],
     })
@@ -104,7 +109,7 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
         await fp.goto(A.route_forgot_password);
       });
       await expect.soft(fp.heading).toBeVisible();
-      await expect.soft(page).toHaveURL(new RegExp(escapeRegExp(A.route_forgot_password)));
+      await expect.soft(page).toHaveURL(routeRegex(A.route_forgot_password));
 
       const requestStep1Otp = async (): Promise<{ status: number; apiOtp: string; uiOtp: string }> => {
         const pendingForgot = waitApi(page, 'POST', '/api/forgot-password');
@@ -172,7 +177,7 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
 
           expect.soft(resetRes, 'POST /api/reset-password phải được gửi khi mật khẩu hợp lệ').not.toBeNull();
           expect.soft(dialogs.last()?.message ?? '').toMatch(SUCCESS_DIALOG_RE);
-          await expect.soft(page).toHaveURL(new RegExp(escapeRegExp(A.route_login)));
+          await expect.soft(page).toHaveURL(routeRegex(A.route_login));
 
           // Backend API State Oracle: OC-OK
           const newLogin = await api.login(user.email, newPwd);
@@ -303,7 +308,7 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
           }
 
           await attachEvidence(page, testInfo, tc.tc_id, 'confirm-mismatch');
-          await expect.soft(page).toHaveURL(new RegExp(escapeRegExp(A.route_forgot_password)));
+          await expect.soft(page).toHaveURL(routeRegex(A.route_forgot_password));
           const oldLogin = await api.login(user.email, user.password);
           expect.soft(oldLogin.status, 'Mật khẩu cũ phải được bảo toàn (OC-NO)').toBe(200);
           break;
@@ -329,7 +334,7 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
           expect.soft(v.valid, 'HTML5 validity.valid của ô OTP phải là false khi để trống').toBe(false);
           expect.soft(v.valueMissing).toBe(true);
           expect.soft(resetCalls, 'Không được gửi POST /api/reset-password khi OTP rỗng').toBe(0);
-          await expect.soft(page).toHaveURL(new RegExp(escapeRegExp(A.route_forgot_password)));
+          await expect.soft(page).toHaveURL(routeRegex(A.route_forgot_password));
           const oldLogin = await api.login(user.email, user.password);
           expect.soft(oldLogin.status, 'Mật khẩu cũ vẫn đăng nhập được (OC-NO)').toBe(200);
           break;
@@ -371,7 +376,7 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
               .soft(resetRes, 'POST /api/reset-password phải được gửi cho mật khẩu hợp lệ')
               .not.toBeNull();
             expect.soft(dialogs.last()?.message ?? '').toMatch(SUCCESS_DIALOG_RE);
-            await expect.soft(page).toHaveURL(new RegExp(escapeRegExp(A.route_login)));
+            await expect.soft(page).toHaveURL(routeRegex(A.route_login));
             expect.soft(newLogin.status, 'Đăng nhập bằng mật khẩu mới phải trả 200 (OC-OK)').toBe(200);
             expect.soft(oldLogin.status, 'Đăng nhập bằng mật khẩu cũ phải trả 401 (OC-OK)').toBe(401);
           } else {
@@ -386,7 +391,7 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
               }
             }
             expect.soft(dialogs.last()?.message ?? '').toMatch(ERROR_DIALOG_RE);
-            await expect.soft(page).toHaveURL(new RegExp(escapeRegExp(A.route_forgot_password)));
+            await expect.soft(page).toHaveURL(routeRegex(A.route_forgot_password));
             expect.soft(oldLogin.status, 'Mật khẩu cũ vẫn đăng nhập được (OC-NO)').toBe(200);
             expect.soft(newLogin.status, 'Mật khẩu mới bị từ chối không được đăng nhập được').toBe(401);
           }
