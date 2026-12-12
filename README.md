@@ -25,9 +25,15 @@ _Bảng sinh tự động bởi `python tools/summary.py` từ dữ liệu `repo
 |---|---|
 | Số lượng tính năng (Features) | 3 (`FR-03`, `FR-08`, `FR-14`) |
 | Số Test Cases tự động hóa (Data-Driven) | 15 (`FR-03`: 15, `FR-08`: 0, `FR-14`: 0) |
-| Số lượt chạy trình duyệt chính thức (Browser Runs) | 0 / 9 |
-| Tổng lượt thực thi (Executed / Passed / Failed / Blocked) | 0 / 0 / 0 / 0 |
+| Số lượt chạy trình duyệt chính thức (Browser Runs) | 3 / 9 |
+| Tổng lượt thực thi (Executed / Passed / Failed / Blocked) | 45 / 18 / 27 / 0 |
 | Số commit chạm file test script (`tests/*.spec.ts`) | 8 (yêu cầu ≥ 8) |
+
+| Feature | Browser | Executed | Passed | Failed | Blocked | Report · `Run by` |
+|---|---|---:|---:|---:|---:|---|
+| `FR03` | `chromium` | 15 | 6 | 9 | 0 | `reports/FR03_chromium_20261212T194811/` · `23120199 · 2026-12-12T19:48:11+07:00` |
+| `FR03` | `firefox` | 15 | 6 | 9 | 0 | `reports/FR03_firefox_20261212T194843/` · `23120199 · 2026-12-12T19:48:43+07:00` |
+| `FR03` | `webkit` | 15 | 6 | 9 | 0 | `reports/FR03_webkit_20261212T195004/` · `23120199 · 2026-12-12T19:50:04+07:00` |
 <!-- SUMMARY:END -->
 
 ---

@@ -52,3 +52,14 @@
 | SR-TC04 | Fail | Email viết hoa trả 404 (HW02 Q6: câu hỏi mở, không lập bug) |
 
 **Còn chờ lâu:** EP-TC30, BV-TC03, BV-TC06 vẫn mất ≈ 5.4s do assertion `toHaveAttribute` / `toHaveURL` dùng timeout mặc định 5s (chưa nằm trong phạm vi 5/7d).
+
+## Lượt chạy chính thức (Official Runs — Bước 6/7, sau commit `5/7g` `19ecc94`)
+
+- **Thực thi bởi:** Sinh viên trực tiếp trên máy cá nhân (`Run by: 23120199`).
+- **Kết quả chính thức (nhất quán 100% trên cả 3 trình duyệt, 0 Blocked):**
+
+| Trình duyệt | Thư mục HTML Report chính thức | Định danh `Run by` | Pass | Fail | Blocked | Thời gian | Dung lượng |
+|---|---|---|---:|---:|---:|---:|---:|
+| `chromium` | `reports/FR03_chromium_20261212T194811/` | `23120199 · 2026-12-12T19:48:11+07:00` | 6 | 9 | 0 | 18.3s | 1.54 MB |
+| `firefox` | `reports/FR03_firefox_20261212T194843/` | `23120199 · 2026-12-12T19:48:43+07:00` | 6 | 9 | 0 | 60.7s | 1.57 MB |
+| `webkit` | `reports/FR03_webkit_20261212T195004/` | `23120199 · 2026-12-12T19:50:04+07:00` | 6 | 9 | 0 | 24.9s | 2.79 MB |
