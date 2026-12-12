@@ -1,0 +1,105 @@
+---
+name: hw04_playwright_ddt
+description: Quy trình 7 bước chuyển đổi Test Cases thành kịch bản kiểm thử tự động Playwright Data-Driven đa trình duyệt (Chromium / Firefox / WebKit) trên SUT EShop, có khóa toàn vẹn SHA-1 oracle, đóng băng output AI trước khi Human Review, và tự động tổng hợp kết quả 3 trình duyệt.
+---
+
+# Agent Skill: `hw04_playwright_ddt` (v1)
+
+Skill này đóng gói quy trình tự động hóa kiểm thử giao diện Web theo chuẩn **AI-First có kỷ luật & Human-in-the-Loop** (Bloom-AI G9.2, G9.3, G9.4). Mỗi bước dừng lại để sinh viên kiểm tra và tạo commit riêng.
+
+## 1. Luật bất biến (Guardrails)
+
+1. **Không sửa Oracle để ép test xanh:** Mọi test case từ HW02 (`source: "HW02"`) phải giữ nguyên văn `expected_hw02` và khớp mã băm `expected_sha1` đối chiếu với `appendix/hw02_baseline_tcs.json`. Các test case mở rộng mới (`source: "HW04-NEW"`) phải trích dẫn nguyên văn đặc tả vào `expected_srs` kèm `expected_sha1`.
+2. **Đóng băng Output AI trước khi sửa:** Trước khi sinh viên review hoặc sửa file ở Bước 1, 2, 3, bắt buộc chạy `freeze.py` lưu vào `appendix/ai-outputs/<FR>/step<k>/` (`*.ts` đổi thành `*.ts.txt`, cấm đặt trong `tests/`). Không bao giờ sửa file đã đóng băng.
+3. **Cấm các anti-pattern gây flaky / che lỗi:**
+   - Cấm `test.describe.configure({ mode: 'serial' })` (1 ca Fail chặn các ca sau).
+   - Cấm `waitForTimeout()` (chờ cứng), `catch {}` rỗng, `Promise.race` nuốt lỗi.
+   - Bắt buộc đăng ký `waitApi()` (`waitForResponse`) **trước** thao tác click/submit; chỉ đọc API kiểm tra dữ liệu "sau" khi request đã hoàn tất.
+   - Bắt buộc dùng `escapeRegExp()` trước khi khởi tạo `new RegExp(...)` từ chuỗi động.
+4. **Phân tách lỗi hạ tầng và lỗi SUT:** Chỉ `TimeoutError` hạ tầng mới chuyển sang `Blocked` qua `step()`; lỗi assertion phải báo `Fail` trung thực.
+5. **Vùng khóa cá nhân (`🔒`):** AI không chạy 9 lượt HTML report chính thức thay sinh viên, không gợi ý trước lỗi trong lúc sinh viên tự review Bước 5, không viết mô tả Bug Report / AI Critique / Gap Analysis.
+
+---
+
+## 2. Quy trình 7 bước trên mỗi Feature (`FR03`, `FR08`, `FR14`)
+
+### Bước 1/7 — Chọn ≥ 12 Test Cases (mục tiêu 15 TC) & Tạo `data/<FR>.json`
+1. Xem danh sách TC gốc từ baseline HW02:
+   ```powershell
+   python .agent/skills/hw04_playwright_ddt/scripts/hw02_tc.py --feature <FR>
+   ```
+2. Chọn **15 TC** tầng giao diện Web (gồm đủ Positive, Negative, Boundary, Edge; đại diện các nhóm bug HW02 + TC Pass đối chứng + 2–3 TC mở rộng `HW04-NEW` nếu có).
+3. Xuất `data/<FR>.json` (theo `assets/data.schema.json`) và `features/<FR>/selection.md` (nêu rõ lý do chọn & danh sách các TC không tự động hóa trên Web UI).
+4. Kiểm tra toàn vẹn & đóng băng:
+   ```powershell
+   python .agent/skills/hw04_playwright_ddt/scripts/check_data.py data/<FR>.json
+   python .agent/skills/hw04_playwright_ddt/scripts/freeze.py --feature <FR> --step 1 data/<FR>.json features/<FR>/selection.md
+   ```
+5. Commit `HW04[<FR>] 1/7: chon TC va tao data JSON` → **DỪNG để sinh viên duyệt `selection.md` và `ui_oracle` / `assumptions`**.
+
+### Bước 2/7 — Xây dựng Page Object & Feature Helpers
+1. Đọc mã nguồn JSX thật của SUT (`../eshop-sut/frontend-web` hoặc `frontend-admin`), lấy đúng selector theo role / label / placeholder (không bịa selector, không chứa dữ liệu test).
+2. Viết Page Object vào `tests/pages/` dựa trên `assets/page-object.template.ts` và kiểm tra `npm run typecheck`.
+3. Đóng băng & commit:
+   ```powershell
+   python .agent/skills/hw04_playwright_ddt/scripts/freeze.py --feature <FR> --step 2 tests/pages/<file>.ts
+   ```
+   Commit `HW04[<FR>] 2/7: page object va fixture`.
+
+### Bước 3/7 — Sinh kịch bản `tests/<FR>.spec.ts` & Bảng Assertions *(Commit `.spec.ts`)*
+1. Bắt buộc kiểm tra sinh viên đã duyệt `ui_oracle` và `assumptions` ở Bước 1 trước khi sinh spec:
+   ```powershell
+   python .agent/skills/hw04_playwright_ddt/scripts/check_data.py --require-approved data/<FR>.json
+   ```
+2. Dựa trên `assets/spec.template.ts`, sinh `tests/<FR>.spec.ts` lặp qua `DATA.testcases` (không có mảng dữ liệu inline), dùng `expect.soft` với **≥ 4 kiểu assertion**:
+   - Trạng thái / Điều hướng UI (`toBeVisible`, `toHaveURL`)
+   - Nội dung thông báo / Hộp thoại native (`toContainText`, `toHaveText`, `dialogs`)
+   - Giá trị / Thuộc tính / Số lượng DOM (`toHaveValue`, `toHaveAttribute`, `toHaveCount`)
+   - Oracle trạng thái Backend qua API trước/sau (`toBe`, `toEqual`)
+2. Lập bảng đối chiếu `features/<FR>/assertions.md`.
+3. Kiểm tra tĩnh (không tạo report rỗng):
+   ```powershell
+   npm run typecheck
+   npm run test:list
+   ```
+4. Đóng băng bản gốc AI & commit:
+   ```powershell
+   python .agent/skills/hw04_playwright_ddt/scripts/freeze.py --feature <FR> --step 3 tests/<FR>.spec.ts features/<FR>/assertions.md
+   ```
+   Commit `HW04[<FR>] 3/7: sinh spec data-driven va bang assertions`.
+
+### Bước 4/7 — Chạy thử lượt đầu trên 3 trình duyệt (`🔒` SV chạy)
+- Sinh viên chạy thử với `HW04_OUT=tests/_demo/trial_<FR>` trên `chromium`, `firefox`, `webkit` để quan sát hành vi thực tế, ghi tóm tắt vào `features/<FR>/RUN.md`.
+
+### Bước 5/7 — Human Review & Sửa lỗi từng Commit (`🔒` SV review → mỗi lỗi sửa 1 commit `.spec.ts`)
+- Sinh viên đối chiếu `tests/<FR>.spec.ts` với bản đóng băng `appendix/ai-outputs/<FR>/step3/` và kết quả chạy thử, ghi nhận xét nguyên văn vào `features/<FR>/review_sv.md`.
+- Mỗi hạng mục chỉnh sửa trong `tests/<FR>.spec.ts` phải tách thành **1 commit riêng biệt** (`HW04[<FR>] 5/7a - sua: ...`, `5/7b`, `5/7c`...) để truy vết rõ trên Git log và tích lũy mốc ≥ 8 commits chạm `.spec.ts`.
+
+### Bước 6/7 — Chạy chính thức trên 3 trình duyệt (`🔒` SV tự chạy trên máy cá nhân)
+Kiểm tra lần cuối dữ liệu đã được duyệt (`python .agent/skills/hw04_playwright_ddt/scripts/check_data.py --require-approved data/<FR>.json`), sau đó chạy:
+```powershell
+npm run test:<fr>:chromium
+npm run test:<fr>:firefox
+npm run test:<fr>:webkit
+```
+Sinh ra 3 thư mục HTML report trong `reports/<FR>_<browser>_<YYYYMMDDTHHMMSS>/` hiển thị `Run by: 23120199 · <ISO>`. *(Lưu ý: các ca `Blocked` do hạ tầng được Playwright đánh dấu `Skipped` kèm annotation `Blocked` để phân biệt với lỗi `Failed` của SUT).*
+
+### Bước 7/7 — Gộp kết quả 3 trình duyệt & Gom nhóm dữ kiện Fail
+```powershell
+python .agent/skills/hw04_playwright_ddt/scripts/merge_reports.py data/<FR>.json features/<FR> reports/<FR>_chromium_<ts> reports/<FR>_firefox_<ts> reports/<FR>_webkit_<ts>
+```
+- Xuất `features/<FR>/results.md`, `features/<FR>/bug_groups.md` và cập nhật `features/<FR>/not_automated.md`.
+- Sinh viên tự cô lập nguyên nhân gốc, viết `bugs/BUG-xx.md` và tạo GitHub Issues có ảnh chụp màn hình đính kèm.
+
+---
+
+## 3. Checklist Review Bước 5 (Dành cho Sinh viên)
+
+- [ ] Không có `mode: 'serial'`, `waitForTimeout()`, `catch {}` rỗng hoặc `Promise.race` nuốt lỗi.
+- [ ] `waitApi()` luôn được khởi tạo **trước** dòng lệnh `click()` / `submit()`.
+- [ ] Oracle API "sau" chỉ gọi khi request thay đổi dữ liệu đã trả phản hồi (hoặc xác nhận trình duyệt chặn submit).
+- [ ] Mọi từ khóa thông báo không nằm trong đặc tả đều đặt ở `assumptions` của `data/<FR>.json`, không gõ cứng trong `.spec.ts`.
+- [ ] Mọi biểu thức `new RegExp(...)` dựng từ dữ liệu đều bọc `escapeRegExp()`.
+- [ ] Hộp thoại `alert()` báo thành công không bị đếm nhầm thành thông báo lỗi.
+- [ ] Ảnh bằng chứng `attachEvidence()` chụp **sau** khi UI và mạng đã ổn định.
+- [ ] Mỗi TC tạo dữ liệu độc lập (`freshUser` hoặc dọn dẹp / `resetDb`), không làm bẩn TC kế tiếp.

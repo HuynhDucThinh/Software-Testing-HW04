@@ -10,9 +10,10 @@ playwright-report/
 blob-report/
 playwright/.cache/
 
-# Demo / scratch runs
+# Demo / scratch runs & runtime state
 /tests/_demo/
 _demo/
+/tests/.hw04-sut-state.json
 evidence_raw/
 
 # Environment & OS files

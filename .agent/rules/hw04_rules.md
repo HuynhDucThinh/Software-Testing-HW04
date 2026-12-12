@@ -27,7 +27,8 @@
 - Viết `playwright.config.ts`, `global-setup.ts`, Page Objects (`tests/pages/`), Fixtures (`tests/fixtures/`), và kịch bản kiểm thử (`tests/<FR>.spec.ts`) với ≥ 3 kiểu assertion khác nhau.
 - Chạy kiểm tra tĩnh: `npm run typecheck` (`tsc --noEmit`) và `npm run test:list` (`playwright test --list`), hoặc chạy smoke test kiểm tra môi trường hạ tầng (không ghi vào thư mục `reports/` chính thức).
 - Sửa lỗi trong `.spec.ts` theo chỉ định review của sinh viên (mỗi hạng mục sửa là 1 commit riêng biệt chạm vào `.spec.ts`).
-- Viết các script tiện ích trong Agent Skill (`check_data.py`, `freeze.py`, `merge_reports.py`, `summary.py`, `extract_prompt_log.py`, `export_commit_log.ps1`) để tổng hợp bảng số liệu tự động, chống sai lệch khi chép tay.
+- Viết các script tiện ích trong Agent Skill (`check_data.py`, `freeze.py`, `merge_reports.py`) và `tools/` (`summary.py`, `extract_prompt_log.py`, `export_commit_log.ps1`) để tổng hợp bảng số liệu tự động, chống sai lệch khi chép tay.
+- **Quy tắc cập nhật AI Log có chọn lọc (On-demand & Curated):** AI **không tự động** chạy cập nhật `appendix/prompt_log.md` hay `appendix/commit_log.txt` sau mỗi lượt hội thoại. Chỉ trích xuất có chọn lọc các lượt tương tác thực sự tạo ra sản phẩm/nhiệm vụ hợp lý theo đề bài §9 (`include = true` hoặc `--turns ...`) khi đến bước tổng hợp Audit Report hoặc khi sinh viên yêu cầu.
 - Tạo GitHub Issues bằng `gh issue create --body-file` từ nội dung báo cáo lỗi mà **sinh viên đã tự viết và duyệt**.
 
 ---

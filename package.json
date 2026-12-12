@@ -5,7 +5,16 @@
   "description": "HW04 - AI-First Web Automation Testing on EShop (23120199 - Huynh Duc Thinh)",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test:list": "playwright test --config=tests/playwright.config.ts --list --reporter=list"
+    "test:list": "playwright test --config=tests/playwright.config.ts --list",
+    "test:fr03:chromium": "playwright test --config=tests/playwright.config.ts FR03.spec.ts --project=chromium",
+    "test:fr03:firefox": "playwright test --config=tests/playwright.config.ts FR03.spec.ts --project=firefox",
+    "test:fr03:webkit": "playwright test --config=tests/playwright.config.ts FR03.spec.ts --project=webkit",
+    "test:fr08:chromium": "playwright test --config=tests/playwright.config.ts FR08.spec.ts --project=chromium",
+    "test:fr08:firefox": "playwright test --config=tests/playwright.config.ts FR08.spec.ts --project=firefox",
+    "test:fr08:webkit": "playwright test --config=tests/playwright.config.ts FR08.spec.ts --project=webkit",
+    "test:fr14:chromium": "playwright test --config=tests/playwright.config.ts FR14.spec.ts --project=chromium",
+    "test:fr14:firefox": "playwright test --config=tests/playwright.config.ts FR14.spec.ts --project=firefox",
+    "test:fr14:webkit": "playwright test --config=tests/playwright.config.ts FR14.spec.ts --project=webkit"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",

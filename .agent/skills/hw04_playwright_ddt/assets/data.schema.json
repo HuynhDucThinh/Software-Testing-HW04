@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HW04 Data-Driven Test Suite Schema",
+  "type": "object",
+  "required": ["feature", "feature_name", "source_baseline", "assumptions", "testcases"],
+  "properties": {
+    "feature": {
+      "type": "string",
+      "enum": ["FR03", "FR08", "FR14"]
+    },
+    "feature_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_baseline": {
+      "type": "string",
+      "description": "Relative path to appendix/hw02_baseline_tcs.json"
+    },
+    "assumptions_status": {
+      "type": "string",
+      "description": "Approval state of assumptions: 'AI đề xuất – chờ SV duyệt' | 'SV đã duyệt'"
+    },
+    "assumptions": {
+      "type": "object",
+      "description": "Student-reviewed UI wording/selector assumptions outside literal SRS/HW02 expected strings"
+    },
+    "testcases": {
+      "type": "array",
+      "minItems": 12,
+      "items": {
+        "type": "object",
+        "required": [
+          "tc_id",
+          "source",
+          "title",
+          "type",
+          "technique",
+          "inputs",
+          "expected_sha1",
+          "ui_oracle",
+          "ui_oracle_status"
+        ],
+        "properties": {
+          "tc_id": { "type": "string", "minLength": 1 },
+          "hw02_tc_id": { "type": "string" },
+          "source": { "type": "string", "enum": ["HW02", "HW04-NEW"] },
+          "title": { "type": "string", "minLength": 1 },
+          "type": { "type": "string", "enum": ["Positive", "Negative", "Boundary", "Edge"] },
+          "technique": { "type": "string", "minLength": 1 },
+          "inputs": { "type": "object", "minProperties": 1 },
+          "expected_hw02": { "type": "string" },
+          "expected_srs": { "type": "string" },
+          "expected_sha1": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+          "ui_oracle": { "type": "string", "minLength": 1 },
+          "ui_oracle_status": { "type": "string" },
+          "hw02_status": { "type": "string" },
+          "hw02_bug": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}
