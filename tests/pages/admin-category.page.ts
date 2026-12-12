@@ -83,16 +83,13 @@ export class AdminCategoryPage {
   }
 
   async gotoWithToken(jwtToken: string): Promise<void> {
+    // Guard with sessionStorage so reloading or app-initiated logout (localStorage.removeItem) is never overwritten
     await this.page.addInitScript((tok: string) => {
-      window.localStorage.setItem('adminToken', tok);
+      if (!window.sessionStorage.getItem('__hw04_admin_token_seeded')) {
+        window.localStorage.setItem('adminToken', tok);
+        window.sessionStorage.setItem('__hw04_admin_token_seeded', '1');
+      }
     }, jwtToken);
-    await this.page.goto(this.opts.adminBaseUrl);
-  }
-
-  async gotoUnauthenticated(): Promise<void> {
-    await this.page.addInitScript(() => {
-      window.localStorage.removeItem('adminToken');
-    });
     await this.page.goto(this.opts.adminBaseUrl);
   }
 
@@ -117,12 +114,6 @@ export class AdminCategoryPage {
       name: this.opts.deleteButtonText,
       exact: true,
     });
-  }
-
-  firstDeleteButton(): Locator {
-    return this.tableRows
-      .first()
-      .getByRole('button', { name: this.opts.deleteButtonText, exact: true });
   }
 
   requiredAsteriskLabel(): Locator {

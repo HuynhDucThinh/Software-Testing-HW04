@@ -61,6 +61,22 @@ function adminOriginRegex(baseUrl: string): RegExp {
   return new RegExp(`^${escapeRegExp(baseUrl.replace(/\/$/, ''))}(?:/|[?#]|$)`);
 }
 
+/**
+ * Explicit bounded condition waiter returning boolean instead of swallowing `expect.poll().catch()`.
+ */
+async function waitUntilCondition(
+  predicate: () => boolean,
+  timeoutMs: number,
+  intervalMs = 50
+): Promise<boolean> {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    if (predicate()) return true;
+    await new Promise((resolve) => setTimeout(resolve, intervalMs));
+  }
+  return predicate();
+}
+
 function recordObservation(
   testInfo: TestInfo,
   obs: {
@@ -144,31 +160,23 @@ async function submitAddAndSettle(
       await adminPage.addButton.click();
     });
 
-    // Wait until either POST /api/categories arrives, a dialog pops up, or client validation blocks within 1s
-    await expect
-      .poll(() => postRes !== null || getDialogCount() > 0, {
-        timeout: 1_500,
-        intervals: [50, 100, 200],
-      })
-      .toBe(true)
-      .catch(() => {
-        // Client-side block without network request or alert is valid for negative TCs
-      });
+    // Wait until either POST /api/categories arrives, a dialog pops up, or deadline expires (client block)
+    await waitUntilCondition(() => postRes !== null || getDialogCount() > 0, 1_500);
 
     const capturedPost = postRes as Response | null;
     if (capturedPost !== null) {
       if (capturedPost.ok()) {
         // App.jsx calls fetchData() -> GET /api/categories after a 2xx POST
         await step(testInfo, 'Wait for GET /api/categories table refresh after POST', async () => {
-          await expect
-            .poll(() => refreshGetsAfterPost > 0, { timeout: 5_000, intervals: [50, 100, 200] })
-            .toBe(true);
+          const refreshed = await waitUntilCondition(() => refreshGetsAfterPost > 0, 5_000);
+          if (!refreshed) {
+            throw Object.assign(new Error('GET /api/categories refresh timed out after POST'), {
+              name: 'TimeoutError',
+            });
+          }
         });
       } else {
-        await expect
-          .poll(() => getDialogCount() > 0, { timeout: 1_500, intervals: [50, 100] })
-          .toBe(true)
-          .catch(() => undefined);
+        await waitUntilCondition(() => getDialogCount() > 0, 1_500);
       }
       return { postStatus: capturedPost.status() };
     }
@@ -204,27 +212,21 @@ async function clickDeleteAndSettle(
       await adminPage.deleteButtonForRowId(categoryId).click();
     });
 
-    await expect
-      .poll(() => delRes !== null || getDialogCount() > 0, {
-        timeout: 3_000,
-        intervals: [50, 100, 200],
-      })
-      .toBe(true)
-      .catch(() => undefined);
+    await waitUntilCondition(() => delRes !== null || getDialogCount() > 0, 3_000);
 
     const capturedDel = delRes as Response | null;
     if (capturedDel !== null) {
       if (capturedDel.ok()) {
         await step(testInfo, 'Wait for GET /api/categories refresh after DELETE', async () => {
-          await expect
-            .poll(() => refreshGetsAfterDelete > 0, { timeout: 5_000, intervals: [50, 100, 200] })
-            .toBe(true);
+          const refreshed = await waitUntilCondition(() => refreshGetsAfterDelete > 0, 5_000);
+          if (!refreshed) {
+            throw Object.assign(new Error('GET /api/categories refresh timed out after DELETE'), {
+              name: 'TimeoutError',
+            });
+          }
         });
       } else {
-        await expect
-          .poll(() => getDialogCount() > 0, { timeout: 1_500, intervals: [50, 100] })
-          .toBe(true)
-          .catch(() => undefined);
+        await waitUntilCondition(() => getDialogCount() > 0, 1_500);
       }
       return { deleteStatus: capturedDel.status() };
     }
@@ -504,12 +506,15 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
           await attachEvidence(page, testInfo, tc.tc_id, 'delete-referenced');
 
           const afterCats = await api.getCategories();
+          const productsAfter = await api.getProducts();
+          const orphanedProducts = productsAfter.body.filter((p) => p.category_id === targetId);
           const uiRows = await adminPage.readTableRows();
           recordObservation(testInfo, {
             apiAction: `DELETE=${deleteStatus ?? 'blocked'}`,
             uiRowCount: uiRows.length,
             dbRowCount: afterCats.body.length,
             dialog: dialogs.last()?.message,
+            note: `orphanedProductsWithCategoryId${targetId}=${orphanedProducts.length}`,
           });
 
           if (deleteStatus !== null) {
