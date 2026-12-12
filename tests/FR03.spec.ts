@@ -1,4 +1,4 @@
-import type { Page, Response } from '@playwright/test';
+import type { Page, Response, TestInfo } from '@playwright/test';
 import {
   attachEvidence,
   escapeRegExp,
@@ -60,6 +60,19 @@ const ERROR_DIALOG_RE = new RegExp(
   `(?:${A.error_dialog_keywords.map(escapeRegExp).join('|')})`,
   'i'
 );
+
+function recordObservation(
+  testInfo: TestInfo,
+  obs: { otp?: string; resetCalled: boolean; dialog?: string; finalUrl: string }
+): void {
+  testInfo.annotations.push({
+    type: 'Quan sát thực tế',
+    description:
+      `OTP=${obs.otp || '-'} | POST /api/reset-password=` +
+      `${obs.resetCalled ? 'đã gửi' : 'KHÔNG gửi (bị chặn ở client hoặc form không hợp lệ)'} | ` +
+      `alert="${obs.dialog ?? '(không có)'}" | URL=${obs.finalUrl}`,
+  });
+}
 
 function routeRegex(routePath: string): RegExp {
   // Neo đầu (host) và cuối (?query/#hash/hết chuỗi) để '/forgot-password?next=/login' không khớp '/login'
@@ -177,6 +190,12 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
             await waitForStep2Reaction(page, () => dialogs.items.length, A.route_login);
           });
           await attachEvidence(page, testInfo, tc.tc_id, 'e2e-reset');
+          recordObservation(testInfo, {
+            otp: apiOtp,
+            resetCalled: resetRes !== null,
+            dialog: dialogs.last()?.message,
+            finalUrl: page.url(),
+          });
 
           expect.soft(resetRes, 'POST /api/reset-password phải được gửi khi mật khẩu hợp lệ').not.toBeNull();
           expect.soft(dialogs.last()?.message ?? '').toMatch(SUCCESS_DIALOG_RE);
@@ -370,6 +389,12 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
             await waitForStep2Reaction(page, () => dialogs.items.length, A.route_login);
           });
           await attachEvidence(page, testInfo, tc.tc_id, 'step2-submit');
+          recordObservation(testInfo, {
+            otp: otpToType,
+            resetCalled: resetRes !== null,
+            dialog: dialogs.last()?.message,
+            finalUrl: page.url(),
+          });
 
           const newLogin = await api.login(user.email, newPwd);
           const oldLogin = await api.login(user.email, user.password);
