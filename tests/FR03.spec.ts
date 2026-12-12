@@ -46,6 +46,9 @@ interface Fr03Assumptions {
   error_dialog_keywords: string[];
 }
 
+// Phần tử tĩnh mà form đã render xong: nếu vắng mặt thì báo sớm, không chờ 5s mặc định
+const STATIC_DOM_TIMEOUT = 1_000;
+
 const DATA = loadData<Fr03Inputs, Fr03Assumptions>('FR03');
 const A = DATA.assumptions;
 
@@ -145,7 +148,7 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
         case 'e2e_full_reset': {
           await expect
             .soft(fp.stepIndicator(STEP1_IND_RE), 'Bước 1 phải có Step Indicator Bước 1 / 2')
-            .toBeVisible();
+            .toBeVisible({ timeout: STATIC_DOM_TIMEOUT });
 
           const { status, apiOtp, uiOtp } = await requestStep1Otp();
           expect.soft(status).toBe(200);
@@ -153,10 +156,10 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
           expect.soft(uiOtp, `UI OTP="${uiOtp}" phải đúng 6 chữ số`).toMatch(/^\d{6}$/);
           await expect
             .soft(fp.stepIndicator(STEP2_IND_RE), 'Bước 2 phải có Step Indicator Bước 2 / 2')
-            .toBeVisible();
+            .toBeVisible({ timeout: STATIC_DOM_TIMEOUT });
           await expect
             .soft(fp.confirmPasswordInput, 'Form Bước 2 phải có ô Xác nhận mật khẩu')
-            .toHaveCount(1);
+            .toHaveCount(1, { timeout: STATIC_DOM_TIMEOUT });
 
           let resetRes: Response | null = null;
           page.on('response', (r) => {
@@ -253,20 +256,20 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
           await attachEvidence(page, testInfo, tc.tc_id, 'step1-ui');
           await expect
             .soft(fp.stepIndicator(STEP1_IND_RE), 'Bước 1 phải hiển thị chỉ báo Bước 1 / 2')
-            .toHaveCount(1);
+            .toHaveCount(1, { timeout: STATIC_DOM_TIMEOUT });
           await expect
             .soft(
               fp.backToLoginControl(BACK_LOGIN_RE),
               'Trong khung form phải có nút/link Quay lại đăng nhập'
             )
-            .toHaveCount(1);
+            .toHaveCount(1, { timeout: STATIC_DOM_TIMEOUT });
 
           const { status } = await requestStep1Otp();
           expect.soft(status).toBe(200);
           await attachEvidence(page, testInfo, tc.tc_id, 'step2-ui');
           await expect
             .soft(fp.stepIndicator(STEP2_IND_RE), 'Bước 2 phải hiển thị chỉ báo Bước 2 / 2')
-            .toHaveCount(1);
+            .toHaveCount(1, { timeout: STATIC_DOM_TIMEOUT });
           break;
         }
 
@@ -279,7 +282,7 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
           await expect.soft(fp.newPasswordInput).toHaveAttribute('type', 'password');
           await expect
             .soft(fp.confirmPasswordInput, 'Bước 2 phải có ô Xác nhận mật khẩu')
-            .toHaveCount(1);
+            .toHaveCount(1, { timeout: STATIC_DOM_TIMEOUT });
           if ((await fp.confirmPasswordInput.count()) > 0) {
             await expect.soft(fp.confirmPasswordInput).toHaveAttribute('type', 'password');
           }
@@ -403,7 +406,9 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
           await attachEvidence(page, testInfo, tc.tc_id, 'uppercase-email-step1');
 
           expect.soft(status, 'Email viết hoa toàn bộ ở Bước 1 phải được chấp nhận (HTTP 200)').toBe(200);
-          await expect.soft(fp.otpBanner).toBeVisible();
+          if (status === 200) {
+            await expect.soft(fp.otpBanner).toBeVisible();
+          }
 
           if (status === 200 && apiOtp) {
             let resetRes: Response | null = null;
