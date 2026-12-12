@@ -261,7 +261,23 @@ export class BackendApiClient {
   }
 
   async getCategories() {
-    return this.request<Array<{ id: number; name: string }>>('GET', '/api/categories');
+    return this.request<Array<{ id: number; name: string | null }>>('GET', '/api/categories');
+  }
+
+  async createCategory(name: string, token: string) {
+    return this.request<{ message?: string; id?: number; error?: string }>(
+      'POST',
+      '/api/categories',
+      { body: { name }, token }
+    );
+  }
+
+  async deleteCategory(id: number, token: string) {
+    return this.request<{ message?: string; error?: string }>(
+      'DELETE',
+      `/api/categories/${id}`,
+      { token }
+    );
   }
 
   async getProducts() {
