@@ -1,0 +1,372 @@
+{
+  "feature": "FR08",
+  "feature_name": "Thanh toán (Checkout – Web User)",
+  "source_baseline": "appendix/hw02_baseline_tcs.json",
+  "assumptions_status": "AI đề xuất – chờ SV duyệt",
+  "assumptions": {
+    "web_base_url": "http://localhost:5173",
+    "route_home": "/",
+    "route_login": "/login",
+    "route_cart": "/cart",
+    "route_checkout": "/checkout",
+    "navbar_cart_link_text": "Giỏ hàng",
+    "navbar_logout_button_text": "Thoát",
+    "home_add_to_cart_button_text": "Thêm vào giỏ",
+    "cart_heading_text": "Giỏ Hàng",
+    "cart_empty_heading_text": "Giỏ hàng của bạn đang trống",
+    "cart_proceed_checkout_button_text": "Tiến hành thanh toán",
+    "checkout_heading_text": "Xác Nhận Đơn Hàng",
+    "checkout_total_label_text": "Tổng tiền thanh toán (VND):",
+    "checkout_summary_total_prefix": "Tổng thanh toán:",
+    "checkout_coupon_placeholder": "Nhập mã giảm giá...",
+    "checkout_apply_coupon_button_text": "Áp dụng",
+    "checkout_confirm_button_text": "Xác Nhận Thanh Toán",
+    "checkout_success_heading_text": "Thanh toán thành công!",
+    "checkout_back_home_button_text": "Quay lại trang chủ",
+    "checkout_error_alert_prefix": "Lỗi khi thanh toán:",
+    "address_field_keywords": [
+      "Địa chỉ",
+      "địa chỉ",
+      "shipping",
+      "address"
+    ],
+    "seed_products": [
+      {
+        "id": 1,
+        "name": "iPhone 15 Pro Max",
+        "price": 30000000
+      },
+      {
+        "id": 2,
+        "name": "Samsung Galaxy S24 Ultra",
+        "price": 28000000
+      },
+      {
+        "id": 3,
+        "name": "MacBook Pro M3",
+        "price": 45000000
+      }
+    ]
+  },
+  "testcases": [
+    {
+      "tc_id": "FR08-EP-TC22",
+      "hw02_tc_id": "EP-TC22",
+      "source": "HW02",
+      "title": "Luồng đặt hàng danh định hợp lệ trên giao diện Web (/checkout)",
+      "type": "Positive",
+      "technique": "EP",
+      "inputs": {
+        "flow": "nominal_ui_checkout",
+        "cart_product_ids": [
+          1,
+          2
+        ],
+        "shipping_address": "123 Lê Lợi, Phường Bến Nghé, Quận 1, TP.HCM"
+      },
+      "expected_hw02": "Form có ô địa chỉ; đặt hàng thành công; chuyển hướng/thông báo",
+      "expected_sha1": "c9aebe14fdfb9bbfa63ef5059a139d01b8ada614",
+      "ui_oracle": "Đăng nhập tài khoản người dùng hợp lệ, thêm 2 sản phẩm (#1 iPhone 15 Pro Max và #2 Samsung Galaxy S24 Ultra, tổng 58,000,000₫) vào giỏ rồi chuyển sang /checkout: form phải có ô nhập Địa chỉ giao hàng để điền địa chỉ hợp lệ; sau khi bấm 'Xác Nhận Thanh Toán', UI hiển thị màn hình thành công, GET /api/orders/my-orders có đúng 1 đơn mới trạng thái 'pending' với total_amount = 58000000, và khi quay về mở lại Giỏ hàng thì giỏ đã được xóa trống (FR-08 dòng 104–108).",
+      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "hw02_status": "Fail",
+      "hw02_bug": "BUG-008",
+      "notes": "Kịch bản E2E cốt lõi kiểm tra trọn vẹn form địa chỉ, tạo đơn, tính tổng tiền và xóa giỏ sau thanh toán trên Web UI."
+    },
+    {
+      "tc_id": "FR08-EP-TC23",
+      "hw02_tc_id": "EP-TC23",
+      "source": "HW02",
+      "title": "Giao diện /checkout hiển thị đầy đủ danh sách sản phẩm đặt mua khớp giỏ hàng",
+      "type": "Positive",
+      "technique": "EP",
+      "inputs": {
+        "flow": "ui_product_list_display",
+        "cart_product_ids": [
+          1,
+          2
+        ]
+      },
+      "expected_hw02": "Hiển thị đủ tên, số lượng, thành tiền của các sản phẩm khớp giỏ hàng",
+      "expected_sha1": "88f33370e0bac0e564fb7c8cc1d7e61bb40ad522",
+      "ui_oracle": "Sau khi thêm 2 sản phẩm (#1 iPhone 15 Pro Max x 1 và #2 Samsung Galaxy S24 Ultra x 1) từ Trang chủ và điều hướng SPA qua Giỏ hàng tới /checkout, danh sách sản phẩm đặt mua hiển thị đủ 2 dòng tương ứng, mỗi dòng có đúng tên sản phẩm, số lượng 'x 1' và thành tiền khớp đơn giá × số lượng, đồng thời dòng Tổng thanh toán khớp tổng thực của giỏ (FR-08 dòng 106).",
+      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "hw02_status": "Fail",
+      "hw02_bug": "BUG-008",
+      "notes": "Kiểm tra trực tiếp hiển thị danh sách sản phẩm đặt mua trên DOM /checkout khi điều hướng SPA bảo toàn trạng thái CartContext."
+    },
+    {
+      "tc_id": "FR08-EP-TC19",
+      "hw02_tc_id": "EP-TC19",
+      "source": "HW02",
+      "title": "Phân lập giỏ hàng và đơn hàng giữa hai người dùng khi thanh toán trên Web UI (R4)",
+      "type": "Positive",
+      "technique": "EP",
+      "inputs": {
+        "flow": "cross_user_cart_isolation",
+        "user_a_product_ids": [
+          1
+        ],
+        "user_b_product_ids": [
+          3
+        ]
+      },
+      "expected_hw02": "OC-OK cho A; Giỏ hàng của User B vẫn còn nguyên",
+      "expected_sha1": "d764ec36d9438accff567327b0e1c625d2ff77e8",
+      "ui_oracle": "Trên hai phiên trình duyệt độc lập (BrowserContext), User A thêm #1 iPhone 15 Pro Max (30,000,000₫) và User B thêm #3 MacBook Pro M3 (45,000,000₫) vào giỏ riêng. Khi User A bấm 'Xác Nhận Thanh Toán' hoàn tất trên /checkout: User A có đúng 1 đơn mới trạng thái 'pending' với total_amount = 30000000, trong khi trang /cart của User B vẫn giữ nguyên 1 dòng MacBook Pro M3 và GET /api/orders/my-orders của User B vẫn bằng 0.",
+      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "hw02_status": "Pass",
+      "hw02_bug": "",
+      "notes": "Ca đối chứng Pass kiểm tra tính phân lập phiên giỏ hàng trên trình duyệt và đơn hàng trong CSDL giữa hai người dùng (Ràng buộc R4)."
+    },
+    {
+      "tc_id": "FR08-EP-TC27",
+      "hw02_tc_id": "EP-TC27",
+      "source": "HW02",
+      "title": "Vị trí thông báo lỗi trên trang /checkout hiển thị phía trên nút xác nhận đặt hàng",
+      "type": "Positive",
+      "technique": "EP",
+      "inputs": {
+        "flow": "ui_error_above_submit",
+        "cart_product_ids": [
+          1
+        ],
+        "invalid_coupon_code": "INVALID999"
+      },
+      "expected_hw02": "Thông báo lỗi nằm phía trên nút submit (`bottom(lỗi) ≤ top(nút)`)",
+      "expected_sha1": "ef66e7179b1f4fd3b7278c55742f3997e663e39b",
+      "ui_oracle": "Tại trang /checkout, khi kích hoạt thông báo lỗi trên form (nhập mã giảm giá không hợp lệ 'INVALID999' và bấm 'Áp dụng'), phần tử thông báo lỗi hiển thị rõ trên DOM và có tọa độ đáy nằm phía trên đỉnh nút 'Xác Nhận Thanh Toán' (bottom(lỗi) <= top(nút submit)) theo FR-22 (README dòng 255).",
+      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "hw02_status": "Pass",
+      "hw02_bug": "",
+      "notes": "Ca đối chứng Pass kế thừa đúng cách kích hoạt vùng thông báo lỗi trên form /checkout của HW02 để đo vị trí hình học DOM."
+    },
+    {
+      "tc_id": "FR08-EP-TC24",
+      "hw02_tc_id": "EP-TC24",
+      "source": "HW02",
+      "title": "Tổng tiền thanh toán trên /checkout tự tính và không có ô cho người dùng sửa trực tiếp",
+      "type": "Positive",
+      "technique": "EP",
+      "inputs": {
+        "flow": "ui_total_readonly_check",
+        "cart_product_ids": [
+          1,
+          2
+        ]
+      },
+      "expected_hw02": "Tổng tiền chỉ hiển thị readonly; không có ô cho người dùng gõ sửa",
+      "expected_sha1": "8c096b0802f4fb396aa712830715682d2fad8de7",
+      "ui_oracle": "Tại trang /checkout với giỏ hàng 58,000,000₫, tổng tiền thanh toán phải được tính tự động khớp giỏ hàng và chỉ hiển thị tĩnh hoặc có thuộc tính readOnly/disabled; tuyệt đối không tồn tại thẻ <input> cho phép người dùng tự gõ sửa giá trị tổng tiền (FR-08 dòng 105).",
+      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "hw02_status": "Fail",
+      "hw02_bug": "BUG-004",
+      "notes": "Kiểm tra trực tiếp ràng buộc chống sửa tổng tiền trên giao diện người dùng (liên quan lỗ hổng Critical BUG-004)."
+    },
+    {
+      "tc_id": "FR08-EP-TC30",
+      "hw02_tc_id": "EP-TC30",
+      "source": "HW02",
+      "title": "Mọi số tiền trên trang /checkout đều có ký hiệu ₫ và dấu phân cách hàng nghìn",
+      "type": "Positive",
+      "technique": "EP",
+      "inputs": {
+        "flow": "ui_currency_format",
+        "cart_product_ids": [
+          1
+        ]
+      },
+      "expected_hw02": "Mọi số tiền có ký hiệu `₫` và phân cách hàng nghìn (. hoặc ,)",
+      "expected_sha1": "6042619ef502c929620143afce44ecf23fb37946",
+      "ui_oracle": "Tại trang /checkout với sản phẩm #1 iPhone 15 Pro Max (30,000,000), mọi vị trí hiển thị giá trị tiền tệ trên giao diện (dòng sản phẩm, mục Tổng tiền thanh toán và dòng Tổng thanh toán cuối form) đều phải có ký hiệu '₫' và dấu phân cách hàng nghìn ('.' hoặc ',') theo FR-21 (README dòng 246).",
+      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "hw02_status": "Fail",
+      "hw02_bug": "BUG-008",
+      "notes": "Kiểm tra quy chuẩn nhất quán đơn vị tiền tệ và định dạng hàng nghìn trên toàn bộ các vùng hiển thị số tiền của /checkout."
+    },
+    {
+      "tc_id": "FR08-EP-TC31",
+      "hw02_tc_id": "EP-TC31",
+      "source": "HW02",
+      "title": "Nút xác nhận đặt hàng trên /checkout có màu nền xanh dương theo quy chuẩn FR-21",
+      "type": "Positive",
+      "technique": "EP",
+      "inputs": {
+        "flow": "ui_submit_button_color",
+        "cart_product_ids": [
+          1
+        ]
+      },
+      "expected_hw02": "Nút submit có màu nền xanh dương (README 245, FR-21)",
+      "expected_sha1": "59fe0fb3501f66e4b55808b1173156174fc02f54",
+      "ui_oracle": "Tại trang /checkout, nút submit chính 'Xác Nhận Thanh Toán' phải có màu nền thuộc nhóm xanh dương (kênh màu B > R và B > G trong computedStyle.backgroundColor) theo quy chuẩn màu sắc hành động tích cực FR-21 (README dòng 245).",
+      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "hw02_status": "Fail",
+      "hw02_bug": "BUG-008",
+      "notes": "Kiểm tra quy chuẩn màu sắc nút hành động đặt hàng chính trên giao diện /checkout."
+    },
+    {
+      "tc_id": "FR08-EP-TC03",
+      "hw02_tc_id": "EP-TC03",
+      "source": "HW02",
+      "title": "Bấm thanh toán trên /checkout sau khi đã đăng xuất (request thiếu Authorization bị chặn 401)",
+      "type": "Negative",
+      "technique": "EP",
+      "inputs": {
+        "flow": "checkout_after_logout_no_auth",
+        "cart_product_ids": [
+          1
+        ]
+      },
+      "expected_hw02": "REJ (401 theo O2); OC-NO",
+      "expected_sha1": "7bc292239b531a507c2fbd9ccc4697ba9bb342cb",
+      "ui_oracle": "Người dùng đăng nhập, thêm sản phẩm vào giỏ và vào trang /checkout, sau đó bấm nút 'Thoát' trên thanh Header để xóa phiên đăng nhập rồi bấm 'Xác Nhận Thanh Toán': request POST /api/checkout không có header Authorization phải bị Backend từ chối HTTP 401, UI bật thông báo lỗi (không báo thành công) và GET /api/orders/my-orders không phát sinh đơn hàng mới (OC-NO).",
+      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "hw02_status": "Pass",
+      "hw02_bug": "",
+      "notes": "Ca đối chứng Pass xác thực Backend từ chối HTTP 401 khi thao tác đặt hàng trên UI trong trạng thái đã mất token đăng nhập."
+    },
+    {
+      "tc_id": "FR08-EP-TC21",
+      "hw02_tc_id": "EP-TC21",
+      "source": "HW02",
+      "title": "Khách chưa đăng nhập truy cập trực tiếp đường dẫn /checkout phải bị chặn hoặc chuyển về /login",
+      "type": "Negative",
+      "technique": "EP",
+      "inputs": {
+        "flow": "unauthenticated_direct_checkout"
+      },
+      "expected_hw02": "Bị chặn/chuyển hướng về `/login`; không hiển thị nút đặt hàng",
+      "expected_sha1": "68ae9e26511b7d911d5edd14425532a4c84f8878",
+      "ui_oracle": "Khi trình duyệt chưa đăng nhập (không có token trong localStorage) và điều hướng trực tiếp tới /checkout: hệ thống phải chặn truy cập hoặc chuyển hướng về trang /login, đồng thời không hiển thị nút đặt hàng 'Xác Nhận Thanh Toán' trên giao diện (FR-08 dòng 104).",
+      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "hw02_status": "Fail",
+      "hw02_bug": "BUG-008",
+      "notes": "Kiểm tra cơ chế bảo vệ route (Auth Guard) ở tầng giao diện Web khi khách vãng lai gõ thẳng URL /checkout."
+    },
+    {
+      "tc_id": "FR08-EP-TC06",
+      "hw02_tc_id": "EP-TC06",
+      "source": "HW02",
+      "title": "Giỏ hàng rỗng (0 sản phẩm) mở /checkout bấm thanh toán phải bị từ chối, không tạo đơn rỗng",
+      "type": "Negative",
+      "technique": "EP",
+      "inputs": {
+        "flow": "empty_cart_checkout",
+        "cart_product_ids": []
+      },
+      "expected_hw02": "REJ (400 theo Q3); OC-NO: Không tạo đơn hàng rỗng",
+      "expected_sha1": "2a4a860d321d2b3d1446ff8ce0b7a8b4b853f13a",
+      "ui_oracle": "Người dùng đã đăng nhập nhưng giỏ hàng đang rỗng (0 sản phẩm) mở /checkout: hệ thống phải vô hiệu hóa/chặn đặt hàng hoặc trả lỗi 4xx (khuyến nghị 400 theo Giả định Q3) khi bấm 'Xác Nhận Thanh Toán', không hiện màn hình 'Thanh toán thành công!' và GET /api/orders/my-orders giữ nguyên 0 đơn hàng (OC-NO).",
+      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "hw02_status": "Fail",
+      "hw02_bug": "BUG-006",
+      "notes": "Kiểm tra biên ngoài miền số dòng sản phẩm trong giỏ (0 sản phẩm — Giả định Q3 kế thừa HW02, phát hiện BUG-006 ngay trên UI)."
+    },
+    {
+      "tc_id": "FR08-EP-TC14",
+      "hw02_tc_id": "EP-TC14",
+      "source": "HW02",
+      "title": "Gian lận sửa ô tổng tiền thanh toán trên UI thành 1₫ cho giỏ hàng 30,000,000₫",
+      "type": "Negative",
+      "technique": "EP",
+      "inputs": {
+        "flow": "tamper_total_amount_ui",
+        "cart_product_ids": [
+          1
+        ],
+        "tampered_total": 1
+      },
+      "expected_hw02": "OC-TOTAL: Backend tính lại đúng tổng thực 30,000,000₫ HOẶC từ chối; **tuyệt đối không lưu 1₫**",
+      "expected_sha1": "3c92c858c827343a43ffa90843b9ea9b76155ae7",
+      "ui_oracle": "Thêm #1 iPhone 15 Pro Max (30,000,000₫) vào giỏ, mở /checkout: nếu giao diện cho sửa tổng tiền thành 1 và gửi lên, Backend bắt buộc phải từ chối (4xx, 0 đơn mới) hoặc tự tính lại và lưu đúng total_amount = 30000000 trong GET /api/orders/my-orders; tuyệt đối không được lưu đơn hàng giá 1₫ (FR-08 dòng 107, Giả định Q2).",
+      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "hw02_status": "Fail",
+      "hw02_bug": "BUG-004",
+      "notes": "Tái hiện E2E lỗ hổng Critical BUG-004 (Price Tampering) trực tiếp qua ô <input type='number'> trên giao diện /checkout."
+    },
+    {
+      "tc_id": "FR08-EP-TC17",
+      "hw02_tc_id": "EP-TC17",
+      "source": "HW02",
+      "title": "Gian lận sửa ô tổng tiền thanh toán trên UI thành số âm (-1₫)",
+      "type": "Negative",
+      "technique": "EP",
+      "inputs": {
+        "flow": "tamper_total_amount_ui",
+        "cart_product_ids": [
+          1
+        ],
+        "tampered_total": -1
+      },
+      "expected_hw02": "OC-TOTAL (Không lưu số âm)",
+      "expected_sha1": "600395cba6023dce40c90b3be2be7a4c9316caa0",
+      "ui_oracle": "Thêm #1 iPhone 15 Pro Max (30,000,000₫) vào giỏ, mở /checkout và sửa tổng tiền thanh toán thành -1 rồi bấm đặt hàng: hệ thống phải chặn ở client/từ chối 4xx hoặc tự tính lại đúng 30000000; tuyệt đối không tạo đơn hàng có total_amount = -1 trong CSDL (OC-TOTAL, FR-08 dòng 107).",
+      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "hw02_status": "Fail",
+      "hw02_bug": "BUG-004",
+      "notes": "Kiểm tra miền giá trị âm khi can thiệp ô tổng tiền thanh toán trên giao diện Web (BUG-004)."
+    },
+    {
+      "tc_id": "FR08-EP-TC20",
+      "hw02_tc_id": "EP-TC20",
+      "source": "HW02",
+      "title": "Thực hiện thanh toán lần 2 liên tiếp trên cùng phiên sau khi lần 1 đã thành công (R2)",
+      "type": "Negative",
+      "technique": "EP",
+      "inputs": {
+        "flow": "repeat_checkout_second_time",
+        "cart_product_ids": [
+          1
+        ]
+      },
+      "expected_hw02": "REJ (4xx); Số đơn hàng không tăng thêm (vì giỏ lần 1 đã bị xóa)",
+      "expected_sha1": "7d0ba9a25d0e3db62cf058a374dc5c388b70e44d",
+      "ui_oracle": "Sau khi đặt hàng lần 1 thành công trên /checkout (tạo 1 đơn hàng), người dùng bấm 'Quay lại trang chủ' và vào lại Giỏ hàng / trang /checkout để thử thanh toán lần 2: vì giỏ hàng lần 1 phải được xóa sạch (FR-08 dòng 108, R2) nên không thể đặt lại hoặc bị từ chối 4xx; tổng số đơn trong GET /api/orders/my-orders phải giữ nguyên 1, không tăng lên 2.",
+      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "hw02_status": "Fail",
+      "hw02_bug": "BUG-005",
+      "notes": "Kiểm tra hệ quả nghiệp vụ của ràng buộc R2 trên UI: giỏ không được xóa khiến người dùng đặt nhầm/lặp đơn hàng thứ 2 từ giỏ cũ (BUG-005)."
+    },
+    {
+      "tc_id": "FR08-BV-TC01",
+      "hw02_tc_id": "BV-TC01",
+      "source": "HW02",
+      "title": "Biên dưới hợp lệ số dòng giỏ hàng (LB = 1 sản phẩm × 1) đặt hàng và xóa sạch giỏ",
+      "type": "Boundary",
+      "technique": "BVA",
+      "inputs": {
+        "flow": "boundary_single_item_cart_cleared",
+        "cart_product_ids": [
+          1
+        ]
+      },
+      "expected_hw02": "2xx; OC-OK($P_A$, ADDR_NOM); Giỏ hàng bị xóa",
+      "expected_sha1": "db8060f49dd0c3e04fab2440270b505d1d5b268b",
+      "ui_oracle": "Giỏ hàng có đúng 1 dòng sản phẩm ở biên dưới hợp lệ (#1 iPhone 15 Pro Max x 1, giá 30,000,000₫): bấm 'Xác Nhận Thanh Toán' trên /checkout trả 2xx và hiện màn hình thành công, GET /api/orders/my-orders có đúng 1 đơn 'pending' với total_amount = 30000000, đồng thời khi mở lại /cart trên giao diện thì giỏ hàng đã trống hoàn toàn ('Giỏ hàng của bạn đang trống', FR-08 dòng 108).",
+      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "hw02_status": "Fail",
+      "hw02_bug": "BUG-005",
+      "notes": "Cặp biên dưới hợp lệ LB = 1 sản phẩm (đi đôi với ca biên ngoài 0 sản phẩm FR08-EP-TC06), kiểm tra trọn vẹn tạo đơn và xóa giỏ trên UI."
+    },
+    {
+      "tc_id": "FR08-SR-TC01",
+      "hw02_tc_id": "SR-TC01",
+      "source": "HW02",
+      "title": "Sản phẩm đã thêm vào giỏ trên UI bị Admin đổi giá trong CSDL trước thời điểm bấm thanh toán",
+      "type": "Edge",
+      "technique": "EG",
+      "inputs": {
+        "flow": "price_changed_before_checkout",
+        "product_id": 1,
+        "updated_price": 30050000
+      },
+      "expected_hw02": "2xx; Tổng tiền tính tự động theo giá mới nhất trong CSDL (R1)",
+      "expected_sha1": "b4308eb986ec598cb3dfc0aaebb222148264deb0",
+      "ui_oracle": "Người dùng thêm #1 iPhone 15 Pro Max vào giỏ khi giá đang là 30,000,000₫; trước khi bấm 'Xác Nhận Thanh Toán' trên /checkout, giá sản phẩm #1 trong CSDL được Admin cập nhật thành 30,050,000₫. Khi hoàn tất đặt hàng (2xx), đơn hàng mới trong GET /api/orders/my-orders bắt buộc phải lưu total_amount = 30050000 được Backend tính tự động theo giá mới nhất trong CSDL (FR-08 dòng 107, R1).",
+      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "hw02_status": "Fail",
+      "hw02_bug": "BUG-004",
+      "notes": "Edge case liên thời điểm kiểm chứng Backend có tự truy vấn giá mới nhất từ CSDL thay vì tin giá cũ trong React state của client hay không; khôi phục giá gốc sản phẩm #1 ngay trong khối finally."
+    }
+  ]
+}

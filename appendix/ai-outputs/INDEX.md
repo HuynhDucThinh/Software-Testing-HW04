@@ -16,3 +16,5 @@
 | `2026-12-12T20:26:42+07:00` | `FR14` | `step2` | `FR14/step2/admin-category.page.ts.txt` | `c213d8bbc9a19c2f…` |
 | `2026-12-12T20:29:01+07:00` | `FR14` | `step3` | `FR14/step3/FR14.spec.ts.txt` | `49e9a8817425efd0…` |
 | `2026-12-12T20:29:01+07:00` | `FR14` | `step3` | `FR14/step3/assertions.md` | `6be73adb1e2988f6…` |
+| `2026-12-12T21:01:43+07:00` | `FR08` | `step1` | `FR08/step1/FR08.json` | `2f7975bff0e789cc…` |
+| `2026-12-12T21:01:43+07:00` | `FR08` | `step1` | `FR08/step1/selection.md` | `c29968b712d96627…` |
