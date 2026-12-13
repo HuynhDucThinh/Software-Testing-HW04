@@ -12,6 +12,10 @@
 | `BUG-05` | Hồi quy `BUG-010` | `FR-14` | `FR14-EP-TC31`, `EP-TC13`, `EP-TC17`, `SR-TC01` | [BUG-05.md](./BUG-05.md) | Kế thừa HW02 (SV viết) | [#5](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/5) |
 | `BUG-06` | Hồi quy `BUG-011` | `FR-14` | `FR14-EP-TC23` | [BUG-06.md](./BUG-06.md) | Kế thừa HW02 (SV viết) | [#6](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/6) |
 | `BUG-07` | Hồi quy `BUG-013` | `FR-14` | `FR14-EP-TC30`, `FR14-OB-TC01` | [BUG-07.md](./BUG-07.md) | Kế thừa HW02 (SV viết) | [#7](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/7) |
+| `BUG-08` | Hồi quy `BUG-004` | `FR-08` | `FR08-EP-TC24`, `EP-TC14`, `EP-TC17`, `SR-TC01` | [BUG-08.md](./BUG-08.md) | Kế thừa HW02 (chờ SV chạy lại report & duyệt) | _Chờ mở Issue #8_ |
+| `BUG-09` | Hồi quy `BUG-005` | `FR-08` | `FR08-EP-TC22`, `EP-TC20`, `BV-TC01` | [BUG-09.md](./BUG-09.md) | Kế thừa HW02 (chờ SV chạy lại report & duyệt) | _Chờ mở Issue #9_ |
+| `BUG-10` | Hồi quy `BUG-006` | `FR-08` | `FR08-EP-TC06` | [BUG-10.md](./BUG-10.md) | Kế thừa HW02 (chờ SV chạy lại report & duyệt) | _Chờ mở Issue #10_ |
+| `BUG-11` | Hồi quy `BUG-008` | `FR-08` | `FR08-EP-TC21`, `EP-TC22`, `EP-TC30`, `EP-TC31` | [BUG-11.md](./BUG-11.md) | Kế thừa HW02 (chờ SV chạy lại report & duyệt) | _Chờ mở Issue #11_ |
 
 > **Lưu ý về các ca Fail thuộc Câu hỏi mở đặc tả (không lập Bug Report):**
 > - `FR03-SR-TC04` (Email viết IN HOA ở Bước 1 trả `404`): **Câu hỏi mở `Q6`** — đặc tả `FR-03` không quy định email phân biệt chữ hoa/thường.
