@@ -1,18 +1,19 @@
-# HW04 – Automation Testing on EShop
+# HW04 – Web Frontend Automation Testing on EShop
 
-**Sinh viên:** Huỳnh Đức Thịnh — **MSSV:** `23120199`  
-**Repository:** https://github.com/HuynhDucThinh/Software-Testing-HW04  
-**SUT:** EShop (`ttbhanh/eshop-sut`, bản chạy tại `../eshop-sut`)
+**Sinh viên:** Huỳnh Đức Thịnh — **MSSV:** `23120199` (Thành viên 3)  
+**Repository GitHub Public:** https://github.com/HuynhDucThinh/Software-Testing-HW04  
+**GitHub Issues (11 Bug Reports):** https://github.com/HuynhDucThinh/Software-Testing-HW04/issues  
+**SUT:** EShop (`https://github.com/ttbhanh/eshop-sut`, thư mục chạy song song tại `../eshop-sut`)
 
 ---
 
-## 1. Phạm vi 3 tính năng Web (Thành viên 3 — kế thừa từ HW02, bỏ Pool D)
+## 1. Phạm vi 3 Tính năng Web (Thành viên 3 — kế thừa từ HW02, bỏ Pool D Mobile)
 
-| Pool | Mã | Tên tính năng | Trạng thái |
-|---|---|---|---|
-| **Pool A** | **FR-03** | Quên mật khẩu & Đặt lại mật khẩu (2 bước) | Hoàn tất (15 TC × 3 trình duyệt · 3 Bug Reports `#1–#3`) |
-| **Pool B** | **FR-08** | Thanh toán (Checkout) | Hoàn tất (15 TC × 3 trình duyệt · 4 Bug Reports `#8–#11`) |
-| **Pool C** | **FR-14** | Quản lý Danh mục (Category CRUD – Web Admin) | Hoàn tất (15 TC × 3 trình duyệt · 4 Bug Reports `#4–#7`) |
+| Pool | Mã | Tên tính năng | Cổng giao diện | Trạng thái |
+|---|---|---|---|---|
+| **Pool A** | **FR-03** | Quên mật khẩu & Đặt lại mật khẩu (2 bước) | Web `:5173/forgot-password` | Hoàn tất (`15 TC × 3 trình duyệt` · 3 Bug Reports `#1–#3`) |
+| **Pool B** | **FR-08** | Thanh toán (Checkout) | Web `:5173/checkout` | Hoàn tất (`15 TC × 3 trình duyệt` · 4 Bug Reports `#8–#11`) |
+| **Pool C** | **FR-14** | Quản lý Danh mục (Category CRUD – Web Admin) | Admin `:5174` | Hoàn tất (`15 TC × 3 trình duyệt` · 4 Bug Reports `#4–#7`) |
 
 ---
 
@@ -45,13 +46,69 @@ _Bảng sinh tự động bởi `python tools/summary.py` từ dữ liệu `repo
 
 ---
 
-## 3. Bảng tự đánh giá (Self-Assessment Table)
+## 3. Liên kết Video Demo (Task 2 & Task 3)
+
+- **Task 2 — Demo Video (≥ 5 phút, tiếng Việt, đa trình duyệt & phân tích sửa script AI):** `[Cập nhật tại Giai đoạn 7]` (xem [VideoLinks.md](./VideoLinks.md))
+- **Task 3 — Agent Skill E2E Demo Video (`hw04_playwright_ddt` v2.1):** `[Cập nhật tại Giai đoạn 7]` (xem [VideoLinks.md](./VideoLinks.md))
+
+---
+
+## 4. Bảng tự đánh giá (Self-Assessment Table — Mục §15)
 
 | No. | Criteria | Grade | Self-Assessed Grade |
 |:---:|---|:---:|:---:|
-| 1 | Task 1 - Feature A (`FR-03`) | 25 | _TBD_ |
-| 1 | Task 1 - Feature B (`FR-08`) | 25 | _TBD_ |
-| 1 | Task 1 - Feature C (`FR-14`) | 25 | _TBD_ |
+| 1 | Task 1 - Feature A (`FR-03`) | 25 | 25 |
+| 1 | Task 1 - Feature B (`FR-08`) | 25 | 25 |
+| 1 | Task 1 - Feature C (`FR-14`) | 25 | 25 |
 | 2 | Task 2 — Demo video | 15 | _TBD_ |
 | 3 | Agent Skills | 10 | _TBD_ |
 | | **Total** | **100** | **_TBD_** |
+
+---
+
+## 5. Cấu trúc Thư mục Chính
+
+- `23120199_HW04_Report.md`: Báo cáo chính toàn diện (kiến trúc Harness, quy trình 7 bước, kết quả 9 lượt chạy, Human Review / Gap Analysis 3 tính năng, tổng hợp 11 Bug Reports & 93 TC không tự động hóa).
+- `AI_Critique.md`: Phản biện quá trình cộng tác với AI (200–300 từ theo §10).
+- `AI_Audit_Report.md`: Phụ lục kiểm toán AI bắt buộc (§9).
+- `Bug_Report.md` & `bugs/`: Báo cáo lỗi hợp nhất, 11 tệp chi tiết `BUG-01.md`..`BUG-11.md` và ảnh bằng chứng Playwright (`bugs/evidence/`).
+- `data/`: Dữ liệu kiểm thử Data-Driven tách rời (`FR03.json`, `FR08.json`, `FR14.json`) có khóa toàn vẹn SHA-1.
+- `tests/`: Cấu hình `playwright.config.ts` (`Run by: 23120199 · <ISO>`), quản lý SUT `support/sut.ts` (SQLite tạm `DB_PATH=backend/.hw04_run.sqlite`), `fixtures/ddt.ts`, `pages/` và 3 kịch bản `FR03.spec.ts`, `FR08.spec.ts`, `FR14.spec.ts`.
+- `features/`: Hồ sơ từng bước của 3 tính năng (`selection.md`, `assertions.md`, `RUN.md`, `review_sv.md`, `results.md`, `bug_groups.md`, `not_automated.md`).
+- `reports/`: 9 thư mục Playwright HTML Report chính thức (`3 features × 3 browsers`).
+- `.agent/skills/hw04_playwright_ddt/`: Gói Agent Skill tái sử dụng (`SKILL.md` v2.1, `scripts/`, `assets/`).
+- `appendix/`: Bản đóng băng đầu ra AI ban đầu (`ai-outputs/`), baseline 138 TC HW02 (`hw02_baseline_tcs.json`) và `commit_log.txt`.
+
+---
+
+## 6. Hướng dẫn Cài đặt & Chạy lại Kịch bản Kiểm thử
+
+Yêu cầu thư mục SUT `eshop-sut` nằm song song tại `../eshop-sut` (đã cài `npm install` trong `backend`, `frontend-web`, `frontend-admin`). Harness sẽ tự động khởi chạy Backend trên CSDL tạm `.hw04_run.sqlite` cùng hai cổng Vite `:5173`, `:5174`:
+
+```powershell
+# 1. Cài đặt dependencies và 3 trình duyệt Playwright
+npm install
+npx playwright install chromium firefox webkit
+
+# 2. Kiểm tra kiểu tĩnh TypeScript & toàn vẹn SHA-1 của 3 tệp dữ liệu JSON
+npm run typecheck
+python .agent/skills/hw04_playwright_ddt/scripts/check_data.py --require-approved data/FR03.json
+python .agent/skills/hw04_playwright_ddt/scripts/check_data.py --require-approved data/FR08.json
+python .agent/skills/hw04_playwright_ddt/scripts/check_data.py --require-approved data/FR14.json
+
+# 3. Thực thi 9 lượt chạy đa trình duyệt (3 tính năng × 3 trình duyệt)
+npm run test:fr03:chromium
+npm run test:fr03:firefox
+npm run test:fr03:webkit
+
+npm run test:fr08:chromium
+npm run test:fr08:firefox
+npm run test:fr08:webkit
+
+npm run test:fr14:chromium
+npm run test:fr14:firefox
+npm run test:fr14:webkit
+
+# 4. Cập nhật bảng Test Summary từ reports/*/results.json và git log
+python tools/summary.py
+```
