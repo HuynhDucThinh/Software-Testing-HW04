@@ -1,0 +1,1003 @@
+==========================================================================
+GIT COMMIT LOG - HW04 AUTOMATION TESTING (23120199 - Huynh Duc Thinh)
+Repository : https://github.com/HuynhDucThinh/Software-Testing-HW04
+Generated  : 2026-12-14T00:29:18+07:00
+Total Commits               : 53
+Commits Touching *.spec.ts  : 13 (Requirement >= 8)
+==========================================================================
+
+--- [1] COMMITS MODIFYING TEST SCRIPTS (tests/*.spec.ts) ---
+ 1. 164db11 | 2026-12-13T22:06:00+07:00 | HW04[FR08] 5/7b - sua: chup anh bang chung attachEvidence dung thoi diem boc lo loi tren UI thay vi man hinh thanh cong chung
+ 2. a47dc74 | 2026-12-12T21:42:33+07:00 | HW04[FR08] 5/7a - sua: cho /cart render chong Pass gia EP-TC20, tach expect khoi step, don dead code va dong bo ten test
+ 3. 1a90ea3 | 2026-12-12T21:14:47+07:00 | HW04[FR08] 3/7: sinh spec data-driven FR08.spec.ts va bang assertions
+ 4. 42d03ce | 2026-12-12T20:41:00+07:00 | HW04[FR14] 5/7a - sua: bo expect.poll.catch, them sessionStorage guard cho adminToken, ghi orphan products va don dead code
+ 5. 81e210e | 2026-12-12T20:29:01+07:00 | HW04[FR14] 3/7: sinh spec data-driven FR14.spec.ts va bang assertions
+ 6. 19ecc94 | 2026-12-12T19:47:25+07:00 | HW04[FR03] 5/7g - sua: dung STATIC_DOM_TIMEOUT cho toHaveAttribute/toHaveURL sau khi phan hoi da chot
+ 7. c38d60e | 2026-12-12T19:42:16+07:00 | HW04[FR03] 5/7f - sua: bo expect cung trong step(), poll EP-TC30 doc lai validity moi vong
+ 8. 842b9b5 | 2026-12-12T19:42:14+07:00 | HW04[FR03] 5/7e - sua: them annotation 'Quan sat thuc te' (OTP, alert, goi API reset, URL) vao report
+ 9. 0173d40 | 2026-12-12T19:42:13+07:00 | HW04[FR03] 5/7d - sua: timeout ngan cho phan tu tinh, bo cho banner khi Buoc 1 da tra 404
+10. b415248 | 2026-12-12T19:42:11+07:00 | HW04[FR03] 5/7c - sua: regex URL neo dau/cuoi bang routeRegex()
+11. 156fcd7 | 2026-12-12T19:42:10+07:00 | HW04[FR03] 5/7b - sua: cho alert()/dieu huong that su xuat hien thay vi thoat khi vua co response (race condition)
+12. 51c47a5 | 2026-12-12T19:41:45+07:00 | HW04[FR03] 5/7a - sua: otpBanner dung tien to 'Ma OTP cua ban la:' tranh strict mode violation (9/15 TC gay)
+13. a5343f1 | 2026-12-12T19:14:53+07:00 | HW04[FR03] 3/7: sinh spec data-driven FR03.spec.ts va bang assertions
+
+--- [2] FULL REPOSITORY COMMIT HISTORY (WITH STAT) ---
+commit 73ce20957b33903d9c46cc55229c9224974e2c28
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-14T00:29:18+07:00
+
+    HW04: them issues_page.jpg, xuat AI_Audit_Report.md chon loc va 4 ban PDF bao cao
+
+ 23120199_HW04_Report.pdf       |  Bin 0 -> 639957 bytes
+ AI_Audit_Report.md             | 1410 ++++++++
+ AI_Audit_Report.pdf            |  Bin 0 -> 475224 bytes
+ AI_Critique.pdf                |  Bin 0 -> 91438 bytes
+ Bug_Report.md                  |    4 +
+ Bug_Report.pdf                 | 6998 ++++++++++++++++++++++++++++++++++++++++
+ appendix/prompt_log.md         | 1077 ++++++-
+ appendix/prompt_log_notes.toml |   98 +-
+ bugs/README.md                 |    4 +
+ bugs/issues_page.jpg           |  Bin 0 -> 75093 bytes
+ tools/export_pdfs.py           |  227 ++
+ 11 files changed, 9736 insertions(+), 82 deletions(-)
+
+commit 892a3d389d357ffa8efd473e05c7f6d69e6a1962
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-14T00:24:49+07:00
+
+    HW04: cap nhat 2 link video YouTube Unlisted (Task 2 & Task 3) va chot bang tu danh gia
+
+ 23120199_HW04_Report.md | 10 +++++-----
+ README.md               | 13 ++++++++-----
+ VideoLinks.md           | 17 ++++++++++-------
+ tools/summary.py        |  2 ++
+ 4 files changed, 25 insertions(+), 17 deletions(-)
+
+commit 73937c2501106ce97b921ee7b2257bb22db177ee
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-13T22:32:34+07:00
+
+    HW04: hoan thien AI_Critique.md (258 tu) va bo sung che do demo E2E co lap demo.py cho Agent Skill
+
+ .agent/skills/hw04_playwright_ddt/SKILL.md        |  17 ++
+ .agent/skills/hw04_playwright_ddt/scripts/demo.py | 218 ++++++++++++++++++++++
+ AI_Critique.md                                    |   2 +-
+ 3 files changed, 236 insertions(+), 1 deletion(-)
+
+commit 21538ec9c74ef1f939f87169050449529d225b18
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-13T22:24:54+07:00
+
+    HW04: hoan thien Giai doan 6 (23120199_HW04_Report.md, Bug_Report.md, VideoLinks.md, README.md va khung AI_Critique.md)
+
+ 23120199_HW04_Report.md | 361 +++++++++++++++++++++++++++++
+ AI_Critique.md          |  11 +
+ Bug_Report.md           | 587 ++++++++++++++++++++++++++++++++++++++++++++++++
+ README.md               |  85 +++++--
+ VideoLinks.md           |  25 +++
+ 5 files changed, 1055 insertions(+), 14 deletions(-)
+
+commit 6c23699cb33c93f93554dad3e8667c0e74b9f2bd
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-13T22:19:26+07:00
+
+    HW04[FR08]: hoan thien review_sv.md, mo GitHub Issues #8..#11 va xoa toan bo emoji trang tri
+
+ .agent/rules/hw04_rules.md                           | 14 +++++++-------
+ .agent/skills/hw04_playwright_ddt/SKILL.md           |  8 ++++----
+ .../hw04_playwright_ddt/scripts/merge_reports.py     |  2 +-
+ README.md                                            |  7 ++++---
+ bugs/README.md                                       | 10 +++++-----
+ features/FR03/bug_groups.md                          |  2 +-
+ features/FR03/review_sv.md                           |  4 ++--
+ features/FR08/bug_groups.md                          |  2 +-
+ features/FR08/review_sv.md                           | 20 ++++++++++++++++----
+ features/FR14/bug_groups.md                          |  2 +-
+ features/FR14/review_sv.md                           |  4 ++--
+ tools/summary.py                                     |  3 +++
+ 12 files changed, 47 insertions(+), 31 deletions(-)
+
+commit 1d78adfe89f33172327e88ada25b88b49da4c0ce
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-13T22:15:00+07:00
+
+    HW04[FR08]: cap nhat 3 report chinh thuc moi, anh bang chung khong trung va sua URL anh blob?raw=true cho BUG-01..11
+
+ README.md                                          |   6 +-
+ bugs/BUG-01.md                                     |   2 +-
+ bugs/BUG-02.md                                     |   6 +-
+ bugs/BUG-03.md                                     |   2 +-
+ bugs/BUG-04.md                                     |   2 +-
+ bugs/BUG-05.md                                     |   4 +-
+ bugs/BUG-06.md                                     |   2 +-
+ bugs/BUG-07.md                                     |   4 +-
+ bugs/BUG-08.md                                     |   9 +-
+ bugs/BUG-09.md                                     |   7 +-
+ bugs/BUG-10.md                                     |   7 +-
+ bugs/BUG-11.md                                     |   9 +-
+ .../FR08/FR08_BUG004_EP-TC14_tampered_1vnd.png     | Bin 18960 -> 28331 bytes
+ .../FR08/FR08_BUG004_SR-TC01_stale_price.png       | Bin 18960 -> 29205 bytes
+ .../FR08_BUG005_EP-TC20_duplicate_checkout.png     | Bin 18960 -> 22679 bytes
+ .../FR08_BUG006_EP-TC06_empty_cart_checkout.png    | Bin 18960 -> 26621 bytes
+ features/FR08/RUN.md                               |  10 +-
+ features/FR08/results.md                           |   6 +-
+ .../025a534b697afc66cc31eadb8de099e8926b5f51.md    | 259 -------------------
+ .../55173c81376787a493818e6deb6caf59de479c3b.md    | 257 -------------------
+ .../6f3e1e63c33b4a963b0996f7db4adfc0f031a3d8.md    | 250 ------------------
+ .../9312ab760b9643e8040059d965e3180017fee761.md    | 250 ------------------
+ .../b6e0bb5c15e9de74b6f4d0a37a713483e56385e1.md    | 177 -------------
+ .../0b123b32a353c1318c6b1b6057e803b1e6bfca76.md    | 176 +++++++++++++
+ .../161e053ed5624716f1b215a9c6d9becbe96b14ee.png   | Bin
+ .../1a028f204632a63c56138b18ea0802170d429e84.md    |   0
+ .../1d6fc848357ea5ece1dd5572066fb1e538c82a5c.md    |   0
+ .../3cd0acf1dce953a33e36bfd49cedebbf38b45a66.md}   | 256 +++++++++----------
+ .../42023688156793075b5a2982427e96cf31212169.md}   |   2 +-
+ .../4da95a19edbc2e7ed7e211c919558f276895d809.png   | Bin
+ .../6aecb1378482cfb9d2b84e1995da7f1742b9bfaa.png   | Bin
+ .../733b572cae2591ac62bd0106af577c0e0445dbcc.png   | Bin 0 -> 28408 bytes
+ .../736e6c7c424493faf871ab46d8798ffcdfda268c.md    | 259 +++++++++++++++++++
+ .../7d85c2a8036c65b41239b067eb62db6582d419d8.md    | 250 ++++++++++++++++++
+ .../914eefdfdaec0e1cd6f10fc2ea73434dcf780397.md}   | 150 +++++------
+ .../9294cee55ca3cfd7581916f3873c3e5aadd67994.md    |   0
+ .../988c87f9085e9e43297bc0c7e02f2e9ed176dba6.png   | Bin 0 -> 28331 bytes
+ .../9a0fc5789042e0f9d65b4d413c065ae4a82e22ea.png   | Bin
+ .../9ff7e786c7200d0e0991bcbec6c6f854466fffab.png   | Bin
+ .../aefb039353329b8cd999790dc8c1367cff64010c.png   | Bin 0 -> 26621 bytes
+ .../b1915f15b1038f23c376f022bb355bd1a1213e79.md    | 259 +++++++++++++++++++
+ .../c7718133778d3d6dc0167714e3c10daf9a3d7f41.png   | Bin
+ .../d1287e969d3415d39d2ae0487c464e44c9b51944.png   | Bin
+ .../dfe692203d616fbc3cad40a377e7c12d2c502d2b.md    | 250 ++++++++++++++++++
+ .../e8d2619df2705e7448ff4be89897501f8a90cd1f.png   | Bin
+ .../ed74669277de94c2ca5447131be5f710b648b047.png   | Bin
+ .../index.html                                     |   2 +-
+ .../results.json                                   | 258 +++++++++----------
+ .../025a534b697afc66cc31eadb8de099e8926b5f51.md    | 259 -------------------
+ .../55173c81376787a493818e6deb6caf59de479c3b.md    | 257 -------------------
+ .../6f3e1e63c33b4a963b0996f7db4adfc0f031a3d8.md    | 250 ------------------
+ .../9312ab760b9643e8040059d965e3180017fee761.md    | 250 ------------------
+ .../b6e0bb5c15e9de74b6f4d0a37a713483e56385e1.md    | 177 -------------
+ .../0b123b32a353c1318c6b1b6057e803b1e6bfca76.md    | 176 +++++++++++++
+ .../1a028f204632a63c56138b18ea0802170d429e84.md    |   0
+ .../1d6fc848357ea5ece1dd5572066fb1e538c82a5c.md    |   0
+ .../333321f9a9aad391b18b38f61058aaba0041d179.png   | Bin 0 -> 27923 bytes
+ .../3cd0acf1dce953a33e36bfd49cedebbf38b45a66.md}   | 256 +++++++++----------
+ .../42023688156793075b5a2982427e96cf31212169.md}   |   2 +-
+ .../432ee56fb185633cc8eb18ccf2b1cfc143e4ffc1.png   | Bin
+ .../4c7c3b027f475e0ac92417ace231fcc7216a516e.png   | Bin
+ .../5c82b3108f6e2697befc65126f405828c4f69e4e.png   | Bin
+ .../736e6c7c424493faf871ab46d8798ffcdfda268c.md    | 259 +++++++++++++++++++
+ .../7d85c2a8036c65b41239b067eb62db6582d419d8.md    | 250 ++++++++++++++++++
+ .../8e16540f29a8afe4829d53beff9f6ad3a5abe3ce.png   | Bin
+ .../9294cee55ca3cfd7581916f3873c3e5aadd67994.md    |   0
+ .../952f4faa0b9cd16223a3793cd0f8edf710c3447b.png   | Bin 0 -> 30041 bytes
+ .../98efb135d876aca06a89b1b5bf37b90e43b98558.png}  | Bin 29847 -> 29843 bytes
+ .../9ad50e740cd5fb15b3995a7d1f65ce8f0b4fc886.md}   | 154 ++++++------
+ .../b1915f15b1038f23c376f022bb355bd1a1213e79.md    | 259 +++++++++++++++++++
+ .../b2ada28ae0f60ed5f641f619883dfed2c1a5c393.png   | Bin
+ .../beaaeeacd186ff218196628393fb94ba331a3da6.png   | Bin
+ .../c180404eec06c8f6a1fbd2c9a27fbc078ac6379d.png   | Bin 0 -> 30014 bytes
+ .../dfe692203d616fbc3cad40a377e7c12d2c502d2b.md    | 250 ++++++++++++++++++
+ .../e8b7fc1adaabde4bb683543c3e4065d64388e480.png   | Bin
+ .../f354e8ede29f7973d541254fef82c256917855a8.png   | Bin
+ .../index.html                                     |   2 +-
+ .../results.json                                   | 278 ++++++++++-----------
+ .../28b400e8f1ac82c7d3df91bd6b0fcd063c725665.md    | 250 ------------------
+ .../55173c81376787a493818e6deb6caf59de479c3b.md    | 257 -------------------
+ .../795ce70ffb4c529cea820926629cb809860dc7c2.md    | 250 ------------------
+ .../c37da920496465af32b94818995d46ab89f9d0c0.md    | 259 -------------------
+ .../ffae264bfde7d48961317961c99ccefc53da228d.md    | 177 -------------
+ .../002636cc47d313aa598f8d47d273af9b23d3c0b0.png   | Bin
+ .../075b198a84fb2f3e542a4bab85b04fec60d3f56b.png   | Bin
+ .../1a028f204632a63c56138b18ea0802170d429e84.md}   |   9 -
+ .../1dfdfbf55d185a4d9caa0db78fc112fb1cf86792.md    | 259 +++++++++++++++++++
+ .../1efbe86ba171ae14574ccc62f5e3cb9e2063bcad.md}   | 256 +++++++++----------
+ .../2e2325a6ea05fc5e9ee9787207c4f2568c81d2a2.png   | Bin
+ .../2ecd9763911360de52e4266a62c61d0f7b4765d1.png   | Bin
+ .../348c7b620dc7a5a976089ab64a55ec7fb7c25c3e.md    | 176 +++++++++++++
+ .../4dbaf0c6be8cd32323b06ede7ba9d6e4b6922a67.png   | Bin
+ .../5af5517078bcf0ba32c4319e05d0665ea868f23f.png   | Bin
+ .../7103941eef7bd2915074a2fd83a584c6d8b0fd6f.png   | Bin
+ .../714fdd4a0a7f129e79bf206d0e026d36a6890997.png   | Bin 0 -> 70910 bytes
+ .../736e6c7c424493faf871ab46d8798ffcdfda268c.md    | 259 +++++++++++++++++++
+ .../86c1307791b268a22541958212650e101fe8ae16.md    |   0
+ .../914eefdfdaec0e1cd6f10fc2ea73434dcf780397.md}   | 150 +++++------
+ .../9421963ec5e78cb5c812327af6f3fb6a0a175781.md    | 250 ++++++++++++++++++
+ .../9c76bc7309c9e747cb69fc1d1be4ab14b3e9b7fe.md    | 250 ++++++++++++++++++
+ .../ae6266b406ac68ca5de799ddc10ef57e82b0a45e.png   | Bin 0 -> 66129 bytes
+ .../bf76afb246f9862552f654ec186664290d12bae5.png   | Bin
+ .../c3a360b9efc614d356466560804648e70f5a5a7f.png   | Bin
+ .../c911cb8831e8db17d02594a1399a123422822e18.md    |   0
+ .../d8dfd0176a13714d0909e2ba6111349b44d0203b.md}   |   2 +-
+ .../e8bd341c93fad863f8c571020755fe509f269263.png   | Bin 0 -> 70932 bytes
+ .../index.html                                     |   2 +-
+ .../results.json                                   | 258 +++++++++----------
+ 108 files changed, 4636 insertions(+), 4638 deletions(-)
+
+commit b8785b4ffd913e648c5377841eed8b9c3ec4e1ed
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-13T22:07:39+07:00
+
+    HW04[FR08]: soan 4 bug report BUG-08..11 tu HW02 va bo sung so sanh HW02 trong results.md
+
+ bugs/BUG-08.md           | 47 +++++++++++++++++++++++++++++++++++++++++++++++
+ bugs/BUG-09.md           | 41 +++++++++++++++++++++++++++++++++++++++++
+ bugs/BUG-10.md           | 38 ++++++++++++++++++++++++++++++++++++++
+ bugs/BUG-11.md           | 46 ++++++++++++++++++++++++++++++++++++++++++++++
+ bugs/README.md           |  4 ++++
+ features/FR08/results.md |  9 +++++++++
+ 6 files changed, 185 insertions(+)
+
+commit 3de2b8d51eddf53529a003324548d9a225975001
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-13T22:06:00+07:00
+
+    HW04: cap nhat summary README sau FR-08 buoc 5/7b (13 commits spec)
+
+ README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 164db11170e5fca740924345a3f3c23d2ee316ca
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-13T22:06:00+07:00
+
+    HW04[FR08] 5/7b - sua: chup anh bang chung attachEvidence dung thoi diem boc lo loi tren UI thay vi man hinh thanh cong chung
+
+ features/FR08/review_sv.md | 11 ++++++-----
+ tests/FR08.spec.ts         | 21 +++++++++++++++++----
+ 2 files changed, 23 insertions(+), 9 deletions(-)
+
+commit e4b823f9ac8dbfcf0bacc3df2370e3fc0f9a7b4e
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-13T22:03:44+07:00
+
+    HW04[FR14]: mo GitHub Issues #4..#7 cho BUG-04..07 va cap nhat bugs/README.md
+
+ bugs/README.md | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+commit 25b29060a952e7cdd0e3ac60ed09cecb76275fe1
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-13T22:02:54+07:00
+
+    HW04[FR14]: hoan thien muc 3-4 review_sv.md
+
+ features/FR14/review_sv.md | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+commit acbd7256bf98bcbff139dc5adfb8c7891d59391e
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-13T00:16:53+07:00
+
+    HW04[FR14]: soan 4 bug report BUG-04..07 tu HW02 va bo sung so sanh HW02 + Q1/Q8 trong results.md
+
+ bugs/BUG-04.md           | 42 ++++++++++++++++++++++++++++++++++++++++++
+ bugs/BUG-05.md           | 46 ++++++++++++++++++++++++++++++++++++++++++++++
+ bugs/BUG-06.md           | 41 +++++++++++++++++++++++++++++++++++++++++
+ bugs/BUG-07.md           | 46 ++++++++++++++++++++++++++++++++++++++++++++++
+ bugs/README.md           | 18 ++++++++++++------
+ features/FR14/results.md |  9 +++++++++
+ 6 files changed, 196 insertions(+), 6 deletions(-)
+
+commit 64c9f364a1c01b77e9050e1c8c27cf51d3a1cea2
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-13T00:14:08+07:00
+
+    HW04[FR03]: hoan thien BUG-03.md va mo GitHub Issue #3 kem anh bang chung
+
+ bugs/BUG-03.md | 89 +++++++++++++++++++++++++++++++++++++++++-----------------
+ bugs/README.md |  2 +-
+ 2 files changed, 64 insertions(+), 27 deletions(-)
+
+commit e6dd3ccbed31fd1ab7af8d14653a5ca8c60c419b
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-13T00:10:59+07:00
+
+    HW04[FR03]: bo sung muc so sanh HW02 va cau hoi mo Q6 trong results.md
+
+ features/FR03/results.md | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+commit 759bad6e6653e181df40a2b421ba6b7e3b814d91
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-13T00:09:46+07:00
+
+    HW04: nang cap Agent Skill hw04_playwright_ddt len v2.1 va cap nhat template (bai hoc tu FR-14 & FR-08)
+
+ .agent/skills/hw04_playwright_ddt/SKILL.md         |  47 ++++---
+ .../assets/page-object.template.ts                 |  46 ++++++-
+ .../hw04_playwright_ddt/assets/spec.template.ts    | 148 ++++++++++++++++-----
+ 3 files changed, 184 insertions(+), 57 deletions(-)
+
+commit 770adfdcb4bbb27abad39222696cbc20017da069
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T21:50:49+07:00
+
+    HW04[FR08] 6-7/7: 3 report chinh thuc, results, bug_groups, not_automated va anh bang chung FR-08
+
+ README.md                                          |    7 +-
+ .../FR08/FR08_BUG004_EP-TC14_tampered_1vnd.png     |  Bin 0 -> 18960 bytes
+ .../FR08/FR08_BUG004_EP-TC24_editable_total.png    |  Bin 0 -> 31243 bytes
+ .../FR08/FR08_BUG004_SR-TC01_stale_price.png       |  Bin 0 -> 18960 bytes
+ .../FR08/FR08_BUG005_BV-TC01_cart_not_cleared.png  |  Bin 0 -> 22679 bytes
+ .../FR08_BUG005_EP-TC20_duplicate_checkout.png     |  Bin 0 -> 18960 bytes
+ .../FR08_BUG006_EP-TC06_empty_cart_checkout.png    |  Bin 0 -> 18960 bytes
+ .../FR08/FR08_BUG008_EP-TC21_unauth_checkout.png   |  Bin 0 -> 25582 bytes
+ ...08_BUG008_EP-TC31_green_submit_and_currency.png |  Bin 0 -> 29205 bytes
+ features/FR08/RUN.md                               |   13 +-
+ features/FR08/bug_groups.md                        |   64 +
+ features/FR08/not_automated.md                     |   21 +
+ features/FR08/results.md                           |   36 +
+ .../025a534b697afc66cc31eadb8de099e8926b5f51.md    |  259 +++
+ .../08184f3bcade56683f26ac1cc27407e181e72e84.md    |  262 +++
+ .../161e053ed5624716f1b215a9c6d9becbe96b14ee.png   |  Bin 0 -> 25069 bytes
+ .../1a028f204632a63c56138b18ea0802170d429e84.md    |  304 +++
+ .../1d6fc848357ea5ece1dd5572066fb1e538c82a5c.md    |  262 +++
+ .../4da95a19edbc2e7ed7e211c919558f276895d809.png   |  Bin 0 -> 31243 bytes
+ .../55173c81376787a493818e6deb6caf59de479c3b.md    |  257 +++
+ .../6aecb1378482cfb9d2b84e1995da7f1742b9bfaa.png   |  Bin 0 -> 28208 bytes
+ .../6f3e1e63c33b4a963b0996f7db4adfc0f031a3d8.md    |  250 +++
+ .../9294cee55ca3cfd7581916f3873c3e5aadd67994.md    |  263 +++
+ .../9312ab760b9643e8040059d965e3180017fee761.md    |  250 +++
+ .../9a0fc5789042e0f9d65b4d413c065ae4a82e22ea.png   |  Bin 0 -> 25582 bytes
+ .../9ff7e786c7200d0e0991bcbec6c6f854466fffab.png   |  Bin 0 -> 22679 bytes
+ .../b6e0bb5c15e9de74b6f4d0a37a713483e56385e1.md    |  177 ++
+ .../c7718133778d3d6dc0167714e3c10daf9a3d7f41.png   |  Bin 0 -> 29205 bytes
+ .../d1287e969d3415d39d2ae0487c464e44c9b51944.png   |  Bin 0 -> 30646 bytes
+ .../e8d2619df2705e7448ff4be89897501f8a90cd1f.png   |  Bin 0 -> 22499 bytes
+ .../ed74669277de94c2ca5447131be5f710b648b047.png   |  Bin 0 -> 18960 bytes
+ .../edf1f4418c4496cc9cca1366e3047268cbca51ec.md    |  278 +++
+ .../ef59a163f366c0140904c9be2c6328fba57412b5.md    |  277 +++
+ reports/FR08_chromium_20261212T214258/index.html   |   49 +
+ reports/FR08_chromium_20261212T214258/results.json | 2128 +++++++++++++++++++
+ .../025a534b697afc66cc31eadb8de099e8926b5f51.md    |  259 +++
+ .../08184f3bcade56683f26ac1cc27407e181e72e84.md    |  262 +++
+ .../1d6fc848357ea5ece1dd5572066fb1e538c82a5c.md    |  262 +++
+ .../432ee56fb185633cc8eb18ccf2b1cfc143e4ffc1.png   |  Bin 0 -> 27021 bytes
+ .../4b0241f9c8f6114963dc89c16488c4449d57d06d.png   |  Bin 0 -> 29847 bytes
+ .../4c7c3b027f475e0ac92417ace231fcc7216a516e.png   |  Bin 0 -> 32449 bytes
+ .../5447b18c9252463c72347022f6aa10ffc408800d.md    |  313 +++
+ .../55173c81376787a493818e6deb6caf59de479c3b.md    |  257 +++
+ .../5c82b3108f6e2697befc65126f405828c4f69e4e.png   |  Bin 0 -> 30749 bytes
+ .../6f3e1e63c33b4a963b0996f7db4adfc0f031a3d8.md    |  250 +++
+ .../8e16540f29a8afe4829d53beff9f6ad3a5abe3ce.png   |  Bin 0 -> 17479 bytes
+ .../9294cee55ca3cfd7581916f3873c3e5aadd67994.md    |  263 +++
+ .../9312ab760b9643e8040059d965e3180017fee761.md    |  250 +++
+ .../b2ada28ae0f60ed5f641f619883dfed2c1a5c393.png   |  Bin 0 -> 24129 bytes
+ .../b6e0bb5c15e9de74b6f4d0a37a713483e56385e1.md    |  177 ++
+ .../beaaeeacd186ff218196628393fb94ba331a3da6.png   |  Bin 0 -> 26976 bytes
+ .../e8b7fc1adaabde4bb683543c3e4065d64388e480.png   |  Bin 0 -> 23991 bytes
+ .../edf1f4418c4496cc9cca1366e3047268cbca51ec.md    |  278 +++
+ .../ef59a163f366c0140904c9be2c6328fba57412b5.md    |  277 +++
+ .../f354e8ede29f7973d541254fef82c256917855a8.png   |  Bin 0 -> 32965 bytes
+ reports/FR08_firefox_20261212T214345/index.html    |   49 +
+ reports/FR08_firefox_20261212T214345/results.json  | 2136 ++++++++++++++++++++
+ .../002636cc47d313aa598f8d47d273af9b23d3c0b0.png   |  Bin 0 -> 72742 bytes
+ .../075b198a84fb2f3e542a4bab85b04fec60d3f56b.png   |  Bin 0 -> 63346 bytes
+ .../0e1fccf6d46c324a02a3ae5fcb2c243a3eec6f85.md    |  277 +++
+ .../1a028f204632a63c56138b18ea0802170d429e84.md    |  304 +++
+ .../28b400e8f1ac82c7d3df91bd6b0fcd063c725665.md    |  250 +++
+ .../2e2325a6ea05fc5e9ee9787207c4f2568c81d2a2.png   |  Bin 0 -> 62304 bytes
+ .../2ecd9763911360de52e4266a62c61d0f7b4765d1.png   |  Bin 0 -> 80317 bytes
+ .../34e4a15e93990be86317b4750a3b526ea232e0c9.md    |  262 +++
+ .../4dbaf0c6be8cd32323b06ede7ba9d6e4b6922a67.png   |  Bin 0 -> 73591 bytes
+ .../55173c81376787a493818e6deb6caf59de479c3b.md    |  257 +++
+ .../5af5517078bcf0ba32c4319e05d0665ea868f23f.png   |  Bin 0 -> 70166 bytes
+ .../7103941eef7bd2915074a2fd83a584c6d8b0fd6f.png   |  Bin 0 -> 62741 bytes
+ .../795ce70ffb4c529cea820926629cb809860dc7c2.md    |  250 +++
+ .../86c1307791b268a22541958212650e101fe8ae16.md    |  262 +++
+ .../bf76afb246f9862552f654ec186664290d12bae5.png   |  Bin 0 -> 78651 bytes
+ .../c37da920496465af32b94818995d46ab89f9d0c0.md    |  259 +++
+ .../c3a360b9efc614d356466560804648e70f5a5a7f.png   |  Bin 0 -> 51154 bytes
+ .../c911cb8831e8db17d02594a1399a123422822e18.md    |  263 +++
+ .../edf1f4418c4496cc9cca1366e3047268cbca51ec.md    |  278 +++
+ .../ffae264bfde7d48961317961c99ccefc53da228d.md    |  177 ++
+ reports/FR08_webkit_20261212T214506/index.html     |   49 +
+ reports/FR08_webkit_20261212T214506/results.json   | 2128 +++++++++++++++++++
+ 79 files changed, 15203 insertions(+), 3 deletions(-)
+
+commit feae20d2efd87a7169c8b8ed22f79bd958c578d6
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T21:42:34+07:00
+
+    HW04: cap nhat summary README sau FR-08 buoc 5/7 (12 commits spec)
+
+ README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit a47dc7444e52f119fc9994e3a7985fb127560cc8
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T21:42:33+07:00
+
+    HW04[FR08] 5/7a - sua: cho /cart render chong Pass gia EP-TC20, tach expect khoi step, don dead code va dong bo ten test
+
+ tests/FR08.spec.ts                | 18 ++++++++++++------
+ tests/pages/shop-checkout.page.ts | 21 ---------------------
+ 2 files changed, 12 insertions(+), 27 deletions(-)
+
+commit 8a34b42f7c2f31471c054f8c6360dfbae69a866b
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T21:42:33+07:00
+
+    HW04[FR08] 4-5/7: RUN.md luot thu 1 va review_sv.md
+
+ features/FR08/RUN.md       | 35 +++++++++++++++++++++++++++++++++++
+ features/FR08/review_sv.md | 25 +++++++++++++++++++++++++
+ 2 files changed, 60 insertions(+)
+
+commit 344f2eb0148a7ac014c872846f590c7da7bf52b6
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T21:14:47+07:00
+
+    HW04: cap nhat summary README sau FR-08 buoc 3/7 (11 commits spec)
+
+ README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 1a90ea385de0f0b0a1a8d1bf3fab93340a210dd8
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T21:14:47+07:00
+
+    HW04[FR08] 3/7: sinh spec data-driven FR08.spec.ts va bang assertions
+
+ appendix/ai-outputs/FR08/step3/FR08.spec.ts.txt | 974 ++++++++++++++++++++++++
+ appendix/ai-outputs/FR08/step3/assertions.md    |  40 +
+ appendix/ai-outputs/INDEX.md                    |   2 +
+ features/FR08/assertions.md                     |  40 +
+ tests/FR08.spec.ts                              | 974 ++++++++++++++++++++++++
+ 5 files changed, 2030 insertions(+)
+
+commit b65fbfb0e19f7b24655042da19eb1f44d4179ff4
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T21:10:52+07:00
+
+    HW04[FR08] 2/7: page object ShopCheckoutPage va helper API san pham
+
+ .../FR08/step2/shop-checkout.page.ts.txt           | 214 +++++++++++++++++++++
+ appendix/ai-outputs/INDEX.md                       |   1 +
+ tests/fixtures/ddt.ts                              |  35 +++-
+ tests/pages/shop-checkout.page.ts                  | 214 +++++++++++++++++++++
+ 4 files changed, 463 insertions(+), 1 deletion(-)
+
+commit 4d76b4322462d67f24a0793198f7640f13dd01fc
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T21:09:50+07:00
+
+    HW04[FR08] 1/7b: SV duyet 15 TC va assumptions cho FR-08
+
+ data/FR08.json             | 32 ++++++++++++++++----------------
+ features/FR08/selection.md |  2 +-
+ 2 files changed, 17 insertions(+), 17 deletions(-)
+
+commit fd7446b3541bc84de92a961d92a8037d649952e3
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T21:01:56+07:00
+
+    HW04[FR08] 1/7: chon TC va tao data JSON
+
+ README.md                                   |   2 +-
+ appendix/ai-outputs/FR08/step1/FR08.json    | 372 ++++++++++++++++++++++++++++
+ appendix/ai-outputs/FR08/step1/selection.md |  71 ++++++
+ appendix/ai-outputs/INDEX.md                |   2 +
+ data/FR08.json                              | 372 ++++++++++++++++++++++++++++
+ features/FR08/selection.md                  |  71 ++++++
+ 6 files changed, 889 insertions(+), 1 deletion(-)
+
+commit 21b3fb9400be678bcbb0e6f039875232b2fdaf57
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T20:50:51+07:00
+
+    HW04[FR14] 6-7/7: 3 report chinh thuc, results, bug_groups, not_automated va anh bang chung FR-14
+
+ README.md                                          |    7 +-
+ bugs/evidence/FR14/FR14-EP-TC17.png                |  Bin 0 -> 24952 bytes
+ bugs/evidence/FR14/FR14-EP-TC23.png                |  Bin 0 -> 22015 bytes
+ bugs/evidence/FR14/FR14-EP-TC28.png                |  Bin 0 -> 23410 bytes
+ bugs/evidence/FR14/FR14-EP-TC30.png                |  Bin 0 -> 23410 bytes
+ bugs/evidence/FR14/FR14-EP-TC31.png                |  Bin 0 -> 24334 bytes
+ bugs/evidence/FR14/FR14-OB-TC01.png                |  Bin 0 -> 19223 bytes
+ features/FR14/RUN.md                               |   11 +
+ features/FR14/bug_groups.md                        |   34 +
+ features/FR14/not_automated.md                     |   26 +
+ features/FR14/results.md                           |   36 +
+ .../2103ebe02cf24f490856b0530ebf2bd129e28b60.png   |  Bin 0 -> 24334 bytes
+ .../27ced11d738a278592e3ee924312c6b6746bfb87.md    |  280 +++
+ .../29d92e8aa69b480d3e79f7b3f5e1a6ba3f70d3f5.png   |  Bin 0 -> 24395 bytes
+ .../352a86f860154a82f51fd2482998edd400999cde.png   |  Bin 0 -> 26759 bytes
+ .../486e7fb19326a4b21c176c8c8df06d27518c271e.png   |  Bin 0 -> 19223 bytes
+ .../6c54bd28af5618f4b3b6dd58f1868d274a9a4c44.png   |  Bin 0 -> 21785 bytes
+ .../77ea7214d6baf060c7fe982ab052e82c3ad89037.png   |  Bin 0 -> 24903 bytes
+ .../8468afe1a783e9190720401295594b843491b171.md    |  324 ++++
+ .../883b4ca2cc08e0f5ab945f1597341230ca71ef4c.png   |  Bin 0 -> 21806 bytes
+ .../988e6c8e4e90ef8964105e92792befd34184ad4b.png   |  Bin 0 -> 24952 bytes
+ .../9a02645dee8fdc38e00b96c992d43d05e1c896bb.png   |  Bin 0 -> 22015 bytes
+ .../ab6d7d4fc6628ed16dc04421bac0538a061b2109.md    |  304 ++++
+ .../b49ba761f6bf34cf5229085f828fad48e9ad2ff1.png   |  Bin 0 -> 24499 bytes
+ .../b792d9088bea461421ee8bd5155a9f200d65981c.png   |  Bin 0 -> 25634 bytes
+ .../b7f1c1bb7302f25f583695dcf631afe027d1e248.md    |  324 ++++
+ .../b88049bd90bc0cb45cb72260f3c680587ef40c70.png   |  Bin 0 -> 23410 bytes
+ .../be4de13f54538deecea1e896812a750b7a7165bf.md    |  324 ++++
+ .../dca79b27360203377961d8495f3fd5b8a95a1b53.png   |  Bin 0 -> 25630 bytes
+ .../dd4da0b94d0b92494e6cba004d23e7215c115fd5.md    |  324 ++++
+ .../f4a9a75882c586ac2f18c88a441f7f4d3c219861.png   |  Bin 0 -> 23443 bytes
+ .../f68ccc59ae23344273425d1774712456fa3ea503.md    |  238 +++
+ .../fce29ccf58eace982cadee167606e5711b75a943.md    |  182 ++
+ .../ff7ed27bcfe67b6b11d61beb7434dd455f151e1b.md    |  324 ++++
+ reports/FR14_chromium_20261212T204241/index.html   |   49 +
+ reports/FR14_chromium_20261212T204241/results.json | 1921 ++++++++++++++++++++
+ .../0a2ff4511013911600efbe96ac8432126e0abe96.md    |  324 ++++
+ .../0c4cbf05463f723f8feb96822b4e145f34a903c5.png   |  Bin 0 -> 23377 bytes
+ .../0fe6519659ca75ac15eff4255c2429737d5740b6.png   |  Bin 0 -> 25122 bytes
+ .../1f9e07a0603782dbf6733b159e21a782d176eea9.png   |  Bin 0 -> 25247 bytes
+ .../27ced11d738a278592e3ee924312c6b6746bfb87.md    |  280 +++
+ .../42a99d69e0f91b3600b3eeace103dab83ff97005.png   |  Bin 0 -> 25070 bytes
+ .../5c501ac39d4269b16bc26d3b5fe5735acb7f03f5.png   |  Bin 0 -> 25728 bytes
+ .../6bda92fec74cdb25cb62e9baff219897615f8b37.png   |  Bin 0 -> 26485 bytes
+ .../729b77ca2e9d311c02ddd8d1a2843df583a22fbe.png   |  Bin 0 -> 19651 bytes
+ .../78be6db84f3243dcbf3df20d7e3ce4545edfb6e1.png   |  Bin 0 -> 26334 bytes
+ .../8468afe1a783e9190720401295594b843491b171.md    |  324 ++++
+ .../8f7a84eacccf8ba41aa64906da0aa72470d53257.png   |  Bin 0 -> 25668 bytes
+ .../97ba30838b9e8192c4547bf3ff0abf0f78b7f8de.png   |  Bin 0 -> 23836 bytes
+ .../9e37cf4adfe7e292cfd4c451195a32f7093e7262.md    |  324 ++++
+ .../a42324c2f5ca60d52b2fde2b9aa0125f53caf61b.png   |  Bin 0 -> 27778 bytes
+ .../ab6d7d4fc6628ed16dc04421bac0538a061b2109.md    |  304 ++++
+ .../ad87e6e0b51edf399c4729a16a816b01a91c8965.png   |  Bin 0 -> 23837 bytes
+ .../b170c429774eeff96215cf1af336b3afcc485df5.png   |  Bin 0 -> 22380 bytes
+ .../b7f1c1bb7302f25f583695dcf631afe027d1e248.md    |  324 ++++
+ .../bf3d182ebb0bc91771f5d2754c0e75628036d94f.png   |  Bin 0 -> 23336 bytes
+ .../dd4da0b94d0b92494e6cba004d23e7215c115fd5.md    |  324 ++++
+ .../f68ccc59ae23344273425d1774712456fa3ea503.md    |  238 +++
+ .../fce29ccf58eace982cadee167606e5711b75a943.md    |  182 ++
+ reports/FR14_firefox_20261212T204322/index.html    |   49 +
+ reports/FR14_firefox_20261212T204322/results.json  | 1921 ++++++++++++++++++++
+ .../0352766e963ea20a1cc3e9181a2ce23c1d30dc30.md    |  324 ++++
+ .../0d20d6858ec757268ff341f61fed4a9f67316827.png   |  Bin 0 -> 72117 bytes
+ .../147c477ea0ec97d0bd77445b3916ee13677a2a5b.png   |  Bin 0 -> 63333 bytes
+ .../2464ba4488f30d8f526c129d78a993b7a412cd2a.png   |  Bin 0 -> 69454 bytes
+ .../27ced11d738a278592e3ee924312c6b6746bfb87.md    |  280 +++
+ .../33816373ed870bbb739c407e53ea2f6523ef0f58.png   |  Bin 0 -> 73450 bytes
+ .../57e48b875e0eebf1d9624e508fe35e7db613d59f.md    |  324 ++++
+ .../5b23ccce8ab02e54f2a345281a5da418fca63f57.md    |  324 ++++
+ .../6a6b05c373e2314da0e97a45bc7a4e77f986b04d.png   |  Bin 0 -> 62608 bytes
+ .../8c75b0ddc4416963d18ef411661e1e81d8fb597d.png   |  Bin 0 -> 54772 bytes
+ .../8f8abf7e2bb77fdbdac204e09d4b05a2cd97569d.png   |  Bin 0 -> 63219 bytes
+ .../9441532337c62417e45e0ea4068d46d3bb2f5c38.png   |  Bin 0 -> 70722 bytes
+ .../95e397e5d3978db1e28ae7ca789ce4585f127d2a.png   |  Bin 0 -> 70466 bytes
+ .../a97d7620b649de7062eb5cb2c559a00c48b33f2f.png   |  Bin 0 -> 69070 bytes
+ .../ab6d7d4fc6628ed16dc04421bac0538a061b2109.md    |  304 ++++
+ .../b8c6bfd7ed24d4d6a79e885ad93fb487bf3c46c8.png   |  Bin 0 -> 66581 bytes
+ .../be6f5baa518ddcb206a72c218bfc52804a2e633e.md    |  324 ++++
+ .../c7230ae2b73592748b370d3265aa71e6a8ea19a4.png   |  Bin 0 -> 66603 bytes
+ .../c7d5fef66ae821b3da1675e595163b1cee352d69.png   |  Bin 0 -> 76686 bytes
+ .../d3bd21a3c0d68ebf6f2b180c968503b193a93440.png   |  Bin 0 -> 69339 bytes
+ .../ecbd3aa8d6c7d9630c03ec2ab566b905694912f4.png   |  Bin 0 -> 58512 bytes
+ .../f68ccc59ae23344273425d1774712456fa3ea503.md    |  238 +++
+ .../f911466cf0ec9c465d9393b1c36bf419e0020c93.md    |  324 ++++
+ .../fce29ccf58eace982cadee167606e5711b75a943.md    |  182 ++
+ reports/FR14_webkit_20261212T204500/index.html     |   49 +
+ reports/FR14_webkit_20261212T204500/results.json   | 1921 ++++++++++++++++++++
+ 87 files changed, 13894 insertions(+), 2 deletions(-)
+
+commit fe2c29b9738d3db8ab6cade4a88ac1330a4f76f7
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T20:41:01+07:00
+
+    HW04: cap nhat summary README (10 commits spec)
+
+ README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 42d03ce4bf3253419daf64e9dfdae8e42d032545
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T20:41:00+07:00
+
+    HW04[FR14] 5/7a - sua: bo expect.poll.catch, them sessionStorage guard cho adminToken, ghi orphan products va don dead code
+
+ tests/FR14.spec.ts                 | 67 ++++++++++++++++++++------------------
+ tests/pages/admin-category.page.ts | 19 +++--------
+ 2 files changed, 41 insertions(+), 45 deletions(-)
+
+commit 7e906097a06818a502ebecea4b8fe9da0dccb2f9
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T20:41:00+07:00
+
+    HW04[FR14] 4-5/7: RUN.md luot thu 1 va review_sv.md
+
+ features/FR14/RUN.md       | 35 +++++++++++++++++++++++++++++++++++
+ features/FR14/review_sv.md | 25 +++++++++++++++++++++++++
+ 2 files changed, 60 insertions(+)
+
+commit 224d0a066c3d60f440de9eb9e7296cd98691b28a
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T20:29:01+07:00
+
+    HW04: cap nhat summary README sau FR-14 buoc 3/7 (9 commits spec)
+
+ README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 81e210e1cd2967800a41f13626093ace562a735b
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T20:29:01+07:00
+
+    HW04[FR14] 3/7: sinh spec data-driven FR14.spec.ts va bang assertions
+
+ appendix/ai-outputs/FR14/step3/FR14.spec.ts.txt | 628 ++++++++++++++++++++++++
+ appendix/ai-outputs/FR14/step3/assertions.md    |  40 ++
+ appendix/ai-outputs/INDEX.md                    |   2 +
+ features/FR14/assertions.md                     |  40 ++
+ tests/FR14.spec.ts                              | 628 ++++++++++++++++++++++++
+ 5 files changed, 1338 insertions(+)
+
+commit 74b238b6d39a266681cf7efbeeaa06a9e0eeac96
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T20:26:42+07:00
+
+    HW04[FR14] 2/7: page object AdminCategoryPage va helper API danh muc
+
+ .../FR14/step2/admin-category.page.ts.txt          | 171 +++++++++++++++++++++
+ appendix/ai-outputs/INDEX.md                       |   1 +
+ tests/fixtures/ddt.ts                              |  18 ++-
+ tests/pages/admin-category.page.ts                 | 171 +++++++++++++++++++++
+ 4 files changed, 360 insertions(+), 1 deletion(-)
+
+commit 786e3d91144e0bfcaa852ef8d5b96c0bad176e0d
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T20:26:14+07:00
+
+    HW04[FR14] 1/7b: SV duyet 15 TC va assumptions cho FR-14
+
+ data/FR14.json             | 32 ++++++++++++++++----------------
+ features/FR14/selection.md |  2 +-
+ 2 files changed, 17 insertions(+), 17 deletions(-)
+
+commit ee5d98f5421ad30bac90b8963a30afce5545d85f
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T20:25:11+07:00
+
+    HW04[FR14] 1/7: chon 15 TC Web Admin va tao data/FR14.json
+
+ README.md                                   |   2 +-
+ appendix/ai-outputs/FR14/step1/FR14.json    | 337 ++++++++++++++++++++++++++++
+ appendix/ai-outputs/FR14/step1/selection.md |  71 ++++++
+ appendix/ai-outputs/INDEX.md                |   2 +
+ data/FR14.json                              | 337 ++++++++++++++++++++++++++++
+ features/FR14/selection.md                  |  71 ++++++
+ 6 files changed, 819 insertions(+), 1 deletion(-)
+
+commit aef4ed4cbcc75195781c2019bee9f040f60fe20e
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T20:20:21+07:00
+
+    HW04[FR03]: tao GitHub Issues #1 (BUG-01) va #2 (BUG-02) kem anh bang chung
+
+ bugs/BUG-01.md | 47 +++++++++++++++++++++++++----------------
+ bugs/BUG-02.md | 66 ++++++++++++++++++++++++++++++++--------------------------
+ bugs/README.md |  6 +++---
+ 3 files changed, 68 insertions(+), 51 deletions(-)
+
+commit 1df3da570be3512500733adb44159e491a8aa7b7
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T20:18:22+07:00
+
+    HW04[FR03]: sua B2 (merge_reports gom OTP dong), B3 (cap nhat assertions.md) va khung du kien B1 (BUG-01..03 + anh bang chung)
+
+ .../hw04_playwright_ddt/scripts/merge_reports.py   |   2 ++
+ bugs/BUG-01.md                                     |  26 +++++++++++++++++
+ bugs/BUG-02.md                                     |  32 +++++++++++++++++++++
+ bugs/BUG-03.md                                     |  28 ++++++++++++++++++
+ bugs/README.md                                     |  12 ++++++++
+ bugs/evidence/FR03/FR03-BV-TC03.png                | Bin 0 -> 20553 bytes
+ bugs/evidence/FR03/FR03-EP-TC01.png                | Bin 0 -> 20042 bytes
+ bugs/evidence/FR03/FR03-EP-TC29.png                | Bin 0 -> 15600 bytes
+ bugs/evidence/FR03/FR03-EP-TC30.png                | Bin 0 -> 16419 bytes
+ bugs/evidence/FR03/FR03-EP-TC31.png                | Bin 0 -> 20005 bytes
+ features/FR03/assertions.md                        |   8 ++++--
+ features/FR03/bug_groups.md                        |  26 +++++------------
+ 12 files changed, 113 insertions(+), 21 deletions(-)
+
+commit bd3e688616dc72e42ad7456dbf3717fc8a9412b4
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T20:12:23+07:00
+
+    HW04: nang cap Agent Skill hw04_playwright_ddt len v2 (bai hoc tu FR-03)
+
+ .agent/skills/hw04_playwright_ddt/SKILL.md         | 17 ++++--
+ .../hw04_playwright_ddt/assets/spec.template.ts    | 64 ++++++++++++++++------
+ 2 files changed, 59 insertions(+), 22 deletions(-)
+
+commit 1ee863c56d57ea5c46c0f3886ad6e58cc3df1caa
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T20:11:55+07:00
+
+    HW04[FR03] 6-7/7: 3 report chinh thuc, review_sv, results, bug_groups va not_automated
+
+ README.md                                          |   10 +-
+ features/FR03/RUN.md                               |   11 +
+ features/FR03/bug_groups.md                        |   64 +
+ features/FR03/not_automated.md                     |   26 +
+ features/FR03/results.md                           |   36 +
+ features/FR03/review_sv.md                         |   15 +-
+ .../06a9f101ee9bcb0217db96bcbdd0889239713cba.png   |  Bin 0 -> 20020 bytes
+ .../14b0abde30c660b7704e1d62efd629eac4f97331.png   |  Bin 0 -> 15600 bytes
+ .../280e8a511c0a51ad8e399b4f19cae0b2ebdf4dba.png   |  Bin 0 -> 20652 bytes
+ .../53769d0ea18f4df9efb3fa73ed857778e2973951.png   |  Bin 0 -> 20005 bytes
+ .../5ad15bccba2586ce14c27bedabcdec81a1ec133b.md    |  267 +++
+ .../6149ce163a739111adcd097f9532f64f6ab9065c.md    |  259 +++
+ .../6e90083d75f9313fccd606b7d3d3dde2360763ff.md    |  239 +++
+ .../6f0cee2e45c49db9a91de44dd0ef93599fa106e3.png   |  Bin 0 -> 20548 bytes
+ .../7465097ad292c55a37aba21f22edbc98bd524bee.md    |  180 ++
+ .../79baf41076abfbd1ae034698592d21c683baa8fa.png   |  Bin 0 -> 20429 bytes
+ .../7befb6cd06190f8d76e92f004e8783bdadf518f6.md    |  258 +++
+ .../8df6419c6f979a60cce01a0cfdf48cdeadf91e55.png   |  Bin 0 -> 20658 bytes
+ .../927fbb16814fac3227d469c113ac014b939eecd2.png   |  Bin 0 -> 17783 bytes
+ .../9ecdb2254538a6adbec24899f8bb186f9936a4ca.png   |  Bin 0 -> 20650 bytes
+ .../a05a250abdb78e13091559205aa1d22cca8c116e.png   |  Bin 0 -> 20553 bytes
+ .../a3a49f45c964ca30bb91f0bf71bd7370c9c8b293.png   |  Bin 0 -> 17147 bytes
+ .../ad7f053ebd716e0fb81e4a3d8d5ef00bda775deb.md    |  239 +++
+ .../bab5dc091e8361921a458931217687f974a65c6d.png   |  Bin 0 -> 20330 bytes
+ .../bcb015d29bd821b13ef130b216fda726d6a374d5.md    |  303 ++++
+ .../c34cd96657462001996a8d69b47e25510dfcdf52.png   |  Bin 0 -> 15686 bytes
+ .../cf2daf9200c1adfb68c56c584540ce0492738bac.md    |  267 +++
+ .../d2bd82a3d6e19aa31e37069acd87648ba300694a.png   |  Bin 0 -> 20042 bytes
+ .../d31155b1472d1266ece93dbb77d22d183f5b2696.png   |  Bin 0 -> 20577 bytes
+ .../dca57b1ec44c39b815d6863a1cbd8a32caf76ef5.png   |  Bin 0 -> 16419 bytes
+ .../eef42ba8d813e22275dcde889c3c8f97e27b891c.md    |  397 +++++
+ .../fcbac9e3538d4697cc596d92d41ac3b34b4cd86a.png   |  Bin 0 -> 19990 bytes
+ reports/FR03_chromium_20261212T194811/index.html   |   49 +
+ reports/FR03_chromium_20261212T194811/results.json | 1876 ++++++++++++++++++++
+ .../11fc6a2f5886bb3b1b497d5e28b027ff1814be77.md    |  180 ++
+ .../204a38363909ecf643862af5ffc7f3e70409af69.png   |  Bin 0 -> 17470 bytes
+ .../279c36db8a2e11236363412025071e0d22f0d4fd.png   |  Bin 0 -> 22025 bytes
+ .../27f663a901d9bd83b65ccbc65e56075685a52d96.png   |  Bin 0 -> 21380 bytes
+ .../2adaa02d203e67a9aa6623bfb5a4c57bd7e4f82b.png   |  Bin 0 -> 17021 bytes
+ .../2becab4f0815f23814d9125070882584bb67d081.png   |  Bin 0 -> 22077 bytes
+ .../410d1fb94e63d1647ac7a604b2d02d1725c61046.md    |  258 +++
+ .../5e6c08c1e3c6b17679df95a7fc8c3d2fb26204e5.png   |  Bin 0 -> 22012 bytes
+ .../5fc37ece329655e0dcd46150479ad00b182946ed.md    |  239 +++
+ .../6149ce163a739111adcd097f9532f64f6ab9065c.md    |  259 +++
+ .../6a8de821b1caeb771cfb4bc46b0e717fabc59e39.png   |  Bin 0 -> 21401 bytes
+ .../6ee6b8fa9951575ecaf7b7637128fff5aee9c86a.png   |  Bin 0 -> 21987 bytes
+ .../6efd8d34d54197f6e278ce196262f62cd73a9914.png   |  Bin 0 -> 16672 bytes
+ .../7be4e95bdbe22c05b8edefd0de536db890e2f38e.md    |  267 +++
+ .../7ed8e1ea3fa99de5ff66a6a823089d7699222df3.md    |  303 ++++
+ .../890ff36210580a3fc67340dc4f96580c2a266d10.md    |  267 +++
+ .../8d877d0b852698ef3a7105729def2b641229b63e.md    |  239 +++
+ .../9c7d6afb51d1a2a0efeb619578dfaeb6a3ed300b.png   |  Bin 0 -> 22066 bytes
+ .../a17bb35cc36d9f25c3129b4f1fd495b3fb812888.png   |  Bin 0 -> 18332 bytes
+ .../aa6afedeaf7daf789ae23d0dce96971f5a35ec15.png   |  Bin 0 -> 22085 bytes
+ .../aecd8dccf6d0c3d3acc810175c76cda9d2821c61.md    |  397 +++++
+ .../b405c2ff3b71837c46ad72a180b538e16ad2fdfb.png   |  Bin 0 -> 21401 bytes
+ .../c7bea9bc2c5b6bb3174e415ea266e0b520d073d2.png   |  Bin 0 -> 21385 bytes
+ .../d0515f2e92732b5e782256baf497a09ba1b66d83.png   |  Bin 0 -> 22135 bytes
+ .../d6529e0f7e0ff4f1a17adb2780b99ce7ee13d758.png   |  Bin 0 -> 19124 bytes
+ reports/FR03_firefox_20261212T194843/index.html    |   49 +
+ reports/FR03_firefox_20261212T194843/results.json  | 1876 ++++++++++++++++++++
+ .../0481d06a486dfe9e89fd463417108f3a2cb85adf.md    |  303 ++++
+ .../049aa588b86d0bb439aa480cb9899f42d5869ddd.png   |  Bin 0 -> 45336 bytes
+ .../1f02bbc3381519041970525bc76e363c25af1d83.png   |  Bin 0 -> 59529 bytes
+ .../2e267f3001a254e0f3c93e3d8988fdb987212d46.png   |  Bin 0 -> 58064 bytes
+ .../41f8b68347b6a54ee6c2c76668cfca3ceee86cf4.png   |  Bin 0 -> 58473 bytes
+ .../550002d6b8a69b8a89f8d4712ddf64421c4dc0f3.png   |  Bin 0 -> 58766 bytes
+ .../6149ce163a739111adcd097f9532f64f6ab9065c.md    |  259 +++
+ .../6f6efd5e0ae64758ea38ae1f1a2e97fc212afdcd.png   |  Bin 0 -> 56890 bytes
+ .../7be1cb251fe1bd55ce87f1abba5a2ebde3da6f4b.png   |  Bin 0 -> 58867 bytes
+ .../8453ef97ace93a7dd2b5acdf5dc28b750c0f7f3d.png   |  Bin 0 -> 59142 bytes
+ .../8c18cfbaf2a8c8d856150735897a38c9b25821c7.png   |  Bin 0 -> 56920 bytes
+ .../a149c30ee9364e0c91af2aee97f73fca6c1fb72e.png   |  Bin 0 -> 47198 bytes
+ .../a27d65e78280f0bec461726864fa37e2499349f3.png   |  Bin 0 -> 56861 bytes
+ .../af069c07683eb98165f1eaa60a2e261f61787037.md    |  239 +++
+ .../afd5ca8ded845e01585cf985dfd1c7e2b9e10a50.md    |  397 +++++
+ .../b49eae09754936be895bb066287bb269c35a7756.md    |  267 +++
+ .../c45346d83b6fe72745e268fa6986d63069a468b7.png   |  Bin 0 -> 51743 bytes
+ .../ccdefebde3f141a6ecbfc00f02bd5597975bca28.png   |  Bin 0 -> 56611 bytes
+ .../cf5c23cf1ec3cfc50317269c34f58602419d46b7.png   |  Bin 0 -> 49529 bytes
+ .../d1340faa71be1a2a7d5e2a9b3ca80ac0d02871fb.md    |  180 ++
+ .../e056d64721d0b7bf30993c285418e2f838b72f01.md    |  267 +++
+ .../e67725722059c9873597d4055d62959e8de79e38.png   |  Bin 0 -> 58870 bytes
+ .../e73d4e2326c6beef8ab102b1da126b15e08ad57e.png   |  Bin 0 -> 44784 bytes
+ .../ec6780c17f71f798fbc8e1222a07f1aa293f514f.md    |  258 +++
+ .../f2ab19fcb4abb1811f0b3d7e2f380f18d56af764.md    |  239 +++
+ reports/FR03_webkit_20261212T195004/index.html     |   49 +
+ reports/FR03_webkit_20261212T195004/results.json   | 1876 ++++++++++++++++++++
+ 88 files changed, 13160 insertions(+), 4 deletions(-)
+
+commit ea42f80d608e9a29934ca2c8cf9207476833cac9
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T19:47:25+07:00
+
+    HW04: cap nhat bang summary README (8 commits spec)
+
+ README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 19ecc94a2788497b00bcb2acb5df1f03b3793972
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T19:47:25+07:00
+
+    HW04[FR03] 5/7g - sua: dung STATIC_DOM_TIMEOUT cho toHaveAttribute/toHaveURL sau khi phan hoi da chot
+
+ tests/FR03.spec.ts | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+commit 15b467b3857ecb570aa021693eef17ed76ef4334
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T19:43:31+07:00
+
+    HW04[FR03] 5/7: RUN.md luot thu 2 sau khi sua
+
+ features/FR03/RUN.md | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+commit c38d60e785468d6c724b1b85938f511631a6f04e
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T19:42:16+07:00
+
+    HW04[FR03] 5/7f - sua: bo expect cung trong step(), poll EP-TC30 doc lai validity moi vong
+
+ tests/FR03.spec.ts | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
+
+commit 842b9b533d946991497c34a5408fd0ca7adc1197
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T19:42:14+07:00
+
+    HW04[FR03] 5/7e - sua: them annotation 'Quan sat thuc te' (OTP, alert, goi API reset, URL) vao report
+
+ tests/FR03.spec.ts | 27 ++++++++++++++++++++++++++-
+ 1 file changed, 26 insertions(+), 1 deletion(-)
+
+commit 0173d4080656eac2abc62b032cd1c89302983eea
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T19:42:13+07:00
+
+    HW04[FR03] 5/7d - sua: timeout ngan cho phan tu tinh, bo cho banner khi Buoc 1 da tra 404
+
+ tests/FR03.spec.ts | 21 +++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
+
+commit b41524835c3863e36e3a3d72aac435815495f304
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T19:42:11+07:00
+
+    HW04[FR03] 5/7c - sua: regex URL neo dau/cuoi bang routeRegex()
+
+ tests/FR03.spec.ts | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
+
+commit 156fcd7960a6599044fa2dce7c022d9741e5501b
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T19:42:10+07:00
+
+    HW04[FR03] 5/7b - sua: cho alert()/dieu huong that su xuat hien thay vi thoat khi vua co response (race condition)
+
+ tests/FR03.spec.ts | 22 ++++++++++------------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
+
+commit 51c47a5710da9c7ed7147fb91cb49c44dd722c23
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T19:41:45+07:00
+
+    HW04[FR03] 5/7a - sua: otpBanner dung tien to 'Ma OTP cua ban la:' tranh strict mode violation (9/15 TC gay)
+
+ tests/FR03.spec.ts                  | 2 +-
+ tests/pages/forgot-password.page.ts | 5 +++--
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+commit fe939de9a18a49fa814e13533c8c085882580f03
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T19:41:15+07:00
+
+    HW04[FR03] 4-5/7: RUN.md luot thu 1 va review_sv.md (nguon: AI ra soat, SV xac nhan)
+
+ features/FR03/RUN.md       | 35 +++++++++++++++++++++++++++++++++++
+ features/FR03/review_sv.md | 29 +++++++++++++++++++++++++++++
+ 2 files changed, 64 insertions(+)
+
+commit a5343f1d98794bc154de4dc8717a9e4f2bd1967f
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T19:14:53+07:00
+
+    HW04[FR03] 3/7: sinh spec data-driven FR03.spec.ts va bang assertions
+
+ README.md                                       |   2 +-
+ appendix/ai-outputs/FR03/step3/FR03.spec.ts.txt | 426 ++++++++++++++++++++++++
+ appendix/ai-outputs/FR03/step3/assertions.md    |  38 +++
+ appendix/ai-outputs/INDEX.md                    |   2 +
+ features/FR03/assertions.md                     |  38 +++
+ tests/FR03.spec.ts                              | 426 ++++++++++++++++++++++++
+ 6 files changed, 931 insertions(+), 1 deletion(-)
+
+commit 549a471354ac6bb306749f9ee271fd106f50d869
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T19:13:29+07:00
+
+    HW04[FR03] 2/7: page object cho FR-03 (ForgotPasswordPage, LoginPage)
+
+ .../FR03/step2/forgot-password.page.ts.txt         | 114 +++++++++++++++++++++
+ appendix/ai-outputs/FR03/step2/login.page.ts.txt   |  29 ++++++
+ appendix/ai-outputs/INDEX.md                       |   2 +
+ tests/pages/forgot-password.page.ts                | 114 +++++++++++++++++++++
+ tests/pages/login.page.ts                          |  29 ++++++
+ 5 files changed, 288 insertions(+)
+
+commit 1eb2890f6585b94ab01c0506df3cb68da27b033c
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T19:12:24+07:00
+
+    HW04[FR03] 1/7b: SV duyet TC - sua N1-N3, N5-N7 (OTP co lap bien, regex quay lai dang nhap, dong bo so lieu/bug)
+
+ data/FR03.json             | 74 ++++++++++++++++++++++++----------------------
+ features/FR03/selection.md | 29 ++++++++++--------
+ 2 files changed, 55 insertions(+), 48 deletions(-)
+
+commit 4d119cc5159a815c54b9d6020b90e9c24eceb5ec
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T16:25:15+07:00
+
+    HW04[FR03] 1/7: chon 15 TC va tao data JSON
+
+ README.md                                   |  13 +-
+ appendix/ai-outputs/FR03/step1/FR03.json    | 358 ++++++++++++++++++++++++++++
+ appendix/ai-outputs/FR03/step1/selection.md |  68 ++++++
+ appendix/ai-outputs/INDEX.md                |   9 +
+ data/FR03.json                              | 358 ++++++++++++++++++++++++++++
+ features/FR03/selection.md                  |  68 ++++++
+ 6 files changed, 866 insertions(+), 8 deletions(-)
+
+commit 2f78d89506a444014b3c42a730ba18f0a6da21bd
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-12T16:21:17+07:00
+
+    HW04: harness Playwright da trinh duyet va Agent Skill v1
+
+ .agent/rules/hw04_rules.md                         |    3 +-
+ .agent/skills/hw04_playwright_ddt/SKILL.md         |  105 ++
+ .../hw04_playwright_ddt/assets/data.schema.json    |   63 +
+ .../assets/page-object.template.ts                 |   40 +
+ .../hw04_playwright_ddt/assets/spec.template.ts    |   99 ++
+ .../hw04_playwright_ddt/scripts/check_data.py      |  220 +++
+ .../skills/hw04_playwright_ddt/scripts/freeze.py   |  101 ++
+ .../skills/hw04_playwright_ddt/scripts/hw02_tc.py  |  169 ++
+ .../hw04_playwright_ddt/scripts/merge_reports.py   |  189 ++
+ .gitignore                                         |    3 +-
+ appendix/hw02_baseline_tcs.json                    | 1813 ++++++++++++++++++++
+ appendix/prompt_log.md                             |  479 ++++++
+ appendix/prompt_log_notes.toml                     |   31 +
+ package.json                                       |   11 +-
+ tests/fixtures/ddt.ts                              |  426 +++++
+ tests/global-setup.ts                              |    6 +
+ tests/global-teardown.ts                           |    6 +
+ tests/playwright.config.ts                         |  163 ++
+ tests/support/sut.ts                               |  299 ++++
+ tools/export_commit_log.ps1                        |   49 +
+ tools/extract_prompt_log.py                        |  287 ++++
+ tools/summary.py                                   |  145 ++
+ tsconfig.json                                      |    6 +-
+ 23 files changed, 4708 insertions(+), 5 deletions(-)
+
+commit e84a3a64663b096112f7decece70365d6440c670
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-11T23:23:53+07:00
+
+    HW04: khoi tao khung du an, cau hinh Playwright va luat AI (Giai doan 0)
+
+ .agent/rules/hw04_rules.md      |  55 +++++
+ .agent/skills/.gitkeep          |   0
+ .gitattributes                  |   2 +
+ .gitignore                      |  25 +++
+ CONTEXT.md                      |  70 +++++++
+ README.md                       |  47 +++++
+ appendix/ai-outputs/.gitkeep    |   0
+ appendix/ai_sessions.json       |  15 ++
+ bugs/.gitkeep                   |   0
+ data/.gitkeep                   |   0
+ features/FR03/evidence/.gitkeep |   0
+ features/FR08/evidence/.gitkeep |   0
+ features/FR14/evidence/.gitkeep |   0
+ package-lock.json               | 454 ++++++++++++++++++++++++++++++++++++++++
+ package.json                    |  15 ++
+ reports/.gitkeep                |   0
+ tests/fixtures/.gitkeep         |   0
+ tests/pages/.gitkeep            |   0
+ tsconfig.json                   |  15 ++
+ 19 files changed, 698 insertions(+)
