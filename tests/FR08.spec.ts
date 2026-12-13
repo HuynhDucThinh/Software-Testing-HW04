@@ -716,6 +716,9 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
           const listedCount = await shop.productListItems.count();
           expect.soft(listedCount, 'Giỏ hàng ban đầu phải có 0 sản phẩm').toBe(0);
 
+          // Capture /checkout form while cart has 0 items yet Confirm button is enabled
+          await attachEvidence(page, testInfo, tc.tc_id, 'empty-cart-form-before-submit');
+
           const btnCount = await shop.confirmCheckoutButton.count();
           let postStatus: number | null = null;
           if (btnCount > 0 && (await shop.confirmCheckoutButton.isEnabled())) {
@@ -752,7 +755,6 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
             dialog: dialogs.last()?.message,
             finalUrl: page.url(),
           });
-          await attachEvidence(page, testInfo, tc.tc_id, 'empty-cart-checkout');
           break;
         }
 
@@ -773,6 +775,14 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
             });
             await expect.soft(shop.editableTotalInput).toHaveValue(tamperedValue);
           }
+
+          // Capture tampered price visible directly on /checkout form before submitting
+          await attachEvidence(
+            page,
+            testInfo,
+            tc.tc_id,
+            `tampered-total-${tamperedValue}-before-submit`
+          );
 
           const { postStatus } = await submitCheckoutAndSettle(page, shop, dialogs, testInfo);
           const afterOrders = (await api.getMyOrders(token)).body;
@@ -803,7 +813,6 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
             finalUrl: page.url(),
             note: `real_total=${realCartTotal},tampered_input=${tamperedValue}`,
           });
-          await attachEvidence(page, testInfo, tc.tc_id, `tampered-total-${tamperedValue}`);
           break;
         }
 
@@ -828,6 +837,9 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
           });
 
           const cartRowsAfterFirst = await shop.cartTableRows.count();
+          // Capture /cart right after 1st checkout showing items still present before 2nd submit
+          await attachEvidence(page, testInfo, tc.tc_id, 'stale-cart-before-second-checkout');
+
           let secondPostStatus: number | null = null;
           if (cartRowsAfterFirst > 0 && (await shop.proceedCheckoutButton.isVisible())) {
             await step(testInfo, 'Proceed to /checkout a 2nd time from stale cart items', async () => {
@@ -861,7 +873,6 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
             dialog: dialogs.last()?.message,
             finalUrl: page.url(),
           });
-          await attachEvidence(page, testInfo, tc.tc_id, 'duplicate-second-checkout');
           break;
         }
 
@@ -940,6 +951,9 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
             });
             expect.soft(updateRes.status, 'Admin cập nhật giá sản phẩm trong CSDL thành công').toBe(200);
 
+            // Capture /checkout still displaying stale 30,000,000 price right after DB price changed to 30,050,000
+            await attachEvidence(page, testInfo, tc.tc_id, 'stale-client-price-before-submit');
+
             // Step 3: User clicks Confirm Checkout
             const { postStatus } = await submitCheckoutAndSettle(page, shop, dialogs, testInfo);
             expect.soft(postStatus, 'POST /api/checkout phải trả 200').toBe(200);
@@ -962,7 +976,6 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
               finalUrl: page.url(),
               note: `old_price=${originalPrice},db_new_price=${updatedPrice}`,
             });
-            await attachEvidence(page, testInfo, tc.tc_id, 'stale-price-order');
           } finally {
             await api.updateProduct(targetId, {
               name: origProd.name,
