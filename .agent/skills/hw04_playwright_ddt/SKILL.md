@@ -123,3 +123,20 @@ python .agent/skills/hw04_playwright_ddt/scripts/merge_reports.py data/<FR>.json
 - [ ] Hộp thoại `alert()` báo thành công không bị đếm nhầm thành thông báo lỗi.
 - [ ] Ảnh bằng chứng `attachEvidence()` chụp **đúng màn hình thể hiện rõ lỗi** (trước khi submit với lỗi form cho sửa/nhập sai; tại màn hình giỏ/bảng sau thao tác với lỗi không xóa/cập nhật state), không chụp màn hình `"Thành công!"` chung chung.
 - [ ] Mỗi TC tạo dữ liệu độc lập (`freshUser` hoặc dọn dẹp / `resetDb` / khôi phục trong `finally`), không làm bẩn TC kế tiếp.
+
+---
+
+## 4. Chế độ Trình diễn E2E Cô lập (`scripts/demo.py`)
+
+Phục vụ trình diễn trực tiếp toàn bộ quy trình của Agent Skill trên một tính năng mà hoàn toàn không chạm vào các thư mục chính thức (`data/`, `reports/`, `appendix/ai-outputs/`):
+
+```powershell
+# Chạy E2E 5 bước (tách tập đại diện -> check_data SHA-1 -> freeze SHA-256 -> chạy 3 trình duyệt -> merge_reports)
+python .agent/skills/hw04_playwright_ddt/scripts/demo.py --feature FR03 --limit 4
+
+# (Tùy chọn) Mở xem HTML Report vừa sinh trong sandbox _demo/skill_e2e/reports/
+npx playwright show-report _demo/skill_e2e/reports/<FR03_chromium_timestamp>
+
+# Dọn sạch thư mục nháp _demo/skill_e2e/ sau khi trình diễn xong
+python .agent/skills/hw04_playwright_ddt/scripts/demo.py --clean
+```
