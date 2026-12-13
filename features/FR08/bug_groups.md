@@ -38,10 +38,10 @@
 - **Các TC bị Fail:** `FR08-EP-TC06`
 - **Đối chiếu mã Bug HW02 (nếu có):** `BUG-006`
 
-## Nhóm G7 (2 TC)
+## Nhóm G7 (4 TC)
 
 - **Chữ ký assertion đầu tiên:** `Error: Backend bắt buộc phải tự tính lại đúng tổng tiền thực của giỏ hàng, tuyệt đối không lưu số tiền gian lận từ client (FR-08 dòng 107, Q2)`
-- **Các TC bị Fail:** `FR08-EP-TC14`, `FR08-EP-TC17`
+- **Các TC bị Fail:** `FR08-EP-TC14`, `FR08-EP-TC15`, `FR08-EP-TC16`, `FR08-EP-TC17`
 - **Đối chiếu mã Bug HW02 (nếu có):** `BUG-004`
 
 ## Nhóm G8 (1 TC)

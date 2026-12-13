@@ -38,10 +38,10 @@
 - **Các TC bị Fail:** `FR03-EP-TC22`
 - **Đối chiếu mã Bug HW02 (nếu có):** `BUG-003`
 
-## Nhóm G7 (2 TC)
+## Nhóm G7 (4 TC)
 
 - **Chữ ký assertion đầu tiên:** `Error: POST /api/reset-password phải được gửi cho mật khẩu hợp lệ`
-- **Các TC bị Fail:** `FR03-BV-TC03`, `FR03-BV-TC06`
+- **Các TC bị Fail:** `FR03-BV-TC03`, `FR03-BV-TC04`, `FR03-BV-TC05`, `FR03-BV-TC06`
 - **Đối chiếu mã Bug HW02 (nếu có):** Chưa có / Mở rộng mới
 
 ## Nhóm G8 (1 TC)

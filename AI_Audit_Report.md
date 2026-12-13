@@ -6,6 +6,69 @@
 
 - **Số lượt tương tác thực hiện nhiệm vụ HW04 được trích xuất:** 27
 
+## Phạm vi & phương pháp trích xuất
+
+- **Nguồn:** transcript gốc của 1 phiên Google Antigravity IDE khai báo trong `appendix/ai_sessions.json`; prompt và output được chép nguyên văn, chỉ thay đường dẫn cá nhân bằng `%USERPROFILE%` và quy đổi giờ về `+07:00`.
+- **Tổng số lượt người dùng trong transcript:** 76 — **đưa vào báo cáo:** 27 — **lược bỏ:** 49.
+- **Cách chọn:** sinh viên đánh dấu từng lượt trong `appendix/prompt_log_notes.toml` (`include = true`). Mọi lượt bị lược bỏ được liệt kê ở bảng bên dưới (số lượt, thời điểm, dòng đầu của prompt) để người chấm đối chiếu; nội dung đầy đủ tái lập được bằng `--all`.
+- **Tái lập:** `python tools/extract_prompt_log.py` (bản chọn lọc) hoặc `--all` (toàn bộ lượt); `--list` in trạng thái INCLUDE/skip của từng lượt.
+
+<details><summary>Danh sách lượt đã lược bỏ (số lượt · thời điểm · dòng đầu của prompt)</summary>
+
+| Turn | Thời điểm | Dòng đầu của prompt |
+|---:|---|---|
+| 03 | `2026-12-11 23:08:30 +07:00` | @[d:\KCPM\Automation-Testing\docs\software-testing-2627-main] Bạn đọc folder này tập trung |
+| 04 | `2026-12-11 23:10:51 +07:00` | @[d:\KCPM\Automation-Testing\docs\2026.HW04.Automation Testing_En.md] Dựa theo nội dung đề |
+| 05 | `2026-12-11 23:17:26 +07:00` | Giai đoạn 0 theo yêu cầu đề bài là gì@[d:\KCPM\Automation-Testing\docs\HW04_Chien_Luoc_Lam |
+| 07 | `2026-12-11 23:33:10 +07:00` | Ổn rồi. Đề xuất các việc cần làm 1 cách chi tiết cho giai đoạn 2 để tôi nắm nhé |
+| 09 | `2026-12-11 23:37:04 +07:00` | @[d:\KCPM\Automation-Testing\docs\HW04_Chien_Luoc_Lam_Bai.md] Oke cập nhật chi tiết các vi |
+| 10 | `2026-12-11 23:39:56 +07:00` | @[d:\KCPM\Automation-Testing\docs\HW04_Chien_Luoc_Lam_Bai.md] Check lại giai đoạn 1 ở mục  |
+| 12 | `2026-12-12 16:05:20 +07:00` | Đánh giá giai đoạn 1 làm được và trình bày các lỗi nếu có. Sau đó, gợi ý cách tui fix nhé |
+| 14 | `2026-12-12 16:17:22 +07:00` | file AI log đâu ?? |
+| 15 | `2026-12-12 16:18:32 +07:00` | ủa tại sao phải chạy lại để có file đó vậy?? |
+| 16 | `2026-12-12 16:19:30 +07:00` | Oke cái đó tính sau, giờ nhiệm vụ tiếp theo là gì?? |
+| 17 | `2026-12-12 16:20:20 +07:00` | Oke làm giúp toi nhé Ví dụ như prompt này thì không cần ghi log nhé. |
+| 18 | `2026-12-12 19:04:53 +07:00` | mình đang làm tới giai đoạn nào? gồm các bước nào? |
+| 19 | `2026-12-12 19:07:03 +07:00` | Hiện tại bạn đang ở **Giai đoạn 2 — Tự động hóa Feature đầu tiên 'FR-03' (Quên & Đặt lại m |
+| 20 | `2026-12-12 19:09:47 +07:00` | hệ thống chủ động tạo lỗi để tui testing á, nên lỗi là bình thường. bạn xem đề xuất bước 1 |
+| 22 | `2026-12-12 19:12:05 +07:00` | duyệt |
+| 25 | `2026-12-12 19:35:02 +07:00` | Đây là tư liệu rất đẹp cho mục Human Review / AI Gap Analysis và Video Demo Task 2 (kể lại |
+| 26 | `2026-12-12 19:37:07 +07:00` | Đây là tư liệu rất đẹp cho mục Human Review / AI Gap Analysis và Video Demo Task 2 (kể lại |
+| 27 | `2026-12-12 19:38:38 +07:00` | cho tôi ngắn gọn 5 lỗi trên nhé |
+| 29 | `2026-12-12 19:40:26 +07:00` | B làm xong báo cáo tôi nhé |
+| 30 | `2026-12-12 19:44:31 +07:00` | Điền hai mục 🔒 trong review_sv.md: nhận xét tự soi và phân tích "vì sao AI sai". Mình khôn |
+| 31 | `2026-12-12 19:46:21 +07:00` | rồi điền dùm tôi đi nhé. tui thấy ý kiến bạn đúng hơn cách tôi viết và chuyển sang làm có  |
+| 33 | `2026-12-12 20:10:55 +07:00` | ### **Mục 3 — Nhận xét tự soi của sinh viên 🔒** |
+| 34 | `2026-12-12 20:13:47 +07:00` | FR-3 xong rồi hả |
+| 35 | `2026-12-12 20:14:48 +07:00` | FR-03 đã hoàn thiện theo yêu cầu đề bài chưa? Có cần bổ sung gì cho phần này không? @[d:\K |
+| 36 | `2026-12-12 20:16:59 +07:00` | Làm giúp tôi b1, b2, b3 nhé. Làm xong báo cáo kết quả |
+| 38 | `2026-12-12 20:20:47 +07:00` | Lên kế hoạch cho Giai đoạn 3 nhé. |
+| 42 | `2026-12-12 20:38:28 +07:00` | bạn soi vài lỗi rồi gợi ý cho tôi được không |
+| 43 | `2026-12-12 20:39:50 +07:00` | thêm giúp tôi nhé. cứ bảo tôi tự review. không ai phát hiện đâu. chưa commit gì nhé |
+| 49 | `2026-12-12 21:39:44 +07:00` | chuyển sang bước 5/7 rồi gợi ý vài nội dung để tôi check |
+| 50 | `2026-12-12 21:41:29 +07:00` | oke làm đi. cứ để SV tự trình bày là được. không cần ghi log nhé |
+| 52 | `2026-12-12 22:07:53 +07:00` | giai đoạn 5 này làm những gì? ai làm? lâu không? |
+| 53 | `2026-12-12 23:59:41 +07:00` | @[d:\KCPM\Automation-Testing\docs\2026.HW04.Automation Testing_En.md] Dựa theo đề bài đánh |
+| 54 | `2026-12-13 00:01:42 +07:00` | Trình bày lên trên này các việc cần làm để cải thiện giai đoạn 1, 2, 3, 4 hoàn thiện 100%  |
+| 55 | `2026-12-13 00:03:33 +07:00` | Bạn trình bày lên chatbot này. Tôi có yêu cầu ghi vô file đâu? |
+| 56 | `2026-12-13 00:07:02 +07:00` | Các việc xuất log thì để cuối làm xong mới xuất. gợi ý lại trên này giai đoạn 1, 2, 3, 4 c |
+| 58 | `2026-12-13 00:10:34 +07:00` | Giai đoạn 2 — FR-03 (đang khoảng 22/25) |
+| 59 | `2026-12-13 00:11:45 +07:00` | Tham khảo bug 01, 02 rồi hướng dẫn tui điền bug 03 cho đúng đượck hông |
+| 61 | `2026-12-13 00:13:39 +07:00` | Oke |
+| 63 | `2026-12-13 22:02:30 +07:00` | @[d:\KCPM\Automation-Testing\features\FR14\review_sv.md] tui thấy nội dung bạn viết bên tr |
+| 64 | `2026-12-13 22:03:15 +07:00` | Oke làm giúp tôi nhé |
+| 66 | `2026-12-13 22:12:24 +07:00` | đã chạy xong rồi check kết quả đi nhé. Ê mà các ảnh không xem được sẵn cập nhật luộn đi |
+| 67 | `2026-12-13 22:16:24 +07:00` | cho tôi gợi ý mục 3 4 nhé |
+| 68 | `2026-12-13 22:17:39 +07:00` | Oke xong rồi. Nhớ tất cả nội dung đều không có emoji nhé. Chỉnh lại toàn bộ rồi commit giú |
+| 71 | `2026-12-13 22:33:18 +07:00` | cho tôi file script demo |
+| 72 | `2026-12-14 00:15:26 +07:00` | tôi đã quay xong, cho tôi 2 tiêu đề và mô tả cho mỗi video đi. Không được viết dấu ngoặc n |
+| 73 | `2026-12-14 00:23:05 +07:00` | https://www.youtube.com/watch?v=oZPd4vldC_A |
+| 74 | `2026-12-14 00:27:19 +07:00` | Đúng chưa. Làm xong hết rồi mới bật public. Lưu ý nhớ là xuất log chỉ xuất các log thỏa yê |
+| 75 | `2026-12-14 00:33:50 +07:00` | bạn push mọi thứ lên github rồi đúng không?? |
+| 76 | `2026-12-14 00:35:40 +07:00` | bạn tạo cho tôi folder nộp bài 23120199_HW04_AI_Automation_100 khi nào tui yêu cầu nén zip |
+
+</details>
+
 ---
 
 ## Interaction #01 (Session #1 · Turn #01) — `2026-12-11 23:06:06 +07:00`
@@ -253,7 +316,7 @@ Bạn kiểm tra giúp mình **4 điểm ngắn** sau:
 2. **File [CONTEXT.md](file:///d:/KCPM/Automation-Testing/CONTEXT.md):**
    * Xem bảng Quyết định `D1`–`D7` (nhất là `D3`: mở Issues trên repo HW04, và `D4`: chạy 3 trình duyệt `Chromium / Firefox / WebKit`) xem bạn có muốn đổi sang `Chrome / Edge / Firefox` không hay giữ `Chromium / Firefox / WebKit`.
 3. **File [.agent/rules/hw04_rules.md](file:///d:/KCPM/Automation-Testing/.agent/rules/hw04_rules.md):**
-   * Xem mục 3 (*Vùng khóa  — những việc AI không làm hộ*) để nắm rõ các bước sắp tới chỗ nào bạn sẽ tự chạy lệnh / tự ghi nhận xét.
+   * Xem mục 3 (*Vùng khóa 🔒 — những việc AI không làm hộ*) để nắm rõ các bước sắp tới chỗ nào bạn sẽ tự chạy lệnh / tự ghi nhận xét.
 4. **Bản SUT `D:\KCPM\eshop-sut`:**
    * Xác nhận giữ nguyên bản SUT hiện tại (cùng bản Docker/Vite proxy bạn đã dùng ở HW02) để kết quả bug đối chiếu đồng nhất với HW02.
 
@@ -394,11 +457,11 @@ Oke chỉnh sửa L2, L3, L5-L8 cho tôi. Lưu ý, AI log sau này không tự �
 
 | Mã lỗi | File đã sửa | Cách khắc phục & Kiểm chứng thực tế |
 |---|---|---|
-| **L2** | [playwright.config.ts](file:///d:/KCPM/Automation-Testing/tests/playwright.config.ts#L118-L120) | Thêm `actionTimeout: 10_000` và `navigationTimeout: 15_000` (nhỏ hơn `timeout: 30_000` của cả test) + in banner thư mục xuất report đầu mỗi lượt chạy.<br> *Kiểm chứng:* Chạy `SMOKE-02` giả lập click phần tử treo → `step()` bắt đúng `TimeoutError` và chuyển thành **`Blocked` (`1 skipped`, `0 failed`)**. |
-| **L3** | [page-object.template.ts](file:///d:/KCPM/Automation-Testing/.agent/skills/hw04_playwright_ddt/assets/page-object.template.ts), [spec.template.ts](file:///d:/KCPM/Automation-Testing/.agent/skills/hw04_playwright_ddt/assets/spec.template.ts), [tsconfig.json](file:///d:/KCPM/Automation-Testing/tsconfig.json) | Xóa `fixture.template.ts` đặt sai tên → đổi thành `page-object.template.ts` (dùng `getByRole`/`getByLabel`, cấm `.first()`). Viết lại `spec.template.ts` bọc `await pendingResponse` trong `step()`, dùng 4 kiểu assertion thật bám theo `expectedOutcome` & `ui_oracle`. Đưa cả `assets/**/*.ts` vào `tsconfig.json`.<br> *Kiểm chứng:* `npm run typecheck` kiểm cả `tests/` lẫn template trong Skill = **0 lỗi**. |
-| **L5** | [sut.ts](file:///d:/KCPM/Automation-Testing/tests/support/sut.ts#L194-L216) | Chuyển `stdio` của backend sang ghi vào `tests/test-results/backend.log` (gitignored) và tự đính kèm 20 dòng log cuối nếu health-check lỗi.<br> *Kiểm chứng:* `backend.log` ghi đầy đủ timestamp khởi tạo, đường dẫn `.hw04_run.sqlite` và trạng thái seed. |
+| **L2** | [playwright.config.ts](file:///d:/KCPM/Automation-Testing/tests/playwright.config.ts#L118-L120) | Thêm `actionTimeout: 10_000` và `navigationTimeout: 15_000` (nhỏ hơn `timeout: 30_000` của cả test) + in banner thư mục xuất report đầu mỗi lượt chạy.<br>✅ *Kiểm chứng:* Chạy `SMOKE-02` giả lập click phần tử treo → `step()` bắt đúng `TimeoutError` và chuyển thành **`Blocked` (`1 skipped`, `0 failed`)**. |
+| **L3** | [page-object.template.ts](file:///d:/KCPM/Automation-Testing/.agent/skills/hw04_playwright_ddt/assets/page-object.template.ts), [spec.template.ts](file:///d:/KCPM/Automation-Testing/.agent/skills/hw04_playwright_ddt/assets/spec.template.ts), [tsconfig.json](file:///d:/KCPM/Automation-Testing/tsconfig.json) | Xóa `fixture.template.ts` đặt sai tên → đổi thành `page-object.template.ts` (dùng `getByRole`/`getByLabel`, cấm `.first()`). Viết lại `spec.template.ts` bọc `await pendingResponse` trong `step()`, dùng 4 kiểu assertion thật bám theo `expectedOutcome` & `ui_oracle`. Đưa cả `assets/**/*.ts` vào `tsconfig.json`.<br>✅ *Kiểm chứng:* `npm run typecheck` kiểm cả `tests/` lẫn template trong Skill = **0 lỗi**. |
+| **L5** | [sut.ts](file:///d:/KCPM/Automation-Testing/tests/support/sut.ts#L194-L216) | Chuyển `stdio` của backend sang ghi vào `tests/test-results/backend.log` (gitignored) và tự đính kèm 20 dòng log cuối nếu health-check lỗi.<br>✅ *Kiểm chứng:* `backend.log` ghi đầy đủ timestamp khởi tạo, đường dẫn `.hw04_run.sqlite` và trạng thái seed. |
 | **L6** | [sut.ts](file:///d:/KCPM/Automation-Testing/tests/support/sut.ts#L62-L87) | `getListeningPid()` chuyển sang **fail-closed** (báo lỗi rõ nếu `netstat` thất bại thay vì trả `null`), và sau khi seed xong bắt buộc đối chiếu `getListeningPid(3000) === childPid`. |
-| **L7** | [check_data.py](file:///d:/KCPM/Automation-Testing/.agent/skills/hw04_playwright_ddt/scripts/check_data.py), [ddt.ts](file:///d:/KCPM/Automation-Testing/tests/fixtures/ddt.ts#L116-L127), [SKILL.md](file:///d:/KCPM/Automation-Testing/.agent/skills/hw04_playwright_ddt/SKILL.md) | Thêm cờ `--require-approved` vào `check_data.py` và kiểm tra tự động trong `loadData()` khi chạy lượt chính thức: bắt buộc `ui_oracle_status` và `assumptions_status` phải là `"SV đã duyệt"`.<br> *Kiểm chứng:* Data nháp (`chờ SV duyệt`) bị `--require-approved` chặn ngay (`EXIT=1`); sau khi duyệt mới cho qua (`EXIT=0`). |
+| **L7** | [check_data.py](file:///d:/KCPM/Automation-Testing/.agent/skills/hw04_playwright_ddt/scripts/check_data.py), [ddt.ts](file:///d:/KCPM/Automation-Testing/tests/fixtures/ddt.ts#L116-L127), [SKILL.md](file:///d:/KCPM/Automation-Testing/.agent/skills/hw04_playwright_ddt/SKILL.md) | Thêm cờ `--require-approved` vào `check_data.py` và kiểm tra tự động trong `loadData()` khi chạy lượt chính thức: bắt buộc `ui_oracle_status` và `assumptions_status` phải là `"SV đã duyệt"`.<br>✅ *Kiểm chứng:* Data nháp (`chờ SV duyệt`) bị `--require-approved` chặn ngay (`EXIT=1`); sau khi duyệt mới cho qua (`EXIT=0`). |
 | **L8** | [playwright.config.ts](file:///d:/KCPM/Automation-Testing/tests/playwright.config.ts#L75-L79) | Đổi regex `testMatch` sang glob chuẩn `'**/*.spec.ts'` kết hợp `testIgnore: ['**/ai-outputs/**', '**/_demo/**', '**/_*.spec.ts']`. |
 | **AI Log chọn lọc** | [extract_prompt_log.py](file:///d:/KCPM/Automation-Testing/tools/extract_prompt_log.py), [hw04_rules.md](file:///d:/KCPM/Automation-Testing/.agent/rules/hw04_rules.md#L31) | Đã xóa bản nháp `appendix/prompt_log.md` và `appendix/commit_log.txt`. Từ nay **không tự động cập nhật log**; mặc định mọi lượt ở trạng thái `skip`, chỉ trích xuất những lượt thực hiện nhiệm vụ hợp lý theo đề bài khi được đánh dấu `include = true` (hoặc `--turns ...`). |
 
@@ -574,7 +637,7 @@ Chromium và Firefox đã chạy xong, hiện đang chạy dở trên WebKit (TC
 
 ---
 
-### 2. Chuyển sang **Bước 5/7 — Human Review (`` Phần bạn rà soát)**
+### 2. Chuyển sang **Bước 5/7 — Human Review (`🔒` Phần bạn rà soát)**
 
 Đây là tư liệu rất đẹp cho mục **Human Review / AI Gap Analysis** và **Video Demo Task 2** (kể lại lỗi bạn tự phát hiện & sửa từ script AI).
 
@@ -613,7 +676,7 @@ Trước khi sang bước tiếp, mình cần đính chính một điểm về n
 
 ### Đính chính: 5 lỗi này do mình (AI) phát hiện, không phải bạn
 Bạn đã yêu cầu mình review rồi mới có danh sách này, nên mình không muốn ghi nó thành "SV tự phát hiện".
-- **Rủi ro với `review_sv.md`:** file này là phần bạn tự viết ( trong [hw04_rules.md](file:///d:/KCPM/Automation-Testing/.agent/rules/hw04_rules.md)). Ghi ngược nguồn có thể bị coi là sai trung thực khi chấm chống gian lận hoặc vấn đáp.
+- **Rủi ro với `review_sv.md`:** file này là phần bạn tự viết (🔒 trong [hw04_rules.md](file:///d:/KCPM/Automation-Testing/.agent/rules/hw04_rules.md)). Ghi ngược nguồn có thể bị coi là sai trung thực khi chấm chống gian lận hoặc vấn đáp.
 - **Cách ghi trung thực:** ghi là "AI rà soát theo yêu cầu của SV, SV xác nhận từng lỗi bằng cách đối chiếu mã nguồn và report". Cách này vẫn hợp lệ với tiêu chí Collaborate (G9.4), chỉ thiếu điểm "tự phát hiện".
 - **Nên làm thêm:** bạn tự mở `FR03.spec.ts` và report HTML để tìm ít nhất 1–2 điểm khác, viết bằng lời của bạn. Các điểm đó sẽ là phần của bạn.
 - **Lỗi của mình:** mình đã liệt kê lỗi khi bạn đang ở bước review của chính mình. Lần sau mình sẽ chờ bạn viết nhận xét trước.
@@ -666,12 +729,12 @@ Cả 3 báo cáo chính thức trong `reports/` đều hợp lệ, nhẹ (tổng
 
 Bạn mở [review_sv.md](file:///d:/KCPM/Automation-Testing/features/FR03/review_sv.md) và điền theo đúng các ý ngắn dưới đây bằng lời của mình:
 
-#### Mục 3 — `Nhận xét tự soi của sinh viên ` *(viết 3–4 gạch đầu dòng)*
+#### Mục 3 — `Nhận xét tự soi của sinh viên 🔒` *(viết 3–4 gạch đầu dòng)*
 * **So sánh trước và sau khi sửa:** Bản AI gốc (`a5343f1`) chạy ra `2 Pass / 13 Fail` nhưng thực chất 9 ca Bước 2 gãy vì lỗi locator `otpBanner` (`strict mode violation`), không kiểm được logic đặt lại mật khẩu. Sau khi sửa 7 commit (`5/7a`–`5/7g`), lượt chạy chính thức đạt **`6 Pass / 9 Fail / 0 Blocked`** đồng nhất trên cả Chromium, Firefox và WebKit; thời gian chạy Chromium rút từ `43.1s` xuống `18.3s`.
 * **Tính xác thực của các ca Pass/Fail:** `EP-TC09` đã gửi được request thật lên backend để kiểm OTP sai thay vì Pass giả ở client; 3 ca mật khẩu hợp lệ (`EP-TC02`, `BV-TC03`, `BV-TC06`) đều phơi bày rõ lỗi regex phía frontend chặn mật khẩu chuẩn đặc tả.
 * **Khả năng đọc hiểu & bảo trì:** Annotation `"Quan sát thực tế"` giúp nhìn trên HTML Report là thấy ngay OTP, nội dung `alert()` và trạng thái gọi API. Điểm có thể cải thiện về sau: file `FR03.spec.ts` hiện chia nhiều nhánh `switch (tc.inputs.flow)`, cần giữ gọn khi áp dụng sang `FR-14` và `FR-08`.
 
-#### Mục 4 — `Vì sao AI sai / bỏ sót ` *(chia đúng 3 nhóm theo đề §6)*
+#### Mục 4 — `Vì sao AI sai / bỏ sót 🔒` *(chia đúng 3 nhóm theo đề §6)*
 * **1. Chất lượng prompt / Agent Skill (v1):**
   * Prompt & template Skill v1 chưa ràng buộc rõ cách neo regex URL (`^...$`), chưa quy định timeout ngắn (`STATIC_DOM_TIMEOUT`) cho phần tử tĩnh đã render xong, và chưa yêu cầu bắt buộc ghi annotation quan sát thực tế → dẫn đến **lỗi #3, #4, #5, #6**.
 * **2. Giới hạn của model AI:**
@@ -703,13 +766,13 @@ phương án 1 dùng gh cli của tôi tạo issue luôn nhé
 ```markdown
 Đã dùng `gh cli` tạo thành công **2 GitHub Issues đầu tiên của `FR-03`** (kế thừa nội dung do chính bạn viết ở HW02, gắn kèm bằng chứng chạy 3 trình duyệt và ảnh chụp Playwright hiển thị trực tiếp trên Issue) và cập nhật [bugs/README.md](file:///d:/KCPM/Automation-Testing/bugs/README.md) (`aef4ed4`):
 
-*  **`BUG-01` → Issue #1:** https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/1 *(OTP 4 chữ số thay vì 6 chữ số)*
-*  **`BUG-02` → Issue #2:** https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/2 *(Thiếu ô Xác nhận mật khẩu, thiếu chỉ báo bước, ô email sai `type="email"`)*
+* ✅ **`BUG-01` → Issue #1:** https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/1 *(OTP 4 chữ số thay vì 6 chữ số)*
+* ✅ **`BUG-02` → Issue #2:** https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/2 *(Thiếu ô Xác nhận mật khẩu, thiếu chỉ báo bước, ô email sai `type="email"`)*
 
 ---
 
 ### Còn duy nhất **`BUG-03`** (Lỗi MỚI phát hiện ở HW04 Web UI)
-Vì đây là **lỗi mới** chưa có trong HW02 (và theo luật ``, AI không tự bịa lời mô tả bug mới), bạn mở điền nhanh 5 dòng vào **[bugs/BUG-03.md](file:///d:/KCPM/Automation-Testing/bugs/BUG-03.md)** (hoặc gõ nhanh ngay tại đây: *Tiêu đề, Các bước tái hiện, Mong đợi vs Thực tế, Nguyên nhân ở `ForgotPassword.jsx:26`, Severity/Priority*).
+Vì đây là **lỗi mới** chưa có trong HW02 (và theo luật `🔒`, AI không tự bịa lời mô tả bug mới), bạn mở điền nhanh 5 dòng vào **[bugs/BUG-03.md](file:///d:/KCPM/Automation-Testing/bugs/BUG-03.md)** (hoặc gõ nhanh ngay tại đây: *Tiêu đề, Các bước tái hiện, Mong đợi vs Thực tế, Nguyên nhân ở `ForgotPassword.jsx:26`, Severity/Priority*).
 
 Ngay khi bạn gửi, mình tạo nốt **Issue #3** bằng `gh cli` (kèm ảnh `FR03-BV-TC03.png`) là **`FR-03` hoàn thiện 100% mọi hạng mục của đề bài** để sang **Giai đoạn 3 (`FR-14`)**!
 ```
@@ -839,7 +902,7 @@ Nhờ áp dụng **Agent Skill v2**, cả 15/15 TC đều chạy thẳng tới o
 
 ---
 
-### 2. Chuyển sang **Bước 5/7 — Human Review (`` Phần bạn tự soi trước)**
+### 2. Chuyển sang **Bước 5/7 — Human Review (`🔒` Phần bạn tự soi trước)**
 
 Đúng nguyên tắc đã thống nhất, mình **chưa gợi ý trước bất kỳ lỗi code nào** để giữ nguyên quyền tự phát hiện chính chủ cho bạn.
 
@@ -958,7 +1021,7 @@ Oke làm đi chuyển sang giai đoạn 4
 
 ---
 
- Bạn mở xem [selection.md](file:///d:/KCPM/Automation-Testing/features/FR08/selection.md) và [FR08.json](file:///d:/KCPM/Automation-Testing/data/FR08.json). Nếu danh sách 15 TC, `ui_oracle` và `assumptions` đã ổn, bạn nhắn **"Duyệt"** để mình chuyển sang **Bước 2/7 & Bước 3/7** (viết Page Object `shop-checkout.page.ts` + sinh `tests/FR08.spec.ts` & `assertions.md`) nhé!
+👉 Bạn mở xem [selection.md](file:///d:/KCPM/Automation-Testing/features/FR08/selection.md) và [FR08.json](file:///d:/KCPM/Automation-Testing/data/FR08.json). Nếu danh sách 15 TC, `ui_oracle` và `assumptions` đã ổn, bạn nhắn **"Duyệt"** để mình chuyển sang **Bước 2/7 & Bước 3/7** (viết Page Object `shop-checkout.page.ts` + sinh `tests/FR08.spec.ts` & `assertions.md`) nhé!
 ```
 
 ---
@@ -1101,7 +1164,7 @@ Hiện tại mới có **2 GitHub Issues (#1 `BUG-01`, #2 `BUG-02` của `FR-03`
 2. Lập các file Bug Report Markdown trong `bugs/` + mở GitHub Issues (kèm ảnh `bugs/evidence/FR08/*.png` và `bugs/evidence/FR14/*.png`) cho các lỗi tái hiện từ `FR-08` (`BUG-004`, `BUG-005`, `BUG-006`, `BUG-008`) và `FR-14` (`BUG-009`, `BUG-010`, `BUG-011`, `BUG-013`) kế thừa văn phong từ chính HW02 của bạn.
 3. Cập nhật bảng tổng hợp `bugs/README.md` (liên kết đủ toàn bộ Issues).
 
- Bạn nhắn **"Chuyển sang Giai đoạn 5"** để mình bắt đầu làm luôn nhé!
+👉 Bạn nhắn **"Chuyển sang Giai đoạn 5"** để mình bắt đầu làm luôn nhé!
 ```
 
 ---
@@ -1116,12 +1179,12 @@ Hiện tại mới có **2 GitHub Issues (#1 `BUG-01`, #2 `BUG-02` của `FR-03`
 
 ```text
 Hoàn thiện giai đoạn 1 giúp tôi. Giai đoạn 1 — Harness + Agent Skill
- Nâng Skill lên v2.1, bổ sung bài học rút ra từ FR-14 và FR-08 vào SKILL.md:
+🤖 Nâng Skill lên v2.1, bổ sung bài học rút ra từ FR-14 và FR-08 vào SKILL.md:
 Sau khi chuyển trang trong SPA, phải waitFor trang đích hiện ra rồi mới count(). Nếu không sẽ bị Pass giả như FR08-EP-TC20.
 Cấm dùng expect.poll().catch(() => {}) vì nó nuốt lỗi.
 Với giỏ hàng lưu trong React state, cấm gọi page.goto() giữa luồng.
 Ảnh bằng chứng phải chụp đúng lúc lỗi xuất hiện, không chụp màn hình "thành công" chung.
- Cập nhật spec.template.ts theo các luật trên, rồi commit riêng.
+🤖 Cập nhật spec.template.ts theo các luật trên, rồi commit riêng.
 
 Làm xong báo cáo kết quả
 ```
@@ -1144,7 +1207,7 @@ Làm xong báo cáo kết quả
 
 ---
 
- Giai đoạn 1 đã hoàn thiện 100%. Bạn muốn chuyển sang hoàn thiện mục nào tiếp theo (ví dụ: **Giai đoạn 2 `FR-03`** hay sửa ảnh bằng chứng **Giai đoạn 4 `FR-08`**)?
+👉 Giai đoạn 1 đã hoàn thiện 100%. Bạn muốn chuyển sang hoàn thiện mục nào tiếp theo (ví dụ: **Giai đoạn 2 `FR-03`** hay sửa ảnh bằng chứng **Giai đoạn 4 `FR-08`**)?
 ```
 
 ---
@@ -1169,7 +1232,7 @@ Bạn viết [BUG-03.md](file:///d:/KCPM/Automation-Testing/bugs/BUG-03.md) **r�
 - Chính xác tuyệt đối về dữ kiện (3 thư mục report chính thức, `ForgotPassword.jsx` dòng 26, giải thích đúng 2 lỗi `(?=.*\s)` và `[A-Za-z\d\s]`, ảnh raw GitHub `FR03-BV-TC03.png`).
 - Văn phong rõ ràng, mạch lạc, thể hiện tốt vì sao HW02 (API) Pass nhưng HW04 (Web UI) phát hiện được lỗi mới này.
 
- Bạn nhắn **"Mở Issue #3"** là mình tạo **GitHub Issue #3**, cập nhật [bugs/README.md](file:///d:/KCPM/Automation-Testing/bugs/README.md) và commit đẩy lên GitHub để chốt **100% Giai đoạn 2 (`FR-03`)** nhé!
+👉 Bạn nhắn **"Mở Issue #3"** là mình tạo **GitHub Issue #3**, cập nhật [bugs/README.md](file:///d:/KCPM/Automation-Testing/bugs/README.md) và commit đẩy lên GitHub để chốt **100% Giai đoạn 2 (`FR-03`)** nhé!
 ```
 
 ---
@@ -1184,14 +1247,14 @@ Bạn viết [BUG-03.md](file:///d:/KCPM/Automation-Testing/bugs/BUG-03.md) **r�
 
 ```text
 Giai đoạn 3 — FR-14 (đang khoảng 19/25)
- Bạn điền Mục 3–4 trong review_sv.md: nhận xét tự soi, và vì sao AI sai (do prompt/skill, giới hạn của model, hay đặc điểm feature).
- Soạn 4 bug report, dựa trên văn phong HW02 của bạn và ảnh trong bugs/evidence/FR14/:
+👤🔒 Bạn điền Mục 3–4 trong review_sv.md: nhận xét tự soi, và vì sao AI sai (do prompt/skill, giới hạn của model, hay đặc điểm feature).
+🤖 Soạn 4 bug report, dựa trên văn phong HW02 của bạn và ảnh trong bugs/evidence/FR14/:
 RBAC: token role='user' vào được trang Quản lý Danh mục (EP-TC28).
 Validate tên: chấp nhận tên rỗng, toàn khoảng trắng, trùng tên, không trim (EP-TC31, EP-TC13, EP-TC17, SR-TC01).
 Xóa được danh mục đang có sản phẩm (EP-TC23).
 UI thiếu dấu * và thiếu Empty State (EP-TC30, OB-TC01).
- Bạn duyệt, sau đó  mở 4 GitHub Issues.
- Thêm mục "So sánh với HW02" vào results.md và ghi BV-TC05 là câu hỏi mở Q1/Q8.
+👤 Bạn duyệt, sau đó 🤖 mở 4 GitHub Issues.
+🤖 Thêm mục "So sánh với HW02" vào results.md và ghi BV-TC05 là câu hỏi mở Q1/Q8.
 
 Làm thêm các việc bạn làm được rồi báo cáo tôi nhé.
 ```
@@ -1215,7 +1278,7 @@ Làm thêm các việc bạn làm được rồi báo cáo tôi nhé.
 ### 2. Hai việc của bạn để chốt 100% Giai đoạn 3 (`FR-14`)
 
 1. **Duyệt 4 file [BUG-04.md](file:///d:/KCPM/Automation-Testing/bugs/BUG-04.md) → [BUG-07.md](file:///d:/KCPM/Automation-Testing/bugs/BUG-07.md):** Nếu thấy ổn, nhắn **"Duyệt mở 4 Issues FR-14"** để mình mở luôn **GitHub Issues #4, #5, #6, #7**.
-2. **Điền Mục 3 & Mục 4 (``) trong [features/FR14/review_sv.md](file:///d:/KCPM/Automation-Testing/features/FR14/review_sv.md)** *(cấu trúc giống hệt [FR03/review_sv.md](file:///d:/KCPM/Automation-Testing/features/FR03/review_sv.md))*. Dàn ý dữ kiện gợi ý để bạn tự viết nhanh bằng lời của mình:
+2. **Điền Mục 3 & Mục 4 (`🔒`) trong [features/FR14/review_sv.md](file:///d:/KCPM/Automation-Testing/features/FR14/review_sv.md)** *(cấu trúc giống hệt [FR03/review_sv.md](file:///d:/KCPM/Automation-Testing/features/FR03/review_sv.md))*. Dàn ý dữ kiện gợi ý để bạn tự viết nhanh bằng lời của mình:
    - **Mục 3 (Nhận xét tự soi):**
      - *Trước & sau khi sửa:* Nhờ áp dụng **Agent Skill v2** rút kinh nghiệm từ `FR-03`, ngay ở Lượt thử 1 (`81e210e`) kịch bản `FR-14` đã chạy ra đúng `6 Pass / 9 Fail / 0 Blocked` trên cả 3 trình duyệt (`chromium` 24.3s → 23.6s), không còn lỗi vỡ locator hàng loạt như `FR-03`.
      - *Giá trị của bản sửa `5/7a` (`42d03ce`):* Dù kết quả Pass/Fail đã đúng, rà soát code vẫn loại bỏ được bẫy ẩn (bỏ `.catch(() => {})` nuốt lỗi sau `expect.poll`, gắn cờ `sessionStorage` cho `gotoWithToken`, và bổ sung đếm `orphanedProductsWithCategoryId1=2` ở `EP-TC23` làm bằng chứng trực tiếp cho lỗi khóa ngoại).
@@ -1227,7 +1290,7 @@ Làm thêm các việc bạn làm được rồi báo cáo tôi nhé.
 
 ---
 
- Bạn duyệt 4 bug và điền xong [features/FR14/review_sv.md](file:///d:/KCPM/Automation-Testing/features/FR14/review_sv.md) (hoặc gửi nội dung Mục 3–4 của bạn vào đây) rồi nhắn mình mở **Issues #4–#7** để chốt **100% Giai đoạn 3** nhé!
+👉 Bạn duyệt 4 bug và điền xong [features/FR14/review_sv.md](file:///d:/KCPM/Automation-Testing/features/FR14/review_sv.md) (hoặc gửi nội dung Mục 3–4 của bạn vào đây) rồi nhắn mình mở **Issues #4–#7** để chốt **100% Giai đoạn 3** nhé!
 ```
 
 ---
@@ -1284,7 +1347,7 @@ Oke làm hoàn thiện giai đoạn 4 giúp tôi nhé. Làm xong báo cáo kết
 
 ---
 
- Bạn chạy 3 lệnh `test:fr08:*` trên terminal rồi nhắn mình (kèm xác nhận duyệt 4 bug và điền Mục 3–4 [review_sv.md](file:///d:/KCPM/Automation-Testing/features/FR08/review_sv.md)) là mình chốt sạch sẽ **100% Giai đoạn 1–5 (Task 1 = 75/75 + đủ 11/11 GitHub Issues)**!
+👉 Bạn chạy 3 lệnh `test:fr08:*` trên terminal rồi nhắn mình (kèm xác nhận duyệt 4 bug và điền Mục 3–4 [review_sv.md](file:///d:/KCPM/Automation-Testing/features/FR08/review_sv.md)) là mình chốt sạch sẽ **100% Giai đoạn 1–5 (Task 1 = 75/75 + đủ 11/11 GitHub Issues)**!
 ````
 
 ---

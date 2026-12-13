@@ -15,12 +15,12 @@
 |---|---|---|---|---|---|---|
 | `BUG-01` | Hồi quy `BUG-001` | `FR-03` | `FR03-EP-TC01` *(đồng phát hiện: `FR03-EP-TC02`)* | [BUG-01.md](./bugs/BUG-01.md) | Kế thừa HW02 (SV viết) | [#1](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/1) |
 | `BUG-02` | Hồi quy `BUG-003` | `FR-03` | `FR03-EP-TC02`, `EP-TC22`, `EP-TC29`, `EP-TC30`, `EP-TC31` | [BUG-02.md](./bugs/BUG-02.md) | Kế thừa HW02 (SV viết) | [#2](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/2) |
-| `BUG-03` | **Mới ở HW04 UI** | `FR-03` | `FR03-BV-TC03`, `FR03-BV-TC06` *(đồng phát hiện: `FR03-EP-TC02`)* | [BUG-03.md](./bugs/BUG-03.md) | SV tự viết | [#3](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/3) |
+| `BUG-03` | **Mới ở HW04 UI** | `FR-03` | `FR03-BV-TC03`, `FR03-BV-TC04`, `FR03-BV-TC05`, `FR03-BV-TC06` *(đồng phát hiện: `FR03-EP-TC02`)* | [BUG-03.md](./bugs/BUG-03.md) | SV tự viết | [#3](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/3) |
 | `BUG-04` | Hồi quy `BUG-009` | `FR-14` | `FR14-EP-TC28` | [BUG-04.md](./bugs/BUG-04.md) | Kế thừa HW02 (SV viết) | [#4](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/4) |
 | `BUG-05` | Hồi quy `BUG-010` | `FR-14` | `FR14-EP-TC31`, `EP-TC13`, `EP-TC17`, `SR-TC01` | [BUG-05.md](./bugs/BUG-05.md) | Kế thừa HW02 (SV viết) | [#5](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/5) |
 | `BUG-06` | Hồi quy `BUG-011` | `FR-14` | `FR14-EP-TC23` | [BUG-06.md](./bugs/BUG-06.md) | Kế thừa HW02 (SV viết) | [#6](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/6) |
 | `BUG-07` | Hồi quy `BUG-013` | `FR-14` | `FR14-EP-TC30`, `FR14-OB-TC01` | [BUG-07.md](./bugs/BUG-07.md) | Kế thừa HW02 (SV viết) | [#7](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/7) |
-| `BUG-08` | Hồi quy `BUG-004` | `FR-08` | `FR08-EP-TC24`, `EP-TC14`, `EP-TC17`, `SR-TC01` | [BUG-08.md](./bugs/BUG-08.md) | Kế thừa HW02 (SV viết) | [#8](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/8) |
+| `BUG-08` | Hồi quy `BUG-004` | `FR-08` | `FR08-EP-TC24`, `EP-TC14`, `EP-TC15`, `EP-TC16`, `EP-TC17`, `SR-TC01` | [BUG-08.md](./bugs/BUG-08.md) | Kế thừa HW02 (SV viết) | [#8](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/8) |
 | `BUG-09` | Hồi quy `BUG-005` | `FR-08` | `FR08-EP-TC20`, `FR08-BV-TC01` *(đồng phát hiện: `FR08-EP-TC22`)* | [BUG-09.md](./bugs/BUG-09.md) | Kế thừa HW02 (SV viết) | [#9](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/9) |
 | `BUG-10` | Hồi quy `BUG-006` | `FR-08` | `FR08-EP-TC06` | [BUG-10.md](./bugs/BUG-10.md) | Kế thừa HW02 (SV viết) | [#10](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/10) |
 | `BUG-11` | Hồi quy `BUG-008` | `FR-08` | `FR08-EP-TC21`, `EP-TC22`, `EP-TC30`, `EP-TC31` | [BUG-11.md](./bugs/BUG-11.md) | Kế thừa HW02 (SV viết) | [#11](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/11) |
@@ -125,7 +125,7 @@ Công thức này chỉ sinh số từ `1000` đến `9999` nên OTP luôn có 4
 
 ### Thông tin chung
 - **Feature:** `FR-03` — Quên mật khẩu & Đặt lại mật khẩu (2 bước)
-- **Test Case liên quan (bug chính):** `FR03-BV-TC03`, `FR03-BV-TC06`
+- **Test Case liên quan (bug chính):** `FR03-BV-TC03`, `FR03-BV-TC04`, `FR03-BV-TC05`, `FR03-BV-TC06`
 - **Đồng phát hiện qua `expect.soft`:** `FR03-EP-TC02` (bug chính: `BUG-02`)
 - **Mức độ nghiêm trọng (Severity):** `Major (High)`
 - **Mức độ ưu tiên (Priority):** `High`
@@ -391,7 +391,7 @@ Công thức này chỉ sinh số từ `1000` đến `9999` nên OTP luôn có 4
 
 ### Thông tin chung
 - **Feature:** `FR-08` — Thanh toán (Checkout – Web User)
-- **Test Case liên quan (bug chính):** `FR08-EP-TC24`, `FR08-EP-TC14`, `FR08-EP-TC17`, `FR08-SR-TC01`
+- **Test Case liên quan (bug chính):** `FR08-EP-TC24`, `FR08-EP-TC14`, `FR08-EP-TC15`, `FR08-EP-TC16`, `FR08-EP-TC17`, `FR08-SR-TC01`
 - **Mức độ nghiêm trọng (Severity):** `Critical` (Bảo mật & Logic nghiệp vụ — Price Tampering)
 - **Mức độ ưu tiên (Priority):** `High`
 - **Thành phần:** Trang `http://localhost:5173/checkout` (`frontend-web/src/pages/Checkout.jsx`) và API `POST /api/checkout` (`backend/server.js`)

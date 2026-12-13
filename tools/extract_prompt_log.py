@@ -236,6 +236,7 @@ def main() -> int:
         return 0
 
     exported = [(idx, t) for idx, t in enumerate(all_turns, start=1) if is_turn_selected(idx)]
+    skipped = [(idx, t) for idx, t in enumerate(all_turns, start=1) if not is_turn_selected(idx)]
     if not exported:
         print(
             "No turns selected for export. Mark `include = true` under `[turns.turn_XX]` in "
@@ -249,8 +250,28 @@ def main() -> int:
         f"**Sinh viên:** {meta.get('student_name', 'Huỳnh Đức Thịnh')} — **MSSV:** `{meta.get('student_id', '23120199')}`\n\n",
         '> *"I use AI tools for the following tasks,"* (Tuyên bố bắt buộc theo mục §9 đề bài HW04).\n\n',
         f"- **Số lượt tương tác thực hiện nhiệm vụ HW04 được trích xuất:** {len(exported)}\n\n",
-        "---\n\n",
+        "## Phạm vi & phương pháp trích xuất\n\n",
+        f"- **Nguồn:** transcript gốc của {len(meta.get('sessions', []))} phiên Google Antigravity IDE khai báo trong "
+        "`appendix/ai_sessions.json`; prompt và output được chép nguyên văn, chỉ thay đường dẫn cá nhân bằng "
+        "`%USERPROFILE%` và quy đổi giờ về `+07:00`.\n",
+        f"- **Tổng số lượt người dùng trong transcript:** {len(all_turns)} — **đưa vào báo cáo:** {len(exported)} — "
+        f"**lược bỏ:** {len(skipped)}.\n",
+        "- **Cách chọn:** sinh viên đánh dấu từng lượt trong `appendix/prompt_log_notes.toml` (`include = true`). "
+        "Mọi lượt bị lược bỏ được liệt kê ở bảng bên dưới (số lượt, thời điểm, dòng đầu của prompt) để người chấm "
+        "đối chiếu; nội dung đầy đủ tái lập được bằng `--all`.\n",
+        "- **Tái lập:** `python tools/extract_prompt_log.py` (bản chọn lọc) hoặc `--all` (toàn bộ lượt); "
+        "`--list` in trạng thái INCLUDE/skip của từng lượt.\n\n",
     ]
+    if skipped:
+        md.append("<details><summary>Danh sách lượt đã lược bỏ (số lượt · thời điểm · dòng đầu của prompt)</summary>\n\n")
+        md.append("| Turn | Thời điểm | Dòng đầu của prompt |\n|---:|---|---|\n")
+        for idx, t in skipped:
+            first = (t["prompt"].splitlines() or [""])[0][:90].replace("|", "\\|").replace("`", "'")
+            md.append(f"| {idx:02d} | `{t['created_at']}` | {first} |\n")
+        md.append("\n</details>\n\n")
+    md.extend([
+        "---\n\n",
+    ])
 
     for log_no, (orig_idx, t) in enumerate(exported, start=1):
         turn_key = f"turn_{orig_idx:02d}"

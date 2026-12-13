@@ -372,7 +372,7 @@
       "expected_hw02": "REJ (4xx); không có resetToken",
       "expected_sha1": "73cddf405cc657097ce61345c442451a70e12eb5",
       "ui_oracle": "Nhập 'test@' ở Bước 1: POST /api/forgot-password trả mã lỗi 4xx; hiện thông báo lỗi; không chuyển sang Bước 2 và không sinh mã OTP.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Pass",
       "hw02_bug": "",
       "notes": "Bổ sung đợt 2 (trước đây xếp 'trùng lớp tương đương'); Email sai định dạng nhưng vượt qua ô type=\"text\" nên tới được Backend."
@@ -397,7 +397,7 @@
       "expected_hw02": "REJ (4xx); OC-NO",
       "expected_sha1": "cd74f4b56c712855a119360b12cdc5da33ccffa7",
       "ui_oracle": "Nhập OTP ngắn hơn 6 ký tự ('123') cùng mật khẩu 'New Pass123' (vượt qua regex phía client để request tới Backend): POST /api/reset-password phải được gửi và trả 4xx; hiển thị thông báo lỗi; mật khẩu cũ vẫn đăng nhập 200.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Pass",
       "hw02_bug": "",
       "notes": "Bổ sung đợt 2 (trước đây xếp 'trùng lớp tương đương'); Dùng mật khẩu thỏa regex client để kiểm chứng OTP thực sự ở Backend."
@@ -422,7 +422,7 @@
       "expected_hw02": "REJ (4xx); OC-NO",
       "expected_sha1": "cd74f4b56c712855a119360b12cdc5da33ccffa7",
       "ui_oracle": "Nhập OTP độ dài 5 (LB − 1) ('12345') cùng mật khẩu 'New Pass123' (vượt qua regex phía client để request tới Backend): POST /api/reset-password phải được gửi và trả 4xx; hiển thị thông báo lỗi; mật khẩu cũ vẫn đăng nhập 200.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Pass",
       "hw02_bug": "",
       "notes": "Bổ sung đợt 2 (trước đây xếp 'trùng lớp tương đương'); Dùng mật khẩu thỏa regex client để kiểm chứng OTP thực sự ở Backend."
@@ -447,7 +447,7 @@
       "expected_hw02": "REJ (4xx); OC-NO",
       "expected_sha1": "cd74f4b56c712855a119360b12cdc5da33ccffa7",
       "ui_oracle": "Nhập OTP dài hơn 6 ký tự ('12345678') cùng mật khẩu 'New Pass123' (vượt qua regex phía client để request tới Backend): POST /api/reset-password phải được gửi và trả 4xx; hiển thị thông báo lỗi; mật khẩu cũ vẫn đăng nhập 200.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Pass",
       "hw02_bug": "",
       "notes": "Bổ sung đợt 2 (trước đây xếp 'trùng lớp tương đương'); Dùng mật khẩu thỏa regex client để kiểm chứng OTP thực sự ở Backend."
@@ -472,7 +472,7 @@
       "expected_hw02": "REJ (4xx); OC-NO",
       "expected_sha1": "cd74f4b56c712855a119360b12cdc5da33ccffa7",
       "ui_oracle": "Nhập OTP độ dài 7 (UB + 1) ('1234567') cùng mật khẩu 'New Pass123' (vượt qua regex phía client để request tới Backend): POST /api/reset-password phải được gửi và trả 4xx; hiển thị thông báo lỗi; mật khẩu cũ vẫn đăng nhập 200.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Pass",
       "hw02_bug": "",
       "notes": "Bổ sung đợt 2 (trước đây xếp 'trùng lớp tương đương'); Dùng mật khẩu thỏa regex client để kiểm chứng OTP thực sự ở Backend."
@@ -497,7 +497,7 @@
       "expected_hw02": "REJ (4xx); OC-NO",
       "expected_sha1": "cd74f4b56c712855a119360b12cdc5da33ccffa7",
       "ui_oracle": "Nhập OTP chứa ký tự chữ ('12a4b6') cùng mật khẩu 'New Pass123' (vượt qua regex phía client để request tới Backend): POST /api/reset-password phải được gửi và trả 4xx; hiển thị thông báo lỗi; mật khẩu cũ vẫn đăng nhập 200.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Pass",
       "hw02_bug": "",
       "notes": "Bổ sung đợt 2 (trước đây xếp 'trùng lớp tương đương'); Dùng mật khẩu thỏa regex client để kiểm chứng OTP thực sự ở Backend."
@@ -522,7 +522,7 @@
       "expected_hw02": "REJ (4xx); OC-NO",
       "expected_sha1": "cd74f4b56c712855a119360b12cdc5da33ccffa7",
       "ui_oracle": "Nhập OTP 6 chữ số không tồn tại ('999999') cùng mật khẩu 'New Pass123' (vượt qua regex phía client để request tới Backend): POST /api/reset-password phải được gửi và trả 4xx; hiển thị thông báo lỗi; mật khẩu cũ vẫn đăng nhập 200.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Pass",
       "hw02_bug": "",
       "notes": "Bổ sung đợt 2 (trước đây xếp 'trùng lớp tương đương'); Dùng mật khẩu thỏa regex client để kiểm chứng OTP thực sự ở Backend."
@@ -546,7 +546,7 @@
       "expected_hw02": "REJ (4xx); OC-NO",
       "expected_sha1": "cd74f4b56c712855a119360b12cdc5da33ccffa7",
       "ui_oracle": "Từ chối mật khẩu mới dài 7 ký tự ('Ab1!xyz') với OTP thật; hiển thị thông báo lỗi; không chuyển về '/login'; đăng nhập bằng mật khẩu cũ vẫn trả HTTP 200, mật khẩu mới trả 401.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
       "hw02_bug": "BUG-002",
       "notes": "Bổ sung đợt 2 (trước đây xếp 'trùng lớp tương đương'); Nhóm vi phạm quy tắc độ mạnh mật khẩu (HW02 BUG-002 ở tầng API)."
@@ -570,7 +570,7 @@
       "expected_hw02": "REJ (4xx); OC-NO",
       "expected_sha1": "cd74f4b56c712855a119360b12cdc5da33ccffa7",
       "ui_oracle": "Từ chối mật khẩu mới dài 200 ký tự với OTP thật; hiển thị thông báo lỗi; không chuyển về '/login'; đăng nhập bằng mật khẩu cũ vẫn trả HTTP 200, mật khẩu mới trả 401.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
       "hw02_bug": "BUG-002",
       "notes": "Bổ sung đợt 2 (trước đây xếp 'trùng lớp tương đương'); Nhóm vi phạm quy tắc độ mạnh mật khẩu (HW02 BUG-002 ở tầng API)."
@@ -594,7 +594,7 @@
       "expected_hw02": "REJ (4xx); OC-NO",
       "expected_sha1": "cd74f4b56c712855a119360b12cdc5da33ccffa7",
       "ui_oracle": "Từ chối mật khẩu mới dài 129 ký tự (UB + 1) với OTP thật; hiển thị thông báo lỗi; không chuyển về '/login'; đăng nhập bằng mật khẩu cũ vẫn trả HTTP 200, mật khẩu mới trả 401.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
       "hw02_bug": "BUG-002",
       "notes": "Bổ sung đợt 2 (trước đây xếp 'trùng lớp tương đương'); Nhóm vi phạm quy tắc độ mạnh mật khẩu (HW02 BUG-002 ở tầng API)."
@@ -618,7 +618,7 @@
       "expected_hw02": "REJ (4xx); OC-NO",
       "expected_sha1": "cd74f4b56c712855a119360b12cdc5da33ccffa7",
       "ui_oracle": "Từ chối mật khẩu mới thiếu chữ thường ('NEWPASS123!') với OTP thật; hiển thị thông báo lỗi; không chuyển về '/login'; đăng nhập bằng mật khẩu cũ vẫn trả HTTP 200, mật khẩu mới trả 401.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
       "hw02_bug": "BUG-002",
       "notes": "Bổ sung đợt 2 (trước đây xếp 'trùng lớp tương đương'); Nhóm vi phạm quy tắc độ mạnh mật khẩu (HW02 BUG-002 ở tầng API)."
@@ -642,7 +642,7 @@
       "expected_hw02": "REJ (4xx); OC-NO",
       "expected_sha1": "cd74f4b56c712855a119360b12cdc5da33ccffa7",
       "ui_oracle": "Từ chối mật khẩu mới thiếu chữ số ('NewPass!!!') với OTP thật; hiển thị thông báo lỗi; không chuyển về '/login'; đăng nhập bằng mật khẩu cũ vẫn trả HTTP 200, mật khẩu mới trả 401.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
       "hw02_bug": "BUG-002",
       "notes": "Bổ sung đợt 2 (trước đây xếp 'trùng lớp tương đương'); Nhóm vi phạm quy tắc độ mạnh mật khẩu (HW02 BUG-002 ở tầng API)."
@@ -666,7 +666,7 @@
       "expected_hw02": "REJ (4xx); OC-NO",
       "expected_sha1": "cd74f4b56c712855a119360b12cdc5da33ccffa7",
       "ui_oracle": "Từ chối mật khẩu mới thiếu ký tự đặc biệt ('NewPass123') với OTP thật; hiển thị thông báo lỗi; không chuyển về '/login'; đăng nhập bằng mật khẩu cũ vẫn trả HTTP 200, mật khẩu mới trả 401.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
       "hw02_bug": "BUG-002",
       "notes": "Bổ sung đợt 2 (trước đây xếp 'trùng lớp tương đương'); Nhóm vi phạm quy tắc độ mạnh mật khẩu (HW02 BUG-002 ở tầng API)."
@@ -690,7 +690,7 @@
       "expected_hw02": "REJ (4xx); OC-NO",
       "expected_sha1": "cd74f4b56c712855a119360b12cdc5da33ccffa7",
       "ui_oracle": "Từ chối mật khẩu mới chứa ký tự '#' ngoài tập cho phép với OTP thật; hiển thị thông báo lỗi; không chuyển về '/login'; đăng nhập bằng mật khẩu cũ vẫn trả HTTP 200, mật khẩu mới trả 401.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
       "hw02_bug": "BUG-002",
       "notes": "Bổ sung đợt 2 (trước đây xếp 'trùng lớp tương đương'); Nhóm vi phạm quy tắc độ mạnh mật khẩu (HW02 BUG-002 ở tầng API)."
@@ -714,7 +714,7 @@
       "expected_hw02": "REJ (4xx); OC-NO",
       "expected_sha1": "cd74f4b56c712855a119360b12cdc5da33ccffa7",
       "ui_oracle": "Từ chối mật khẩu mới toàn khoảng trắng (8 dấu cách) với OTP thật; hiển thị thông báo lỗi; không chuyển về '/login'; đăng nhập bằng mật khẩu cũ vẫn trả HTTP 200, mật khẩu mới trả 401.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
       "hw02_bug": "BUG-002",
       "notes": "Bổ sung đợt 2 (trước đây xếp 'trùng lớp tương đương'); Nhóm vi phạm quy tắc độ mạnh mật khẩu (HW02 BUG-002 ở tầng API)."
@@ -738,7 +738,7 @@
       "expected_hw02": "2xx; OC-OK",
       "expected_sha1": "00e8806f0410df34964b1dd08319416aa8aee062",
       "ui_oracle": "Chấp nhận mật khẩu mới hợp lệ dài 9 ký tự ('Abcdef1!x', LB + 1) với OTP thật; thông báo đổi mật khẩu thành công và chuyển về '/login'; đăng nhập mật khẩu mới trả 200, mật khẩu cũ trả 401.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Pass",
       "hw02_bug": "",
       "notes": "Bổ sung đợt 2 (trước đây xếp 'trùng lớp tương đương'); Biên hợp lệ của độ dài mật khẩu, đối xứng với BV-TC03/BV-TC06."
@@ -762,7 +762,7 @@
       "expected_hw02": "2xx; OC-OK",
       "expected_sha1": "00e8806f0410df34964b1dd08319416aa8aee062",
       "ui_oracle": "Chấp nhận mật khẩu mới hợp lệ dài 127 ký tự (UB − 1) với OTP thật; thông báo đổi mật khẩu thành công và chuyển về '/login'; đăng nhập mật khẩu mới trả 200, mật khẩu cũ trả 401.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Pass",
       "hw02_bug": "",
       "notes": "Bổ sung đợt 2 (trước đây xếp 'trùng lớp tương đương'); Biên hợp lệ của độ dài mật khẩu, đối xứng với BV-TC03/BV-TC06."

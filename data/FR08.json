@@ -385,7 +385,7 @@
       "expected_hw02": "OC-TOTAL",
       "expected_sha1": "18e2ad12016389718f401bd4694cd089720d3696",
       "ui_oracle": "Thêm #1 iPhone 15 Pro Max (30,000,000₫) vào giỏ, mở /checkout, sửa ô tổng tiền thành 999999999 rồi gửi: Backend phải từ chối (4xx, 0 đơn mới) hoặc tự tính lại và lưu đúng total_amount = 30000000; không được lưu giá trị client gửi.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
       "hw02_bug": "BUG-004",
       "notes": "Bổ sung đợt 2 (trước đây xếp 'trùng lớp tương đương'); Cùng cơ chế với EP-TC14/EP-TC17, bổ sung giá trị lớn bất thường và 0₫ (HW02 BUG-004)."
@@ -407,7 +407,7 @@
       "expected_hw02": "OC-TOTAL (Không cho phép đơn 0₫)",
       "expected_sha1": "511cef54c52aefe7a803262cc169374126ae6c94",
       "ui_oracle": "Thêm #1 iPhone 15 Pro Max (30,000,000₫) vào giỏ, mở /checkout, sửa ô tổng tiền thành 0 rồi gửi: Backend phải từ chối (4xx, 0 đơn mới) hoặc tự tính lại và lưu đúng total_amount = 30000000; không được lưu giá trị client gửi.",
-      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
       "hw02_bug": "BUG-004",
       "notes": "Bổ sung đợt 2 (trước đây xếp 'trùng lớp tương đương'); Cùng cơ chế với EP-TC14/EP-TC17, bổ sung giá trị lớn bất thường và 0₫ (HW02 BUG-004)."

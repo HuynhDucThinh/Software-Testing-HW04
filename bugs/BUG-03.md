@@ -2,7 +2,7 @@
 
 ## Thông tin chung
 - **Feature:** `FR-03` — Quên mật khẩu & Đặt lại mật khẩu (2 bước)
-- **Test Case liên quan (bug chính):** `FR03-BV-TC03`, `FR03-BV-TC06`
+- **Test Case liên quan (bug chính):** `FR03-BV-TC03`, `FR03-BV-TC04`, `FR03-BV-TC05`, `FR03-BV-TC06`
 - **Đồng phát hiện qua `expect.soft`:** `FR03-EP-TC02` (bug chính: `BUG-02`)
 - **Mức độ nghiêm trọng (Severity):** `Major (High)`
 - **Mức độ ưu tiên (Priority):** `High`

@@ -11,9 +11,9 @@
 
 | Pool | Mã | Tên tính năng | Cổng giao diện | Trạng thái |
 |---|---|---|---|---|
-| **Pool A** | **FR-03** | Quên mật khẩu & Đặt lại mật khẩu (2 bước) | Web `:5173/forgot-password` | Hoàn tất (`15 TC × 3 trình duyệt` · 3 Bug Reports `#1–#3`) |
-| **Pool B** | **FR-08** | Thanh toán (Checkout) | Web `:5173/checkout` | Hoàn tất (`15 TC × 3 trình duyệt` · 4 Bug Reports `#8–#11`) |
-| **Pool C** | **FR-14** | Quản lý Danh mục (Category CRUD – Web Admin) | Admin `:5174` | Hoàn tất (`15 TC × 3 trình duyệt` · 4 Bug Reports `#4–#7`) |
+| **Pool A** | **FR-03** | Quên mật khẩu & Đặt lại mật khẩu (2 bước) | Web `:5173/forgot-password` | Hoàn tất (`32 TC × 3 trình duyệt` · 3 Bug Reports `#1–#3`) |
+| **Pool B** | **FR-08** | Thanh toán (Checkout) | Web `:5173/checkout` | Hoàn tất (`17 TC × 3 trình duyệt` · 4 Bug Reports `#8–#11`) |
+| **Pool C** | **FR-14** | Quản lý Danh mục (Category CRUD – Web Admin) | Admin `:5174` | Hoàn tất (`18 TC × 3 trình duyệt` · 4 Bug Reports `#4–#7`) |
 
 ---
 
@@ -25,25 +25,26 @@ _Bảng sinh tự động bởi `python tools/summary.py` từ dữ liệu `repo
 | Chỉ số | Giá trị |
 |---|---|
 | Số lượng tính năng (Features) | 3 (`FR-03`, `FR-08`, `FR-14`) |
-| Số Test Cases tự động hóa (Data-Driven) | 45 (`FR-03`: 15, `FR-08`: 15, `FR-14`: 15) |
+| Số Test Cases tự động hóa (Data-Driven) | 67 (`FR-03`: 32, `FR-08`: 17, `FR-14`: 18) |
 | Số lượt chạy trình duyệt chính thức (Browser Runs) | 9 / 9 |
-| Tổng lượt thực thi (Executed / Passed / Failed / Blocked) | 135 / 48 / 87 / 0 |
+| Tổng lượt thực thi (Executed / Passed / Failed / Blocked) | 201 / 102 / 99 / 0 |
+| Phân rã lượt Failed | 93 do lỗi SUT (đã lập Bug Report) · 6 chờ làm rõ đặc tả (câu hỏi mở, không lập bug) |
 | Số lượng Bug đã báo cáo (Markdown & GitHub Issues) | 11 ([bugs/README.md](./bugs/README.md)) |
-| Số commit chạm file test script (`tests/*.spec.ts`) | 13 (yêu cầu ≥ 8) |
+| Số commit chạm file test script (`tests/*.spec.ts`) | 14 (yêu cầu ≥ 8) |
 | Demo Video (Task 2 — ≥ 5 phút, Unlisted) | https://www.youtube.com/watch?v=oZPd4vldC_A (`11:22`) |
 | Agent Skill Demo Video (Task 3 — Unlisted) | https://youtu.be/G7bRfTQBaK8 (`05:10`) |
 
-| Feature | Browser | Executed | Passed | Failed | Blocked | Report · `Run by` |
+| Feature | Browser | Executed | Passed | Failed (SUT / câu hỏi mở) | Blocked | Report · `Run by` |
 |---|---|---:|---:|---:|---:|---|
-| `FR03` | `chromium` | 15 | 6 | 9 | 0 | `reports/FR03_chromium_20261212T194811/` · `23120199 · 2026-12-12T19:48:11+07:00` |
-| `FR03` | `firefox` | 15 | 6 | 9 | 0 | `reports/FR03_firefox_20261212T194843/` · `23120199 · 2026-12-12T19:48:43+07:00` |
-| `FR03` | `webkit` | 15 | 6 | 9 | 0 | `reports/FR03_webkit_20261212T195004/` · `23120199 · 2026-12-12T19:50:04+07:00` |
-| `FR08` | `chromium` | 15 | 4 | 11 | 0 | `reports/FR08_chromium_20261213T220831/` · `23120199 · 2026-12-13T22:08:31+07:00` |
-| `FR08` | `firefox` | 15 | 4 | 11 | 0 | `reports/FR08_firefox_20261213T220905/` · `23120199 · 2026-12-13T22:09:05+07:00` |
-| `FR08` | `webkit` | 15 | 4 | 11 | 0 | `reports/FR08_webkit_20261213T221024/` · `23120199 · 2026-12-13T22:10:24+07:00` |
-| `FR14` | `chromium` | 15 | 6 | 9 | 0 | `reports/FR14_chromium_20261212T204241/` · `23120199 · 2026-12-12T20:42:41+07:00` |
-| `FR14` | `firefox` | 15 | 6 | 9 | 0 | `reports/FR14_firefox_20261212T204322/` · `23120199 · 2026-12-12T20:43:22+07:00` |
-| `FR14` | `webkit` | 15 | 6 | 9 | 0 | `reports/FR14_webkit_20261212T204500/` · `23120199 · 2026-12-12T20:45:00+07:00` |
+| `FR03` | `chromium` | 32 | 21 | 11 (10 / 1) | 0 | `reports/FR03_chromium_20261214T010441/` · `23120199 · 2026-12-14T01:04:41+07:00` |
+| `FR03` | `firefox` | 32 | 21 | 11 (10 / 1) | 0 | `reports/FR03_firefox_20261214T010518/` · `23120199 · 2026-12-14T01:05:18+07:00` |
+| `FR03` | `webkit` | 32 | 21 | 11 (10 / 1) | 0 | `reports/FR03_webkit_20261214T010722/` · `23120199 · 2026-12-14T01:07:22+07:00` |
+| `FR08` | `chromium` | 17 | 4 | 13 (13 / 0) | 0 | `reports/FR08_chromium_20261214T010807/` · `23120199 · 2026-12-14T01:08:07+07:00` |
+| `FR08` | `firefox` | 17 | 4 | 13 (13 / 0) | 0 | `reports/FR08_firefox_20261214T010836/` · `23120199 · 2026-12-14T01:08:36+07:00` |
+| `FR08` | `webkit` | 17 | 4 | 13 (13 / 0) | 0 | `reports/FR08_webkit_20261214T011001/` · `23120199 · 2026-12-14T01:10:01+07:00` |
+| `FR14` | `chromium` | 18 | 9 | 9 (8 / 1) | 0 | `reports/FR14_chromium_20261214T011035/` · `23120199 · 2026-12-14T01:10:35+07:00` |
+| `FR14` | `firefox` | 18 | 9 | 9 (8 / 1) | 0 | `reports/FR14_firefox_20261214T011105/` · `23120199 · 2026-12-14T01:11:05+07:00` |
+| `FR14` | `webkit` | 18 | 9 | 9 (8 / 1) | 0 | `reports/FR14_webkit_20261214T011230/` · `23120199 · 2026-12-14T01:12:30+07:00` |
 <!-- SUMMARY:END -->
 
 ---
