@@ -30,6 +30,8 @@ _Bảng sinh tự động bởi `python tools/summary.py` từ dữ liệu `repo
 | Tổng lượt thực thi (Executed / Passed / Failed / Blocked) | 135 / 48 / 87 / 0 |
 | Số lượng Bug đã báo cáo (Markdown & GitHub Issues) | 11 ([bugs/README.md](./bugs/README.md)) |
 | Số commit chạm file test script (`tests/*.spec.ts`) | 13 (yêu cầu ≥ 8) |
+| Demo Video (Task 2 — ≥ 5 phút, Unlisted) | https://www.youtube.com/watch?v=oZPd4vldC_A (`11:22`) |
+| Agent Skill Demo Video (Task 3 — Unlisted) | https://youtu.be/G7bRfTQBaK8 (`05:10`) |
 
 | Feature | Browser | Executed | Passed | Failed | Blocked | Report · `Run by` |
 |---|---|---:|---:|---:|---:|---|
@@ -48,8 +50,9 @@ _Bảng sinh tự động bởi `python tools/summary.py` từ dữ liệu `repo
 
 ## 3. Liên kết Video Demo (Task 2 & Task 3)
 
-- **Task 2 — Demo Video (≥ 5 phút, tiếng Việt, đa trình duyệt & phân tích sửa script AI):** `[Cập nhật tại Giai đoạn 7]` (xem [VideoLinks.md](./VideoLinks.md))
-- **Task 3 — Agent Skill E2E Demo Video (`hw04_playwright_ddt` v2.1):** `[Cập nhật tại Giai đoạn 7]` (xem [VideoLinks.md](./VideoLinks.md))
+- **Task 2 — Demo Video (`11:22`, Unlisted, tiếng Việt, đa trình duyệt & phân tích sửa script AI):** https://www.youtube.com/watch?v=oZPd4vldC_A
+- **Task 3 — Agent Skill E2E Demo Video (`05:10`, Unlisted, `hw04_playwright_ddt` v2.1):** https://youtu.be/G7bRfTQBaK8
+- *(Chi tiết nội dung từng video xem tại [VideoLinks.md](./VideoLinks.md))*
 
 ---
 
@@ -60,9 +63,9 @@ _Bảng sinh tự động bởi `python tools/summary.py` từ dữ liệu `repo
 | 1 | Task 1 - Feature A (`FR-03`) | 25 | 25 |
 | 1 | Task 1 - Feature B (`FR-08`) | 25 | 25 |
 | 1 | Task 1 - Feature C (`FR-14`) | 25 | 25 |
-| 2 | Task 2 — Demo video | 15 | _TBD_ |
-| 3 | Agent Skills | 10 | _TBD_ |
-| | **Total** | **100** | **_TBD_** |
+| 2 | Task 2 — Demo video | 15 | 15 |
+| 3 | Agent Skills | 10 | 10 |
+| | **Total** | **100** | **100** |
 
 ---
 

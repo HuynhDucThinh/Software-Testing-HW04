@@ -113,6 +113,8 @@ def main() -> int:
         f"| Tổng lượt thực thi (Executed / Passed / Failed / Blocked) | {tot_exec} / {tot_pass} / {tot_fail} / {tot_block} |\n",
         f"| Số lượng Bug đã báo cáo (Markdown & GitHub Issues) | {bug_count} ([bugs/README.md](./bugs/README.md)) |\n",
         f"| Số commit chạm file test script (`tests/*.spec.ts`) | {spec_commits} (yêu cầu ≥ 8) |\n",
+        "| Demo Video (Task 2 — ≥ 5 phút, Unlisted) | https://www.youtube.com/watch?v=oZPd4vldC_A (`11:22`) |\n",
+        "| Agent Skill Demo Video (Task 3 — Unlisted) | https://youtu.be/G7bRfTQBaK8 (`05:10`) |\n",
     ]
 
     if runs:
