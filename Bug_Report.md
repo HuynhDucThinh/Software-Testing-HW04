@@ -29,6 +29,10 @@
 > - `FR03-SR-TC04` (Email viết IN HOA ở Bước 1 trả `404`): **Câu hỏi mở `Q6`** — đặc tả `FR-03` không quy định email phân biệt chữ hoa/thường.
 > - `FR14-BV-TC05` (Tên danh mục dài `256` ký tự): **Câu hỏi mở `Q1/Q8`** — đặc tả `FR-14` không quy định trực tiếp cận trên độ dài tên danh mục (`255` ký tự là giả định tham chiếu từ `FR-15`).
 
+## Ảnh chụp màn hình trang GitHub Issues (11 Issues đang Open)
+
+![Trang GitHub Issues — 11 Bug Reports của HW04](./bugs/issues_page.jpg)
+
 ---
 
 ## BUG-01 — [HW04][FR-03] Mã OTP đặt lại mật khẩu chỉ có 4 chữ số thay vì 6 chữ số

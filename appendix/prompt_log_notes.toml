@@ -1,6 +1,6 @@
-ff# Cấu hình chọn lọc các lượt tương tác đưa vào AI Audit Log (appendix/prompt_log.md).
-# Chỉ đánh dấu `include = true` cho các lượt thực sự giải quyết nhiệm vụ hợp lý theo đề bài HW04 (§9).
-# Các lượt hỏi đáp phụ / trao đổi nháp ngoài phạm vi nộp bài sẽ mặc định bị bỏ qua (include = false).
+# Cấu hình chọn lọc các lượt tương tác đưa vào AI Audit Report (AI_Audit_Report.md & appendix/prompt_log.md).
+# Chỉ đánh dấu `include = true` cho các lượt thực hiện nhiệm vụ trực tiếp theo yêu cầu đề bài HW04 (§9).
+# Các lượt hỏi đáp phụ / trao đổi nháp ngoài phạm vi nộp bài mặc định bị bỏ qua.
 
 [turns.turn_01]
 include = true
@@ -12,20 +12,100 @@ section = "Feature Selection (§5) — Xác nhận 3 tính năng Thành viên 3 
 
 [turns.turn_06]
 include = true
-section = "Giai đoạn 0 — Khởi tạo dự án, kiểm chứng 3 trình duyệt Playwright & đẩy GitHub Public"
+section = "Giai đoạn 0 — Khởi tạo dự án, kiểm chứng 3 trình duyệt Playwright và cấu hình Git"
 
 [turns.turn_08]
 include = true
 section = "Giai đoạn 1 — Rà soát kiến trúc Harness (CSDL tạm, freshUser, ánh xạ Oracle UI)"
 
-[turns.turn_10]
-include = true
-section = "Giai đoạn 1 — Kiểm tra chéo vòng đời Playwright, chuẩn hóa baseline 138 TC HW02"
-
 [turns.turn_11]
 include = true
-section = "Giai đoạn 1 — Xây dựng Playwright Harness đa trình duyệt, Fixture DDT & Agent Skill v1"
+section = "Giai đoạn 1 — Xây dựng Playwright Harness đa trình duyệt, Fixture DDT và Agent Skill v1"
 
 [turns.turn_13]
 include = true
 section = "Giai đoạn 1 — Hoàn thiện bản vá sau review (actionTimeout -> Blocked, template Skill, --require-approved)"
+
+[turns.turn_21]
+include = true
+section = "Giai đoạn 2 (FR-03) — Tinh chỉnh 15 Test Cases Web UI và ui_oracle (Bước 1/7)"
+
+[turns.turn_23]
+include = true
+section = "Giai đoạn 2 (FR-03) — Sinh Page Object, kịch bản FR03.spec.ts và bảng assertions (Bước 2-3/7)"
+
+[turns.turn_24]
+include = true
+section = "Giai đoạn 2 (FR-03) — Chạy thử lượt đầu 3 trình duyệt vào thư mục nháp (Bước 4/7)"
+
+[turns.turn_28]
+include = true
+section = "Giai đoạn 2 (FR-03) — Sửa các lỗi script AI sau Human Review qua từng commit (Bước 5/7)"
+
+[turns.turn_32]
+include = true
+section = "Giai đoạn 2 (FR-03) — Kiểm tra 3 báo cáo chính thức và gộp kết quả đa trình duyệt (Bước 6-7/7)"
+
+[turns.turn_37]
+include = true
+section = "Giai đoạn 2 (FR-03) — Tạo GitHub Issues #1-#2 kèm ảnh bằng chứng và nâng cấp Agent Skill v2"
+
+[turns.turn_39]
+include = true
+section = "Giai đoạn 3 (FR-14) — Chọn 15 Test Cases Web Admin và tạo data/FR14.json (Bước 1/7)"
+
+[turns.turn_40]
+include = true
+section = "Giai đoạn 3 (FR-14) — Sinh AdminCategoryPage, kịch bản FR14.spec.ts và bảng assertions (Bước 2-3/7)"
+
+[turns.turn_41]
+include = true
+section = "Giai đoạn 3 (FR-14) — Kiểm tra kết quả chạy thử lượt đầu 3 trình duyệt (Bước 4/7)"
+
+[turns.turn_44]
+include = true
+section = "Giai đoạn 3 (FR-14) — Commit bản sửa 5/7a sau Human Review (Bước 5/7)"
+
+[turns.turn_45]
+include = true
+section = "Giai đoạn 3 (FR-14) — Kiểm tra 3 báo cáo chính thức và gộp kết quả đa trình duyệt (Bước 6-7/7)"
+
+[turns.turn_46]
+include = true
+section = "Giai đoạn 4 (FR-08) — Chọn 15 Test Cases Checkout Web UI và tạo data/FR08.json (Bước 1/7)"
+
+[turns.turn_47]
+include = true
+section = "Giai đoạn 4 (FR-08) — Sinh ShopCheckoutPage, kịch bản FR08.spec.ts và bảng assertions (Bước 2-3/7)"
+
+[turns.turn_48]
+include = true
+section = "Giai đoạn 4 (FR-08) — Kiểm tra kết quả chạy thử lượt đầu 3 trình duyệt và phát hiện lệch FR08-EP-TC20 (Bước 4/7)"
+
+[turns.turn_51]
+include = true
+section = "Giai đoạn 4 (FR-08) — Kiểm tra 3 báo cáo chính thức, gộp kết quả và trích ảnh bằng chứng (Bước 6-7/7)"
+
+[turns.turn_57]
+include = true
+section = "Giai đoạn 1 (Cập nhật) — Nâng cấp Agent Skill hw04_playwright_ddt lên v2.1 và cập nhật template"
+
+[turns.turn_60]
+include = true
+section = "Giai đoạn 2 (FR-03) — Kiểm tra BUG-03.md (lỗi mới HW04) và mở GitHub Issue #3"
+
+[turns.turn_62]
+include = true
+section = "Giai đoạn 3 (FR-14) — Soạn 4 Bug Reports hồi quy BUG-04..07 và bổ sung so sánh HW02"
+
+[turns.turn_65]
+include = true
+section = "Giai đoạn 4 (FR-08) — Sửa thời điểm chụp ảnh bằng chứng 5/7b và soạn 4 Bug Reports BUG-08..11"
+
+[turns.turn_69]
+include = true
+section = "Giai đoạn 6 — Tổng hợp báo cáo chính 23120199_HW04_Report.md, Bug_Report.md và README.md"
+
+[turns.turn_70]
+include = true
+section = "Giai đoạn 7 — Hoàn thiện AI_Critique.md và xây dựng chế độ trình diễn E2E demo.py cho Agent Skill"
