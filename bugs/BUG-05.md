@@ -2,7 +2,7 @@
 
 ## Thông tin chung
 - **Feature:** `FR-14` — Quản lý Danh mục (Category CRUD – Web Admin)
-- **Test Case liên quan:** `FR14-EP-TC31`, `FR14-EP-TC13`, `FR14-EP-TC17`, `FR14-SR-TC01`
+- **Test Case liên quan (bug chính):** `FR14-EP-TC31`, `FR14-EP-TC13`, `FR14-EP-TC17`, `FR14-SR-TC01`
 - **Mức độ nghiêm trọng (Severity):** `Major (High)`
 - **Mức độ ưu tiên (Priority):** `High`
 - **Thành phần:** Form Quản lý Danh mục trên `http://localhost:5174` (`frontend-admin/src/App.jsx`) và API `POST /api/categories` (`backend/server.js`)

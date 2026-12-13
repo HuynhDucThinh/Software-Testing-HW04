@@ -2,7 +2,7 @@
 
 ## Thông tin chung
 - **Feature:** `FR-08` — Thanh toán (Checkout – Web User)
-- **Test Case liên quan:** `FR08-EP-TC21`, `FR08-EP-TC22`, `FR08-EP-TC30`, `FR08-EP-TC31`
+- **Test Case liên quan (bug chính):** `FR08-EP-TC21`, `FR08-EP-TC22`, `FR08-EP-TC30`, `FR08-EP-TC31`
 - **Mức độ nghiêm trọng (Severity):** `Major (High)` (UI/UX & Access Control trên Route)
 - **Mức độ ưu tiên (Priority):** `High`
 - **Thành phần:** Giao diện Web `http://localhost:5173/checkout` (`frontend-web/src/pages/Checkout.jsx`, `frontend-web/src/App.jsx`) và API `POST /api/checkout` (`backend/server.js`)

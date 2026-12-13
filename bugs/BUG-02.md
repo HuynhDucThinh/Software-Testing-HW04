@@ -2,7 +2,7 @@
 
 ## Thông tin chung
 - **Feature:** `FR-03` — Quên mật khẩu & Đặt lại mật khẩu (2 bước)
-- **Test Case liên quan:** `FR03-EP-TC02`, `FR03-EP-TC22`, `FR03-EP-TC29`, `FR03-EP-TC30`, `FR03-EP-TC31`
+- **Test Case liên quan (bug chính):** `FR03-EP-TC02`, `FR03-EP-TC22`, `FR03-EP-TC29`, `FR03-EP-TC30`, `FR03-EP-TC31`
 - **Mức độ nghiêm trọng (Severity):** Major (High)
 - **Mức độ ưu tiên (Priority):** High
 - **Thành phần:** Giao diện Web, trang `/forgot-password` (`frontend-web/src/pages/ForgotPassword.jsx`)

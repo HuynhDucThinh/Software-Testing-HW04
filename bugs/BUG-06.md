@@ -2,7 +2,7 @@
 
 ## Thông tin chung
 - **Feature:** `FR-14` — Quản lý Danh mục (Category CRUD – Web Admin)
-- **Test Case liên quan:** `FR14-EP-TC23`
+- **Test Case liên quan (bug chính):** `FR14-EP-TC23`
 - **Mức độ nghiêm trọng (Severity):** `Major (High)` (Toàn vẹn dữ liệu — Foreign Key Integrity)
 - **Mức độ ưu tiên (Priority):** `High`
 - **Thành phần:** Bảng Quản lý Danh mục trên `http://localhost:5174` và API `DELETE /api/categories/:id` (`backend/server.js`)

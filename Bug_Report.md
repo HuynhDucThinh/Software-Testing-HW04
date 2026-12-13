@@ -9,19 +9,19 @@
 # Bug Report Index — HW04 Automation Testing (`23120199`)
 
 > Repository Issues: https://github.com/HuynhDucThinh/Software-Testing-HW04/issues  
-> Quy ước: Mã lỗi HW04 đánh số liên tiếp `BUG-01..BUG-11` kèm cột đối chiếu trực tiếp sang mã lỗi gốc của báo cáo HW02 (`BUG-001..BUG-013`). Các lỗi hồi quy kế thừa mô tả do chính sinh viên `23120199` đã viết ở HW02; các lỗi phát hiện mới ở HW04 do sinh viên tự viết.
+> Quy ước: Mã lỗi HW04 đánh số liên tiếp `BUG-01..BUG-11` kèm cột đối chiếu trực tiếp sang mã lỗi gốc của báo cáo HW02 (`BUG-001..BUG-013`). Các lỗi hồi quy kế thừa mô tả do chính sinh viên `23120199` đã viết ở HW02; các lỗi phát hiện mới ở HW04 do sinh viên tự viết. **Quy tắc ánh xạ:** mỗi TC Fail có đúng **1 bug chính** = bug của assertion thất bại đầu tiên (khớp `features/*/bug_groups.md`); bug khác mà TC đó cũng ghi nhận qua `expect.soft` được ghi là *đồng phát hiện* và không tính trùng.
 
-| Bug ID (HW04) | Đối chiếu HW02 | Feature | Test Cases Fail | File chi tiết | Trạng thái nội dung | GitHub Issue |
+| Bug ID (HW04) | Đối chiếu HW02 | Feature | TC Fail (bug chính) | File chi tiết | Trạng thái nội dung | GitHub Issue |
 |---|---|---|---|---|---|---|
-| `BUG-01` | Hồi quy `BUG-001` | `FR-03` | `FR03-EP-TC01`, `FR03-EP-TC02` | [BUG-01.md](./bugs/BUG-01.md) | Kế thừa HW02 (SV viết) | [#1](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/1) |
-| `BUG-02` | Hồi quy `BUG-003` | `FR-03` | `FR03-EP-TC29`, `EP-TC30`, `EP-TC31`, `EP-TC22`, `EP-TC02` | [BUG-02.md](./bugs/BUG-02.md) | Kế thừa HW02 (SV viết) | [#2](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/2) |
-| `BUG-03` | **Mới ở HW04 UI** | `FR-03` | `FR03-BV-TC03`, `FR03-BV-TC06`, `FR03-EP-TC02` | [BUG-03.md](./bugs/BUG-03.md) | SV tự viết | [#3](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/3) |
+| `BUG-01` | Hồi quy `BUG-001` | `FR-03` | `FR03-EP-TC01` *(đồng phát hiện: `FR03-EP-TC02`)* | [BUG-01.md](./bugs/BUG-01.md) | Kế thừa HW02 (SV viết) | [#1](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/1) |
+| `BUG-02` | Hồi quy `BUG-003` | `FR-03` | `FR03-EP-TC02`, `EP-TC22`, `EP-TC29`, `EP-TC30`, `EP-TC31` | [BUG-02.md](./bugs/BUG-02.md) | Kế thừa HW02 (SV viết) | [#2](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/2) |
+| `BUG-03` | **Mới ở HW04 UI** | `FR-03` | `FR03-BV-TC03`, `FR03-BV-TC06` *(đồng phát hiện: `FR03-EP-TC02`)* | [BUG-03.md](./bugs/BUG-03.md) | SV tự viết | [#3](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/3) |
 | `BUG-04` | Hồi quy `BUG-009` | `FR-14` | `FR14-EP-TC28` | [BUG-04.md](./bugs/BUG-04.md) | Kế thừa HW02 (SV viết) | [#4](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/4) |
 | `BUG-05` | Hồi quy `BUG-010` | `FR-14` | `FR14-EP-TC31`, `EP-TC13`, `EP-TC17`, `SR-TC01` | [BUG-05.md](./bugs/BUG-05.md) | Kế thừa HW02 (SV viết) | [#5](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/5) |
 | `BUG-06` | Hồi quy `BUG-011` | `FR-14` | `FR14-EP-TC23` | [BUG-06.md](./bugs/BUG-06.md) | Kế thừa HW02 (SV viết) | [#6](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/6) |
 | `BUG-07` | Hồi quy `BUG-013` | `FR-14` | `FR14-EP-TC30`, `FR14-OB-TC01` | [BUG-07.md](./bugs/BUG-07.md) | Kế thừa HW02 (SV viết) | [#7](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/7) |
 | `BUG-08` | Hồi quy `BUG-004` | `FR-08` | `FR08-EP-TC24`, `EP-TC14`, `EP-TC17`, `SR-TC01` | [BUG-08.md](./bugs/BUG-08.md) | Kế thừa HW02 (SV viết) | [#8](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/8) |
-| `BUG-09` | Hồi quy `BUG-005` | `FR-08` | `FR08-EP-TC22`, `EP-TC20`, `BV-TC01` | [BUG-09.md](./bugs/BUG-09.md) | Kế thừa HW02 (SV viết) | [#9](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/9) |
+| `BUG-09` | Hồi quy `BUG-005` | `FR-08` | `FR08-EP-TC20`, `FR08-BV-TC01` *(đồng phát hiện: `FR08-EP-TC22`)* | [BUG-09.md](./bugs/BUG-09.md) | Kế thừa HW02 (SV viết) | [#9](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/9) |
 | `BUG-10` | Hồi quy `BUG-006` | `FR-08` | `FR08-EP-TC06` | [BUG-10.md](./bugs/BUG-10.md) | Kế thừa HW02 (SV viết) | [#10](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/10) |
 | `BUG-11` | Hồi quy `BUG-008` | `FR-08` | `FR08-EP-TC21`, `EP-TC22`, `EP-TC30`, `EP-TC31` | [BUG-11.md](./bugs/BUG-11.md) | Kế thừa HW02 (SV viết) | [#11](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/11) |
 
@@ -39,7 +39,8 @@
 
 ### Thông tin chung
 - **Feature:** `FR-03` — Quên mật khẩu & Đặt lại mật khẩu (2 bước)
-- **Test Case liên quan:** `FR03-EP-TC01`, `FR03-EP-TC02`
+- **Test Case liên quan (bug chính):** `FR03-EP-TC01`
+- **Đồng phát hiện qua `expect.soft`:** `FR03-EP-TC02` (bug chính: `BUG-02`)
 - **Mức độ nghiêm trọng (Severity):** Major (High)
 - **Mức độ ưu tiên (Priority):** High
 - **Thành phần:** API `POST /api/forgot-password` và trang `/forgot-password`
@@ -81,7 +82,7 @@ Công thức này chỉ sinh số từ `1000` đến `9999` nên OTP luôn có 4
 
 ### Thông tin chung
 - **Feature:** `FR-03` — Quên mật khẩu & Đặt lại mật khẩu (2 bước)
-- **Test Case liên quan:** `FR03-EP-TC02`, `FR03-EP-TC22`, `FR03-EP-TC29`, `FR03-EP-TC30`, `FR03-EP-TC31`
+- **Test Case liên quan (bug chính):** `FR03-EP-TC02`, `FR03-EP-TC22`, `FR03-EP-TC29`, `FR03-EP-TC30`, `FR03-EP-TC31`
 - **Mức độ nghiêm trọng (Severity):** Major (High)
 - **Mức độ ưu tiên (Priority):** High
 - **Thành phần:** Giao diện Web, trang `/forgot-password` (`frontend-web/src/pages/ForgotPassword.jsx`)
@@ -124,7 +125,8 @@ Công thức này chỉ sinh số từ `1000` đến `9999` nên OTP luôn có 4
 
 ### Thông tin chung
 - **Feature:** `FR-03` — Quên mật khẩu & Đặt lại mật khẩu (2 bước)
-- **Test Case liên quan:** `FR03-BV-TC03`, `FR03-BV-TC06`, `FR03-EP-TC02`
+- **Test Case liên quan (bug chính):** `FR03-BV-TC03`, `FR03-BV-TC06`
+- **Đồng phát hiện qua `expect.soft`:** `FR03-EP-TC02` (bug chính: `BUG-02`)
 - **Mức độ nghiêm trọng (Severity):** `Major (High)`
 - **Mức độ ưu tiên (Priority):** `High`
 - **Thành phần:** Giao diện Web, trang `/forgot-password` (`frontend-web/src/pages/ForgotPassword.jsx`)
@@ -194,7 +196,7 @@ Công thức này chỉ sinh số từ `1000` đến `9999` nên OTP luôn có 4
 
 ### Thông tin chung
 - **Feature:** `FR-14` — Quản lý Danh mục (Category CRUD – Web Admin)
-- **Test Case liên quan:** `FR14-EP-TC28`
+- **Test Case liên quan (bug chính):** `FR14-EP-TC28`
 - **Mức độ nghiêm trọng (Severity):** `Critical` (Bảo mật — Broken Access Control)
 - **Mức độ ưu tiên (Priority):** `High`
 - **Thành phần:** Giao diện Web Admin `http://localhost:5174` (`frontend-admin/src/App.jsx`) và các API `POST/PUT/DELETE /api/categories` (`backend/server.js`)
@@ -241,7 +243,7 @@ Công thức này chỉ sinh số từ `1000` đến `9999` nên OTP luôn có 4
 
 ### Thông tin chung
 - **Feature:** `FR-14` — Quản lý Danh mục (Category CRUD – Web Admin)
-- **Test Case liên quan:** `FR14-EP-TC31`, `FR14-EP-TC13`, `FR14-EP-TC17`, `FR14-SR-TC01`
+- **Test Case liên quan (bug chính):** `FR14-EP-TC31`, `FR14-EP-TC13`, `FR14-EP-TC17`, `FR14-SR-TC01`
 - **Mức độ nghiêm trọng (Severity):** `Major (High)`
 - **Mức độ ưu tiên (Priority):** `High`
 - **Thành phần:** Form Quản lý Danh mục trên `http://localhost:5174` (`frontend-admin/src/App.jsx`) và API `POST /api/categories` (`backend/server.js`)
@@ -292,7 +294,7 @@ Công thức này chỉ sinh số từ `1000` đến `9999` nên OTP luôn có 4
 
 ### Thông tin chung
 - **Feature:** `FR-14` — Quản lý Danh mục (Category CRUD – Web Admin)
-- **Test Case liên quan:** `FR14-EP-TC23`
+- **Test Case liên quan (bug chính):** `FR14-EP-TC23`
 - **Mức độ nghiêm trọng (Severity):** `Major (High)` (Toàn vẹn dữ liệu — Foreign Key Integrity)
 - **Mức độ ưu tiên (Priority):** `High`
 - **Thành phần:** Bảng Quản lý Danh mục trên `http://localhost:5174` và API `DELETE /api/categories/:id` (`backend/server.js`)
@@ -338,7 +340,7 @@ Công thức này chỉ sinh số từ `1000` đến `9999` nên OTP luôn có 4
 
 ### Thông tin chung
 - **Feature:** `FR-14` — Quản lý Danh mục (Category CRUD – Web Admin)
-- **Test Case liên quan:** `FR14-EP-TC30`, `FR14-OB-TC01`
+- **Test Case liên quan (bug chính):** `FR14-EP-TC30`, `FR14-OB-TC01`
 - **Mức độ nghiêm trọng (Severity):** `Medium` (UI/UX)
 - **Mức độ ưu tiên (Priority):** `Medium`
 - **Thành phần:** Giao diện Web Admin `http://localhost:5174` — tab Quản lý Danh mục (`frontend-admin/src/App.jsx`)
@@ -389,7 +391,7 @@ Công thức này chỉ sinh số từ `1000` đến `9999` nên OTP luôn có 4
 
 ### Thông tin chung
 - **Feature:** `FR-08` — Thanh toán (Checkout – Web User)
-- **Test Case liên quan:** `FR08-EP-TC24`, `FR08-EP-TC14`, `FR08-EP-TC17`, `FR08-SR-TC01`
+- **Test Case liên quan (bug chính):** `FR08-EP-TC24`, `FR08-EP-TC14`, `FR08-EP-TC17`, `FR08-SR-TC01`
 - **Mức độ nghiêm trọng (Severity):** `Critical` (Bảo mật & Logic nghiệp vụ — Price Tampering)
 - **Mức độ ưu tiên (Priority):** `High`
 - **Thành phần:** Trang `http://localhost:5173/checkout` (`frontend-web/src/pages/Checkout.jsx`) và API `POST /api/checkout` (`backend/server.js`)
@@ -444,7 +446,8 @@ Công thức này chỉ sinh số từ `1000` đến `9999` nên OTP luôn có 4
 
 ### Thông tin chung
 - **Feature:** `FR-08` — Thanh toán (Checkout – Web User)
-- **Test Case liên quan:** `FR08-EP-TC22`, `FR08-EP-TC20`, `FR08-BV-TC01`
+- **Test Case liên quan (bug chính):** `FR08-EP-TC20`, `FR08-BV-TC01`
+- **Đồng phát hiện qua `expect.soft`:** `FR08-EP-TC22` (bug chính: `BUG-11`)
 - **Mức độ nghiêm trọng (Severity):** `Major (High)`
 - **Mức độ ưu tiên (Priority):** `High`
 - **Thành phần:** Trang `/checkout` (`frontend-web/src/pages/Checkout.jsx`) và API `POST /api/checkout` (`backend/server.js`)
@@ -493,7 +496,7 @@ Công thức này chỉ sinh số từ `1000` đến `9999` nên OTP luôn có 4
 
 ### Thông tin chung
 - **Feature:** `FR-08` — Thanh toán (Checkout – Web User)
-- **Test Case liên quan:** `FR08-EP-TC06`
+- **Test Case liên quan (bug chính):** `FR08-EP-TC06`
 - **Mức độ nghiêm trọng (Severity):** `Medium`
 - **Mức độ ưu tiên (Priority):** `Medium`
 - **Thành phần:** Trang `http://localhost:5173/checkout` (`frontend-web/src/pages/Checkout.jsx`) và API `POST /api/checkout` (`backend/server.js`)
@@ -539,7 +542,7 @@ Công thức này chỉ sinh số từ `1000` đến `9999` nên OTP luôn có 4
 
 ### Thông tin chung
 - **Feature:** `FR-08` — Thanh toán (Checkout – Web User)
-- **Test Case liên quan:** `FR08-EP-TC21`, `FR08-EP-TC22`, `FR08-EP-TC30`, `FR08-EP-TC31`
+- **Test Case liên quan (bug chính):** `FR08-EP-TC21`, `FR08-EP-TC22`, `FR08-EP-TC30`, `FR08-EP-TC31`
 - **Mức độ nghiêm trọng (Severity):** `Major (High)` (UI/UX & Access Control trên Route)
 - **Mức độ ưu tiên (Priority):** `High`
 - **Thành phần:** Giao diện Web `http://localhost:5173/checkout` (`frontend-web/src/pages/Checkout.jsx`, `frontend-web/src/App.jsx`) và API `POST /api/checkout` (`backend/server.js`)

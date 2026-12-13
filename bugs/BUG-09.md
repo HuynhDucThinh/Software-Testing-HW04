@@ -2,7 +2,8 @@
 
 ## Thông tin chung
 - **Feature:** `FR-08` — Thanh toán (Checkout – Web User)
-- **Test Case liên quan:** `FR08-EP-TC22`, `FR08-EP-TC20`, `FR08-BV-TC01`
+- **Test Case liên quan (bug chính):** `FR08-EP-TC20`, `FR08-BV-TC01`
+- **Đồng phát hiện qua `expect.soft`:** `FR08-EP-TC22` (bug chính: `BUG-11`)
 - **Mức độ nghiêm trọng (Severity):** `Major (High)`
 - **Mức độ ưu tiên (Priority):** `High`
 - **Thành phần:** Trang `/checkout` (`frontend-web/src/pages/Checkout.jsx`) và API `POST /api/checkout` (`backend/server.js`)

@@ -2,7 +2,7 @@
 
 ## Thông tin chung
 - **Feature:** `FR-14` — Quản lý Danh mục (Category CRUD – Web Admin)
-- **Test Case liên quan:** `FR14-EP-TC28`
+- **Test Case liên quan (bug chính):** `FR14-EP-TC28`
 - **Mức độ nghiêm trọng (Severity):** `Critical` (Bảo mật — Broken Access Control)
 - **Mức độ ưu tiên (Priority):** `High`
 - **Thành phần:** Giao diện Web Admin `http://localhost:5174` (`frontend-admin/src/App.jsx`) và các API `POST/PUT/DELETE /api/categories` (`backend/server.js`)

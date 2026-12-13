@@ -2,7 +2,7 @@
 
 ## Thông tin chung
 - **Feature:** `FR-14` — Quản lý Danh mục (Category CRUD – Web Admin)
-- **Test Case liên quan:** `FR14-EP-TC30`, `FR14-OB-TC01`
+- **Test Case liên quan (bug chính):** `FR14-EP-TC30`, `FR14-OB-TC01`
 - **Mức độ nghiêm trọng (Severity):** `Medium` (UI/UX)
 - **Mức độ ưu tiên (Priority):** `Medium`
 - **Thành phần:** Giao diện Web Admin `http://localhost:5174` — tab Quản lý Danh mục (`frontend-admin/src/App.jsx`)

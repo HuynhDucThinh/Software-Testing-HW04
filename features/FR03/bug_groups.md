@@ -12,7 +12,7 @@
 
 - **Chữ ký assertion đầu tiên:** `Error: Bước 1 phải có Step Indicator Bước 1 / 2`
 - **Các TC bị Fail:** `FR03-EP-TC02`
-- **Đối chiếu mã Bug HW02 (nếu có):** `BUG-001, BUG-003`
+- **Đối chiếu mã Bug HW02 (nếu có):** `BUG-003` → bug chính HW04 `BUG-02`; đồng phát hiện `BUG-001` (HW04 `BUG-01`) và lỗi mới HW04 `BUG-03`
 
 ## Nhóm G3 (1 TC)
 

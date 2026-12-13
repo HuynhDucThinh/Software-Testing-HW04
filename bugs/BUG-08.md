@@ -2,7 +2,7 @@
 
 ## Thông tin chung
 - **Feature:** `FR-08` — Thanh toán (Checkout – Web User)
-- **Test Case liên quan:** `FR08-EP-TC24`, `FR08-EP-TC14`, `FR08-EP-TC17`, `FR08-SR-TC01`
+- **Test Case liên quan (bug chính):** `FR08-EP-TC24`, `FR08-EP-TC14`, `FR08-EP-TC17`, `FR08-SR-TC01`
 - **Mức độ nghiêm trọng (Severity):** `Critical` (Bảo mật & Logic nghiệp vụ — Price Tampering)
 - **Mức độ ưu tiên (Priority):** `High`
 - **Thành phần:** Trang `http://localhost:5173/checkout` (`frontend-web/src/pages/Checkout.jsx`) và API `POST /api/checkout` (`backend/server.js`)
