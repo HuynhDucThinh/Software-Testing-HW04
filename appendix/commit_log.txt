@@ -1,27 +1,523 @@
 ==========================================================================
 GIT COMMIT LOG - HW04 AUTOMATION TESTING (23120199 - Huynh Duc Thinh)
 Repository : https://github.com/HuynhDucThinh/Software-Testing-HW04
-Generated  : 2026-12-14T00:29:18+07:00
-Total Commits               : 53
-Commits Touching *.spec.ts  : 13 (Requirement >= 8)
+Generated  : 2026-12-14T01:18:12+07:00
+Total Commits               : 58
+Commits Touching *.spec.ts  : 14 (Requirement >= 8)
 ==========================================================================
 
 --- [1] COMMITS MODIFYING TEST SCRIPTS (tests/*.spec.ts) ---
- 1. 164db11 | 2026-12-13T22:06:00+07:00 | HW04[FR08] 5/7b - sua: chup anh bang chung attachEvidence dung thoi diem boc lo loi tren UI thay vi man hinh thanh cong chung
- 2. a47dc74 | 2026-12-12T21:42:33+07:00 | HW04[FR08] 5/7a - sua: cho /cart render chong Pass gia EP-TC20, tach expect khoi step, don dead code va dong bo ten test
- 3. 1a90ea3 | 2026-12-12T21:14:47+07:00 | HW04[FR08] 3/7: sinh spec data-driven FR08.spec.ts va bang assertions
- 4. 42d03ce | 2026-12-12T20:41:00+07:00 | HW04[FR14] 5/7a - sua: bo expect.poll.catch, them sessionStorage guard cho adminToken, ghi orphan products va don dead code
- 5. 81e210e | 2026-12-12T20:29:01+07:00 | HW04[FR14] 3/7: sinh spec data-driven FR14.spec.ts va bang assertions
- 6. 19ecc94 | 2026-12-12T19:47:25+07:00 | HW04[FR03] 5/7g - sua: dung STATIC_DOM_TIMEOUT cho toHaveAttribute/toHaveURL sau khi phan hoi da chot
- 7. c38d60e | 2026-12-12T19:42:16+07:00 | HW04[FR03] 5/7f - sua: bo expect cung trong step(), poll EP-TC30 doc lai validity moi vong
- 8. 842b9b5 | 2026-12-12T19:42:14+07:00 | HW04[FR03] 5/7e - sua: them annotation 'Quan sat thuc te' (OTP, alert, goi API reset, URL) vao report
- 9. 0173d40 | 2026-12-12T19:42:13+07:00 | HW04[FR03] 5/7d - sua: timeout ngan cho phan tu tinh, bo cho banner khi Buoc 1 da tra 404
-10. b415248 | 2026-12-12T19:42:11+07:00 | HW04[FR03] 5/7c - sua: regex URL neo dau/cuoi bang routeRegex()
-11. 156fcd7 | 2026-12-12T19:42:10+07:00 | HW04[FR03] 5/7b - sua: cho alert()/dieu huong that su xuat hien thay vi thoat khi vua co response (race condition)
-12. 51c47a5 | 2026-12-12T19:41:45+07:00 | HW04[FR03] 5/7a - sua: otpBanner dung tien to 'Ma OTP cua ban la:' tranh strict mode violation (9/15 TC gay)
-13. a5343f1 | 2026-12-12T19:14:53+07:00 | HW04[FR03] 3/7: sinh spec data-driven FR03.spec.ts va bang assertions
+ 1. d901dc2 | 2026-12-14T00:57:22+07:00 | HW04 dot 2: them 22 TC HW02 vao data (cho SV duyet), OTP literal phai toi backend, annotation Open question va tach Failed SUT/cau hoi mo trong summary
+ 2. 164db11 | 2026-12-13T22:06:00+07:00 | HW04[FR08] 5/7b - sua: chup anh bang chung attachEvidence dung thoi diem boc lo loi tren UI thay vi man hinh thanh cong chung
+ 3. a47dc74 | 2026-12-12T21:42:33+07:00 | HW04[FR08] 5/7a - sua: cho /cart render chong Pass gia EP-TC20, tach expect khoi step, don dead code va dong bo ten test
+ 4. 1a90ea3 | 2026-12-12T21:14:47+07:00 | HW04[FR08] 3/7: sinh spec data-driven FR08.spec.ts va bang assertions
+ 5. 42d03ce | 2026-12-12T20:41:00+07:00 | HW04[FR14] 5/7a - sua: bo expect.poll.catch, them sessionStorage guard cho adminToken, ghi orphan products va don dead code
+ 6. 81e210e | 2026-12-12T20:29:01+07:00 | HW04[FR14] 3/7: sinh spec data-driven FR14.spec.ts va bang assertions
+ 7. 19ecc94 | 2026-12-12T19:47:25+07:00 | HW04[FR03] 5/7g - sua: dung STATIC_DOM_TIMEOUT cho toHaveAttribute/toHaveURL sau khi phan hoi da chot
+ 8. c38d60e | 2026-12-12T19:42:16+07:00 | HW04[FR03] 5/7f - sua: bo expect cung trong step(), poll EP-TC30 doc lai validity moi vong
+ 9. 842b9b5 | 2026-12-12T19:42:14+07:00 | HW04[FR03] 5/7e - sua: them annotation 'Quan sat thuc te' (OTP, alert, goi API reset, URL) vao report
+10. 0173d40 | 2026-12-12T19:42:13+07:00 | HW04[FR03] 5/7d - sua: timeout ngan cho phan tu tinh, bo cho banner khi Buoc 1 da tra 404
+11. b415248 | 2026-12-12T19:42:11+07:00 | HW04[FR03] 5/7c - sua: regex URL neo dau/cuoi bang routeRegex()
+12. 156fcd7 | 2026-12-12T19:42:10+07:00 | HW04[FR03] 5/7b - sua: cho alert()/dieu huong that su xuat hien thay vi thoat khi vua co response (race condition)
+13. 51c47a5 | 2026-12-12T19:41:45+07:00 | HW04[FR03] 5/7a - sua: otpBanner dung tien to 'Ma OTP cua ban la:' tranh strict mode violation (9/15 TC gay)
+14. a5343f1 | 2026-12-12T19:14:53+07:00 | HW04[FR03] 3/7: sinh spec data-driven FR03.spec.ts va bang assertions
 
 --- [2] FULL REPOSITORY COMMIT HISTORY (WITH STAT) ---
+commit b5aa4b98b0c6bbb2ebd01daadabe9119610bf319
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-14T01:18:12+07:00
+
+    HW04 dot 2: cap nhat 9 report 67 TC (201 luot chay), summary, bug #3/#8, AI Audit (phuong an A) va 4 ban PDF
+
+ 23120199_HW04_Report.md                            |   72 +-
+ 23120199_HW04_Report.pdf                           |  Bin 639957 -> 667457 bytes
+ AI_Audit_Report.md                                 |  115 +-
+ AI_Audit_Report.pdf                                |  Bin 475224 -> 669697 bytes
+ AI_Critique.pdf                                    |  Bin 91438 -> 91438 bytes
+ Bug_Report.md                                      |    8 +-
+ Bug_Report.pdf                                     |  Bin 972463 -> 982148 bytes
+ README.md                                          |   33 +-
+ appendix/prompt_log.md                             |  115 +-
+ bugs/BUG-03.md                                     |    2 +-
+ bugs/BUG-08.md                                     |    2 +-
+ bugs/README.md                                     |    4 +-
+ data/FR03.json                                     |   34 +-
+ data/FR08.json                                     |    4 +-
+ data/FR14.json                                     |    6 +-
+ features/FR03/bug_groups.md                        |    4 +-
+ features/FR03/results.md                           |   37 +-
+ features/FR08/bug_groups.md                        |    4 +-
+ features/FR08/results.md                           |   19 +-
+ features/FR14/results.md                           |   20 +-
+ .../06a9f101ee9bcb0217db96bcbdd0889239713cba.png   |  Bin 20020 -> 0 bytes
+ .../280e8a511c0a51ad8e399b4f19cae0b2ebdf4dba.png   |  Bin 20652 -> 0 bytes
+ .../53769d0ea18f4df9efb3fa73ed857778e2973951.png   |  Bin 20005 -> 0 bytes
+ .../5ad15bccba2586ce14c27bedabcdec81a1ec133b.md    |  267 --
+ .../6149ce163a739111adcd097f9532f64f6ab9065c.md    |  259 --
+ .../6e90083d75f9313fccd606b7d3d3dde2360763ff.md    |  239 --
+ .../6f0cee2e45c49db9a91de44dd0ef93599fa106e3.png   |  Bin 20548 -> 0 bytes
+ .../7465097ad292c55a37aba21f22edbc98bd524bee.md    |  180 --
+ .../79baf41076abfbd1ae034698592d21c683baa8fa.png   |  Bin 20429 -> 0 bytes
+ .../7befb6cd06190f8d76e92f004e8783bdadf518f6.md    |  258 --
+ .../8df6419c6f979a60cce01a0cfdf48cdeadf91e55.png   |  Bin 20658 -> 0 bytes
+ .../927fbb16814fac3227d469c113ac014b939eecd2.png   |  Bin 17783 -> 0 bytes
+ .../9ecdb2254538a6adbec24899f8bb186f9936a4ca.png   |  Bin 20650 -> 0 bytes
+ .../a05a250abdb78e13091559205aa1d22cca8c116e.png   |  Bin 20553 -> 0 bytes
+ .../ad7f053ebd716e0fb81e4a3d8d5ef00bda775deb.md    |  239 --
+ .../bab5dc091e8361921a458931217687f974a65c6d.png   |  Bin 20330 -> 0 bytes
+ .../bcb015d29bd821b13ef130b216fda726d6a374d5.md    |  303 --
+ .../c34cd96657462001996a8d69b47e25510dfcdf52.png   |  Bin 15686 -> 0 bytes
+ .../cf2daf9200c1adfb68c56c584540ce0492738bac.md    |  267 --
+ .../d2bd82a3d6e19aa31e37069acd87648ba300694a.png   |  Bin 20042 -> 0 bytes
+ .../d31155b1472d1266ece93dbb77d22d183f5b2696.png   |  Bin 20577 -> 0 bytes
+ .../eef42ba8d813e22275dcde889c3c8f97e27b891c.md    |  397 ---
+ .../fcbac9e3538d4697cc596d92d41ac3b34b4cd86a.png   |  Bin 19990 -> 0 bytes
+ reports/FR03_chromium_20261212T194811/index.html   |   49 -
+ reports/FR03_chromium_20261212T194811/results.json | 1876 -----------
+ .../0843ed2acad92a6847cedcea86f45b385e54c4b8.png   |  Bin 0 -> 19971 bytes
+ .../0b9ec75900a4a63a1e3b596ef82ef94fa7184298.png   |  Bin 0 -> 20646 bytes
+ .../14b0abde30c660b7704e1d62efd629eac4f97331.png   |  Bin
+ .../20c4fa5d5d24a0c3cdfab9f06e68b223e2f6715a.png   |  Bin 0 -> 20376 bytes
+ .../2124b78b2bce4b5f3211141424e14ebaebcd14d4.png   |  Bin 0 -> 20277 bytes
+ .../25fb4e22f8bce146ac5650a836ffdd9ee542c511.png   |  Bin 0 -> 20579 bytes
+ .../27d13bead015b1795276ce5b6986ad002cd1e211.png   |  Bin 0 -> 16147 bytes
+ .../2cba418c863b850768e10be91182dec57a9aa0cc.md    |  259 ++
+ .../3429c973621a4a2afdca253734000c7882fabaa8.png   |  Bin 0 -> 20415 bytes
+ .../44ee6ff0774cd724c46300863ae55e83dcbce12a.png   |  Bin 0 -> 17746 bytes
+ .../527e565bf69c696aae1db5b2f8781db0d5e49b7d.md    |  239 ++
+ .../566acf8ad02de46b1217691d7d85968cb7976e8c.png   |  Bin 0 -> 20636 bytes
+ .../60329c8361321fda7d9fd833ebd4e6f12aab1ba9.png   |  Bin 0 -> 20649 bytes
+ .../668a077685eec8bc00b7b550c249d237738bfc79.png   |  Bin 0 -> 20577 bytes
+ .../6afb8f80aee3d9d586997cbf00e04178543f38f6.md    |  397 +++
+ .../7060731eec6747e94bdf21cc883425aec4fc5faf.png   |  Bin 0 -> 20484 bytes
+ .../7495b651aa6dc30c272e73731240a7e87847f027.png   |  Bin 0 -> 20315 bytes
+ .../7598542e428b5a46959363cc70861a1e862f45f1.png   |  Bin 0 -> 20849 bytes
+ .../79d828f9a7089b80ee8f80e919717b99be51d2d9.md    |  239 ++
+ .../7a42cb4d8adec7f2e155ce554c025d0b6f85e2e2.md    |  239 ++
+ .../7ce2222f54f806627c6bdcee5fd4993a2be0b2b2.png   |  Bin 0 -> 19999 bytes
+ .../869b6154e3747002aa867c72088a90d83da76c65.png   |  Bin 0 -> 20631 bytes
+ .../8890f1a380936060bd39eb80adfd594b50e1340e.png   |  Bin 0 -> 20644 bytes
+ .../8907a36a8b90b75572652788e8be6755de9b5427.png   |  Bin 0 -> 20748 bytes
+ .../89c69d191b332154c5f4557408bf9764a5474af3.png   |  Bin 0 -> 20570 bytes
+ .../8aa646072489b7c9add60de0410b8e313e61adf3.png   |  Bin 0 -> 20792 bytes
+ .../8d503085e3ffdda6a1eaa60cec30aa113689090b.png   |  Bin 0 -> 20399 bytes
+ .../982ff5c8b31336d46ab9ff4b19ac0edd5b42284c.png   |  Bin 0 -> 20704 bytes
+ .../a00b972b5411687c75a2db524c142fc8b81aff41.png   |  Bin 0 -> 20505 bytes
+ .../a3a49f45c964ca30bb91f0bf71bd7370c9c8b293.png   |  Bin
+ .../bf9687b6d06ac9cab114ee7496fe7cf79f18c468.png   |  Bin 0 -> 20647 bytes
+ .../c0fe61279d61f9c719e9a4032d239076a0312bf9.png   |  Bin 0 -> 20565 bytes
+ .../c53df84ae6e6cab4625528f0c61241a1a5983aa1.md    |  303 ++
+ .../c7fdef6514e7a3a473909f4bd329e500919f4fb4.md    |  258 ++
+ .../c8ef0fca77667909dd66d4e8710d68bd3ffb9a20.png   |  Bin 0 -> 20030 bytes
+ .../cad0ed1a4dc00eb82e5384b5173e2353d5cf96e4.md    |  267 ++
+ .../d298cb256c3c34642b7cebfb4c4f03d8cbc28091.md    |  180 ++
+ .../d7ade00d76dbe3275e65c42f65371d90e3cd090e.png   |  Bin 0 -> 16751 bytes
+ .../db304dc85cddf6052c01b8482918c03500d344ba.md    |  239 ++
+ .../dc6904f5c06a2940f549f3969a92c4b8aa8e6e87.png   |  Bin 0 -> 20495 bytes
+ .../dca57b1ec44c39b815d6863a1cbd8a32caf76ef5.png   |  Bin
+ .../e2befd9b92829b91bb3dc93d979d24e873886eb2.png   |  Bin 0 -> 20249 bytes
+ .../efd7ca5853bb35c956311c887219737867083c4f.png   |  Bin 0 -> 20533 bytes
+ .../efeca95f7c7749833562be8b96829192faea819d.png   |  Bin 0 -> 20002 bytes
+ .../f33fe9c60d91368ca1699b10c3f8631d699df75c.png   |  Bin 0 -> 20553 bytes
+ .../f6adb4d7e3032f44e59cc7fab574c273910cf5b6.md    |  267 ++
+ .../index.html                                     |    2 +-
+ reports/FR03_chromium_20261214T010441/results.json | 3402 ++++++++++++++++++++
+ .../11fc6a2f5886bb3b1b497d5e28b027ff1814be77.md    |  180 --
+ .../279c36db8a2e11236363412025071e0d22f0d4fd.png   |  Bin 22025 -> 0 bytes
+ .../27f663a901d9bd83b65ccbc65e56075685a52d96.png   |  Bin 21380 -> 0 bytes
+ .../2becab4f0815f23814d9125070882584bb67d081.png   |  Bin 22077 -> 0 bytes
+ .../410d1fb94e63d1647ac7a604b2d02d1725c61046.md    |  258 --
+ .../5e6c08c1e3c6b17679df95a7fc8c3d2fb26204e5.png   |  Bin 22012 -> 0 bytes
+ .../5fc37ece329655e0dcd46150479ad00b182946ed.md    |  239 --
+ .../6149ce163a739111adcd097f9532f64f6ab9065c.md    |  259 --
+ .../6a8de821b1caeb771cfb4bc46b0e717fabc59e39.png   |  Bin 21401 -> 0 bytes
+ .../6ee6b8fa9951575ecaf7b7637128fff5aee9c86a.png   |  Bin 21987 -> 0 bytes
+ .../7be4e95bdbe22c05b8edefd0de536db890e2f38e.md    |  267 --
+ .../7ed8e1ea3fa99de5ff66a6a823089d7699222df3.md    |  303 --
+ .../890ff36210580a3fc67340dc4f96580c2a266d10.md    |  267 --
+ .../8d877d0b852698ef3a7105729def2b641229b63e.md    |  239 --
+ .../9c7d6afb51d1a2a0efeb619578dfaeb6a3ed300b.png   |  Bin 22066 -> 0 bytes
+ .../aa6afedeaf7daf789ae23d0dce96971f5a35ec15.png   |  Bin 22085 -> 0 bytes
+ .../aecd8dccf6d0c3d3acc810175c76cda9d2821c61.md    |  397 ---
+ .../b405c2ff3b71837c46ad72a180b538e16ad2fdfb.png   |  Bin 21401 -> 0 bytes
+ .../c7bea9bc2c5b6bb3174e415ea266e0b520d073d2.png   |  Bin 21385 -> 0 bytes
+ .../d0515f2e92732b5e782256baf497a09ba1b66d83.png   |  Bin 22135 -> 0 bytes
+ .../d6529e0f7e0ff4f1a17adb2780b99ce7ee13d758.png   |  Bin 19124 -> 0 bytes
+ reports/FR03_firefox_20261212T194843/results.json  | 1876 -----------
+ .../0128fea3ef380302182819dab9cd4e78cfa9b641.md    |  239 ++
+ .../090a495c3c5176f8f5c481c740bddb12338382e6.png   |  Bin 0 -> 21920 bytes
+ .../204a38363909ecf643862af5ffc7f3e70409af69.png   |  Bin
+ .../295599153f7dd9c3798ebb84e81ffcbefe336570.png   |  Bin 0 -> 21354 bytes
+ .../2a0ae838869ab757ddb4cfb326022bf80d439803.png   |  Bin 0 -> 22107 bytes
+ .../2a8f35c2e4f22e8f8514038e2db5dcfef5a18be9.png   |  Bin 0 -> 22156 bytes
+ .../2adaa02d203e67a9aa6623bfb5a4c57bd7e4f82b.png   |  Bin
+ .../2cb0f1afe9d002b97eca95226202808430eec6f6.png   |  Bin 0 -> 21391 bytes
+ .../2cba418c863b850768e10be91182dec57a9aa0cc.md    |  259 ++
+ .../36b09c75e3b231ba0dbbef9db9dcf49b1b645339.md    |  397 +++
+ .../39c6017c2c2e5daf593c81bb05004d1820b03404.png   |  Bin 0 -> 21383 bytes
+ .../3d8c4f4c4c9a7308d47c2f5b202edd4957f5239f.png   |  Bin 0 -> 22064 bytes
+ .../5693f49aa275093df7056526a1e030e9df4ac652.png   |  Bin 0 -> 22242 bytes
+ .../61368aa69aa7461c2399f7509d77fdd1136916ca.png   |  Bin 0 -> 22001 bytes
+ .../6aad1571d2e23543097353119212766fce75e847.png   |  Bin 0 -> 22154 bytes
+ .../6e904fe9fceb0f0a64e9689e7f2e5dc0c1918118.md    |  239 ++
+ .../6efd8d34d54197f6e278ce196262f62cd73a9914.png   |  Bin
+ .../7178fc3e4a4b756aea57843f3d1299a60677516e.md    |  180 ++
+ .../7e41648177c56dc794a0de695feedc3dc9f6cd05.png   |  Bin 0 -> 22012 bytes
+ .../800bf4b44c587e3f6d98caa14593aee7aedce55e.png   |  Bin 0 -> 22292 bytes
+ .../864e1c227d7b285fd4b97403ffd3670e4ef0d711.png   |  Bin 0 -> 22059 bytes
+ .../86ff7818487170e60eeb51ff8f59f48ee285883c.md    |  267 ++
+ .../8f9260dc14ce32795671c896abbfe5d66c34ecac.md    |  258 ++
+ .../9e6ef6386c01ab16b2c7fbc48c0e31a269da248b.png   |  Bin 0 -> 22055 bytes
+ .../a17bb35cc36d9f25c3129b4f1fd495b3fb812888.png   |  Bin
+ .../a4c7736695042557bc39a836673107bf0fe8f6a3.png   |  Bin 0 -> 19119 bytes
+ .../a91a334c745262d2009c6fdd2255b6e66ff36108.md    |  239 ++
+ .../a970a9a9e3023c3c98c8ee59e21ce5d309be82ed.png   |  Bin 0 -> 22104 bytes
+ .../b458f7f9321e9fffade6f440cd389c4642172095.png   |  Bin 0 -> 22036 bytes
+ .../b8cfd705527fcaba8c7930f777b32880bb9ffe8a.md    |  239 ++
+ .../bf94c46c6c49f59c0f80926690e3bd2e2fe55d1f.png   |  Bin 0 -> 22101 bytes
+ .../c2cf026213f3835e15a38e8d873e8f6a1d048b1c.png   |  Bin 0 -> 22055 bytes
+ .../c2fa1fdc2f52e9b178e191bb3266e23b3232703a.md    |  267 ++
+ .../c975f952241495b8a9671e88a44dcb8055f83f48.png   |  Bin 0 -> 22043 bytes
+ .../cc53df0332c1c2c8c79569ec20748f7736ef4d99.png   |  Bin 0 -> 22056 bytes
+ .../cecc33b426ab60cc18de1ead7996c9826701a656.png   |  Bin 0 -> 21387 bytes
+ .../cfd9edabc13823524983327c3e91e6b6ef93a30e.png   |  Bin 0 -> 22031 bytes
+ .../d82db17426ab1315f61290c8bde0dfd30e49e748.png   |  Bin 0 -> 22186 bytes
+ .../ddab19b2e39f1ece28321b048bcf513f0000bef1.png   |  Bin 0 -> 22236 bytes
+ .../e6ccb990541edb2b6bdcfb0ea51f76cee772edee.png   |  Bin 0 -> 21944 bytes
+ .../ed6added1c25bf1f733f114fd973480da3e6d02a.png   |  Bin 0 -> 22117 bytes
+ .../f0e9ebf0677f4f06613bcbd55c2bfb8d38a706a4.png   |  Bin 0 -> 17191 bytes
+ .../fbd2466a1768a1640ca55feb77ff758379a1ac50.md    |  303 ++
+ .../fcaf8c9db388db671e9dbf693ef5e6cd24fcda16.png   |  Bin 0 -> 21977 bytes
+ .../index.html                                     |    2 +-
+ reports/FR03_firefox_20261214T010518/results.json  | 3402 ++++++++++++++++++++
+ .../0481d06a486dfe9e89fd463417108f3a2cb85adf.md    |  303 --
+ .../1f02bbc3381519041970525bc76e363c25af1d83.png   |  Bin 59529 -> 0 bytes
+ .../2e267f3001a254e0f3c93e3d8988fdb987212d46.png   |  Bin 58064 -> 0 bytes
+ .../41f8b68347b6a54ee6c2c76668cfca3ceee86cf4.png   |  Bin 58473 -> 0 bytes
+ .../550002d6b8a69b8a89f8d4712ddf64421c4dc0f3.png   |  Bin 58766 -> 0 bytes
+ .../6149ce163a739111adcd097f9532f64f6ab9065c.md    |  259 --
+ .../6f6efd5e0ae64758ea38ae1f1a2e97fc212afdcd.png   |  Bin 56890 -> 0 bytes
+ .../7be1cb251fe1bd55ce87f1abba5a2ebde3da6f4b.png   |  Bin 58867 -> 0 bytes
+ .../8453ef97ace93a7dd2b5acdf5dc28b750c0f7f3d.png   |  Bin 59142 -> 0 bytes
+ .../8c18cfbaf2a8c8d856150735897a38c9b25821c7.png   |  Bin 56920 -> 0 bytes
+ .../a27d65e78280f0bec461726864fa37e2499349f3.png   |  Bin 56861 -> 0 bytes
+ .../af069c07683eb98165f1eaa60a2e261f61787037.md    |  239 --
+ .../afd5ca8ded845e01585cf985dfd1c7e2b9e10a50.md    |  397 ---
+ .../b49eae09754936be895bb066287bb269c35a7756.md    |  267 --
+ .../c45346d83b6fe72745e268fa6986d63069a468b7.png   |  Bin 51743 -> 0 bytes
+ .../ccdefebde3f141a6ecbfc00f02bd5597975bca28.png   |  Bin 56611 -> 0 bytes
+ .../d1340faa71be1a2a7d5e2a9b3ca80ac0d02871fb.md    |  180 --
+ .../e056d64721d0b7bf30993c285418e2f838b72f01.md    |  267 --
+ .../e67725722059c9873597d4055d62959e8de79e38.png   |  Bin 58870 -> 0 bytes
+ .../ec6780c17f71f798fbc8e1222a07f1aa293f514f.md    |  258 --
+ .../f2ab19fcb4abb1811f0b3d7e2f380f18d56af764.md    |  239 --
+ reports/FR03_webkit_20261212T195004/results.json   | 1876 -----------
+ .../023b9f0e767b50c4b1fe88ceb885a73fd7f4d508.png   |  Bin 0 -> 58562 bytes
+ .../049aa588b86d0bb439aa480cb9899f42d5869ddd.png   |  Bin
+ .../0dda7801ad83849e77ae41a824b8a7e0923f7d94.png   |  Bin 0 -> 59313 bytes
+ .../0f9a2167283ee6ad7362781356a946dc0829f0e8.png   |  Bin 0 -> 59510 bytes
+ .../1c0000a807417ee0dc72d9511065782f0bb0887f.png   |  Bin 0 -> 58487 bytes
+ .../1d07f4eb8454279eb1c27d43935fd0d11fccd991.png   |  Bin 0 -> 46725 bytes
+ .../2086eb92680048050e554dbcd5de0191211eadb6.png   |  Bin 0 -> 56856 bytes
+ .../21e64237d4915d8366eb6236322e8f0096af66b5.png   |  Bin 0 -> 59620 bytes
+ .../2cba418c863b850768e10be91182dec57a9aa0cc.md    |  259 ++
+ .../36359150fedc995c747dab7b27eeee6023eeca9c.png   |  Bin 0 -> 59468 bytes
+ .../3fa53ef099a1ce9d4c494551c8f832289b4fc49e.png   |  Bin 0 -> 58532 bytes
+ .../46bf8202bcfcf944f275dac77a351f6a44de0983.md    |  267 ++
+ .../4c2bafe6a13937e02a6dd942464918d8637d917d.md    |  239 ++
+ .../4d8efb81c3380267195823a049c3552413185cea.png   |  Bin 0 -> 58460 bytes
+ .../5283da79f0ee387f6cf2cb4e5ccc0b0208753e90.png   |  Bin 0 -> 56440 bytes
+ .../5d6b04b88b95504c64fc89bca6c60c838bbf602d.png   |  Bin 0 -> 59021 bytes
+ .../610b1f39899bba2da973d4053d02e48ea960d318.png   |  Bin 0 -> 58012 bytes
+ .../71bae2d6aadb993b98021e091e914f52143b4817.png   |  Bin 0 -> 58958 bytes
+ .../761b84295d0c84f8bb8adb51bf00e4b6fb788777.png   |  Bin 0 -> 58667 bytes
+ .../7a442e817daf9a575cb0ca56e0c0aeb9cc9b9ad9.png   |  Bin 0 -> 58703 bytes
+ .../7be9f79c38e8d219ea2883e02a6fb74e1c5604fa.md    |  258 ++
+ .../8a5fd2d804fa9c1284bb813f3e3d5dfef6696542.md    |  239 ++
+ .../93a0560c7981d51530256440081cb0ee2c87588e.png   |  Bin 0 -> 57943 bytes
+ .../9ada2dfaaf5476712f4efd0149b96d1bd3507222.png   |  Bin 0 -> 58679 bytes
+ .../9e2ffe366a7a63e38217d93fecfdfc5a6750606b.png   |  Bin 0 -> 51673 bytes
+ .../a0dc0033638f6bb1eb9dd7542d5d0d9db92d6c74.png   |  Bin 0 -> 56524 bytes
+ .../a149c30ee9364e0c91af2aee97f73fca6c1fb72e.png   |  Bin
+ .../a2e8f6b5be0ecf5eefc7f42e05ef7f9ceeadb1dc.png   |  Bin 0 -> 58707 bytes
+ .../aae2246f100f0430af8a1c9214f346d3fb8e7df1.png   |  Bin 0 -> 58980 bytes
+ .../ae958fa145235fff494af77be128e1a7c69f9353.md    |  239 ++
+ .../afc7d7dedd3b08ba1f7411cc7a5820307427a78f.md    |  303 ++
+ .../befda65b0d343a2b2c22f68e6bf07390d8593873.png   |  Bin 0 -> 58983 bytes
+ .../c2a9d670c6e24b0be2caa154b819bd337fc49f62.png   |  Bin 0 -> 58761 bytes
+ .../c77903c68fc83e16187f6d2d925c3e6b420b79e9.png   |  Bin 0 -> 59579 bytes
+ .../cf5c23cf1ec3cfc50317269c34f58602419d46b7.png   |  Bin
+ .../d2a1a068cd50cda27473af813cc232b5a781656e.md    |  267 ++
+ .../db71d0d6b43ca6d82f5d6e2018e919fd1c8de7d1.md    |  397 +++
+ .../e3dad5b40e917680a70dbe711c96ba1ceebb33b3.png   |  Bin 0 -> 58392 bytes
+ .../e574da4ab2e862f714308207b625893f18894424.md    |  180 ++
+ .../e73d4e2326c6beef8ab102b1da126b15e08ad57e.png   |  Bin
+ .../f72e7f4d8a175eccccae2a0fcfdbbab84cd84354.png   |  Bin 0 -> 56696 bytes
+ .../f8b74dbf32c34910571a372beb9dbc2f967ca95d.png   |  Bin 0 -> 59929 bytes
+ .../fb4756400a1840aaae8d734d48315ddb3a8d3a04.png   |  Bin 0 -> 59174 bytes
+ .../fc055580344359907a4c897fd75bf9485adfeb7f.md    |  239 ++
+ .../index.html                                     |    2 +-
+ reports/FR03_webkit_20261214T010722/results.json   | 3402 ++++++++++++++++++++
+ .../0b123b32a353c1318c6b1b6057e803b1e6bfca76.md    |    0
+ .../0b66aed060e442fcf1254341850722565bb71034.png   |  Bin 0 -> 28671 bytes
+ .../161e053ed5624716f1b215a9c6d9becbe96b14ee.png   |  Bin
+ .../1a028f204632a63c56138b18ea0802170d429e84.md    |    0
+ .../1d6fc848357ea5ece1dd5572066fb1e538c82a5c.md    |    0
+ .../38b6768d0b4675d5ddb82ef743f63e0ad2348c64.png   |  Bin 0 -> 29645 bytes
+ .../3cd0acf1dce953a33e36bfd49cedebbf38b45a66.md    |    0
+ .../42023688156793075b5a2982427e96cf31212169.md    |    0
+ .../4da95a19edbc2e7ed7e211c919558f276895d809.png   |  Bin
+ .../6ab02109ba11b5a8b481ae2ab75acbb75d870edd.md    |  250 ++
+ .../6aecb1378482cfb9d2b84e1995da7f1742b9bfaa.png   |  Bin
+ .../733b572cae2591ac62bd0106af577c0e0445dbcc.png   |  Bin
+ .../736e6c7c424493faf871ab46d8798ffcdfda268c.md    |    0
+ .../7d85c2a8036c65b41239b067eb62db6582d419d8.md    |    0
+ .../914eefdfdaec0e1cd6f10fc2ea73434dcf780397.md    |    0
+ .../9294cee55ca3cfd7581916f3873c3e5aadd67994.md    |    0
+ .../988c87f9085e9e43297bc0c7e02f2e9ed176dba6.png   |  Bin
+ .../9a0fc5789042e0f9d65b4d413c065ae4a82e22ea.png   |  Bin
+ .../9ff7e786c7200d0e0991bcbec6c6f854466fffab.png   |  Bin
+ .../aefb039353329b8cd999790dc8c1367cff64010c.png   |  Bin
+ .../b1915f15b1038f23c376f022bb355bd1a1213e79.md    |    0
+ .../c7718133778d3d6dc0167714e3c10daf9a3d7f41.png   |  Bin
+ .../d1287e969d3415d39d2ae0487c464e44c9b51944.png   |  Bin
+ .../dfe692203d616fbc3cad40a377e7c12d2c502d2b.md    |    0
+ .../e8d2619df2705e7448ff4be89897501f8a90cd1f.png   |  Bin
+ .../eb6a8565f6cc870b9fc06ebe90da65c26a9abdc7.md    |  250 ++
+ .../ed74669277de94c2ca5447131be5f710b648b047.png   |  Bin
+ .../index.html                                     |    2 +-
+ .../results.json                                   |  416 ++-
+ .../0b123b32a353c1318c6b1b6057e803b1e6bfca76.md    |    0
+ .../1a028f204632a63c56138b18ea0802170d429e84.md    |    0
+ .../1d6fc848357ea5ece1dd5572066fb1e538c82a5c.md    |    0
+ .../333321f9a9aad391b18b38f61058aaba0041d179.png   |  Bin
+ .../3cd0acf1dce953a33e36bfd49cedebbf38b45a66.md    |    0
+ .../40b5447537a5b2c6d429d99dc1821aa583ff2a57.png   |  Bin 0 -> 30203 bytes
+ .../42023688156793075b5a2982427e96cf31212169.md    |    0
+ .../432ee56fb185633cc8eb18ccf2b1cfc143e4ffc1.png   |  Bin
+ .../4b0241f9c8f6114963dc89c16488c4449d57d06d.png}  |  Bin 29843 -> 29847 bytes
+ .../4c7c3b027f475e0ac92417ace231fcc7216a516e.png   |  Bin
+ .../5c82b3108f6e2697befc65126f405828c4f69e4e.png   |  Bin
+ .../6ab02109ba11b5a8b481ae2ab75acbb75d870edd.md    |  250 ++
+ .../736e6c7c424493faf871ab46d8798ffcdfda268c.md    |    0
+ .../7d85c2a8036c65b41239b067eb62db6582d419d8.md    |    0
+ .../8e16540f29a8afe4829d53beff9f6ad3a5abe3ce.png   |  Bin
+ .../914eefdfdaec0e1cd6f10fc2ea73434dcf780397.md    |    0
+ .../9294cee55ca3cfd7581916f3873c3e5aadd67994.md    |    0
+ .../952f4faa0b9cd16223a3793cd0f8edf710c3447b.png   |  Bin
+ .../b1915f15b1038f23c376f022bb355bd1a1213e79.md    |    0
+ .../b2ada28ae0f60ed5f641f619883dfed2c1a5c393.png   |  Bin
+ .../beaaeeacd186ff218196628393fb94ba331a3da6.png   |  Bin
+ .../c180404eec06c8f6a1fbd2c9a27fbc078ac6379d.png   |  Bin
+ .../c1ecadfffdc501982776db9179c7228dbaf07720.png   |  Bin 0 -> 31324 bytes
+ .../dfe692203d616fbc3cad40a377e7c12d2c502d2b.md    |    0
+ .../e8b7fc1adaabde4bb683543c3e4065d64388e480.png   |  Bin
+ .../eb6a8565f6cc870b9fc06ebe90da65c26a9abdc7.md    |  250 ++
+ .../f354e8ede29f7973d541254fef82c256917855a8.png   |  Bin
+ .../index.html                                     |    2 +-
+ .../results.json                                   |  424 ++-
+ .../002636cc47d313aa598f8d47d273af9b23d3c0b0.png   |  Bin
+ .../075b198a84fb2f3e542a4bab85b04fec60d3f56b.png   |  Bin
+ .../1a028f204632a63c56138b18ea0802170d429e84.md    |    0
+ .../1a2b07fff2c183109a4bb664522a770c19051ce7.png   |  Bin 0 -> 71503 bytes
+ .../1dfdfbf55d185a4d9caa0db78fc112fb1cf86792.md    |    0
+ .../1efbe86ba171ae14574ccc62f5e3cb9e2063bcad.md    |    0
+ .../2e2325a6ea05fc5e9ee9787207c4f2568c81d2a2.png   |  Bin
+ .../2ecd9763911360de52e4266a62c61d0f7b4765d1.png   |  Bin
+ .../348c7b620dc7a5a976089ab64a55ec7fb7c25c3e.md    |    0
+ .../4dbaf0c6be8cd32323b06ede7ba9d6e4b6922a67.png   |  Bin
+ .../5af5517078bcf0ba32c4319e05d0665ea868f23f.png   |  Bin
+ .../6eed521c9f910cb88049978ab3ff679b823472fc.png   |  Bin 0 -> 74614 bytes
+ .../7103941eef7bd2915074a2fd83a584c6d8b0fd6f.png   |  Bin
+ .../714fdd4a0a7f129e79bf206d0e026d36a6890997.png   |  Bin
+ .../736e6c7c424493faf871ab46d8798ffcdfda268c.md    |    0
+ .../86c1307791b268a22541958212650e101fe8ae16.md    |    0
+ .../914eefdfdaec0e1cd6f10fc2ea73434dcf780397.md}   |    4 +-
+ .../9421963ec5e78cb5c812327af6f3fb6a0a175781.md    |    0
+ .../9c76bc7309c9e747cb69fc1d1be4ab14b3e9b7fe.md    |    0
+ .../ae6266b406ac68ca5de799ddc10ef57e82b0a45e.png   |  Bin
+ .../bf76afb246f9862552f654ec186664290d12bae5.png   |  Bin
+ .../c3a360b9efc614d356466560804648e70f5a5a7f.png   |  Bin
+ .../c911cb8831e8db17d02594a1399a123422822e18.md    |    0
+ .../d59761e24b1f102b3c60936f407c27ed4e114c5c.md    |  250 ++
+ .../d8dfd0176a13714d0909e2ba6111349b44d0203b.md    |    0
+ .../e8bd341c93fad863f8c571020755fe509f269263.png   |  Bin
+ .../ee3468c24bd2699cdcc818aca8e8e1d24174b952.md    |  250 ++
+ reports/FR08_webkit_20261214T011001/index.html     |   49 +
+ .../results.json                                   |  416 ++-
+ .../27ced11d738a278592e3ee924312c6b6746bfb87.md    |  280 --
+ .../8468afe1a783e9190720401295594b843491b171.md    |  324 --
+ .../ab6d7d4fc6628ed16dc04421bac0538a061b2109.md    |  304 --
+ .../b7f1c1bb7302f25f583695dcf631afe027d1e248.md    |  324 --
+ .../be4de13f54538deecea1e896812a750b7a7165bf.md    |  324 --
+ .../dd4da0b94d0b92494e6cba004d23e7215c115fd5.md    |  324 --
+ .../f68ccc59ae23344273425d1774712456fa3ea503.md    |  238 --
+ .../fce29ccf58eace982cadee167606e5711b75a943.md    |  182 --
+ .../ff7ed27bcfe67b6b11d61beb7434dd455f151e1b.md    |  324 --
+ .../1d8cbcbd8faf54242e43bbaa84a11af897bfeb1b.md    |  304 ++
+ .../2103ebe02cf24f490856b0530ebf2bd129e28b60.png   |  Bin
+ .../281641d0476301a9538f471af8a5628cd390cdc8.md    |  324 ++
+ .../29d92e8aa69b480d3e79f7b3f5e1a6ba3f70d3f5.png   |  Bin
+ .../2bba2b32a74e88a387c5e7bdfc1f7a56acca0d06.md    |  280 ++
+ .../352a86f860154a82f51fd2482998edd400999cde.png   |  Bin
+ .../486e7fb19326a4b21c176c8c8df06d27518c271e.png   |  Bin
+ .../682326726977e0cfc30f4a5a2d6d4caad1c48965.md    |  324 ++
+ .../6b139ab535bbab39b36fc639574f3047eb71d10e.md    |  182 ++
+ .../6c54bd28af5618f4b3b6dd58f1868d274a9a4c44.png   |  Bin
+ .../77ea7214d6baf060c7fe982ab052e82c3ad89037.png   |  Bin
+ .../7a66931e37d8eb493c8d08a99478e4f20ababd38.png   |  Bin 0 -> 25967 bytes
+ .../883b4ca2cc08e0f5ab945f1597341230ca71ef4c.png   |  Bin
+ .../95cc25d89a11764b188e57c1d2c9ab9203c26dee.md    |  324 ++
+ .../988e6c8e4e90ef8964105e92792befd34184ad4b.png   |  Bin
+ .../9a02645dee8fdc38e00b96c992d43d05e1c896bb.png   |  Bin
+ .../a1dc4f68f55fab386b3048feb946e542362fcd6e.png   |  Bin 0 -> 24564 bytes
+ .../af7fa387ee43f48d974bf22f377c424272c43b49.md    |  324 ++
+ .../b49ba761f6bf34cf5229085f828fad48e9ad2ff1.png   |  Bin
+ .../b792d9088bea461421ee8bd5155a9f200d65981c.png   |  Bin
+ .../b88049bd90bc0cb45cb72260f3c680587ef40c70.png   |  Bin
+ .../d8c29674015c76cef94a501d417a567630e551fd.md    |  324 ++
+ .../dca79b27360203377961d8495f3fd5b8a95a1b53.png   |  Bin
+ .../e8b32618032feef82926df01e981479e267b6db7.md    |  238 ++
+ .../f4a9a75882c586ac2f18c88a441f7f4d3c219861.png   |  Bin
+ .../index.html                                     |    2 +-
+ .../results.json                                   |  590 +++-
+ .../0a2ff4511013911600efbe96ac8432126e0abe96.md    |  324 --
+ .../27ced11d738a278592e3ee924312c6b6746bfb87.md    |  280 --
+ .../8468afe1a783e9190720401295594b843491b171.md    |  324 --
+ .../9e37cf4adfe7e292cfd4c451195a32f7093e7262.md    |  324 --
+ .../ab6d7d4fc6628ed16dc04421bac0538a061b2109.md    |  304 --
+ .../b7f1c1bb7302f25f583695dcf631afe027d1e248.md    |  324 --
+ .../dd4da0b94d0b92494e6cba004d23e7215c115fd5.md    |  324 --
+ .../f68ccc59ae23344273425d1774712456fa3ea503.md    |  238 --
+ .../fce29ccf58eace982cadee167606e5711b75a943.md    |  182 --
+ .../0c4cbf05463f723f8feb96822b4e145f34a903c5.png   |  Bin
+ .../0fe6519659ca75ac15eff4255c2429737d5740b6.png   |  Bin
+ .../1d8cbcbd8faf54242e43bbaa84a11af897bfeb1b.md    |  304 ++
+ .../1f9e07a0603782dbf6733b159e21a782d176eea9.png   |  Bin
+ .../281641d0476301a9538f471af8a5628cd390cdc8.md    |  324 ++
+ .../2bba2b32a74e88a387c5e7bdfc1f7a56acca0d06.md    |  280 ++
+ .../3e7c578d43880c0958d4f74e57ba9a3a8fb7109c.png   |  Bin 0 -> 26804 bytes
+ .../42a99d69e0f91b3600b3eeace103dab83ff97005.png   |  Bin
+ .../4573051a71d4f565bf1d220c89fe8e36b7f27d85.png   |  Bin 0 -> 25338 bytes
+ .../5c501ac39d4269b16bc26d3b5fe5735acb7f03f5.png   |  Bin
+ .../682326726977e0cfc30f4a5a2d6d4caad1c48965.md    |  324 ++
+ .../6b139ab535bbab39b36fc639574f3047eb71d10e.md    |  182 ++
+ .../6bda92fec74cdb25cb62e9baff219897615f8b37.png   |  Bin
+ .../729b77ca2e9d311c02ddd8d1a2843df583a22fbe.png   |  Bin
+ .../78be6db84f3243dcbf3df20d7e3ce4545edfb6e1.png   |  Bin
+ .../8f7a84eacccf8ba41aa64906da0aa72470d53257.png   |  Bin
+ .../95cc25d89a11764b188e57c1d2c9ab9203c26dee.md    |  324 ++
+ .../97ba30838b9e8192c4547bf3ff0abf0f78b7f8de.png   |  Bin
+ .../a42324c2f5ca60d52b2fde2b9aa0125f53caf61b.png   |  Bin
+ .../ad87e6e0b51edf399c4729a16a816b01a91c8965.png   |  Bin
+ .../af7fa387ee43f48d974bf22f377c424272c43b49.md    |  324 ++
+ .../b170c429774eeff96215cf1af336b3afcc485df5.png   |  Bin
+ .../bf3d182ebb0bc91771f5d2754c0e75628036d94f.png   |  Bin
+ .../d8c29674015c76cef94a501d417a567630e551fd.md    |  324 ++
+ .../e8b32618032feef82926df01e981479e267b6db7.md    |  238 ++
+ .../index.html                                     |    2 +-
+ .../results.json                                   |  590 +++-
+ .../0352766e963ea20a1cc3e9181a2ce23c1d30dc30.md    |  324 --
+ .../27ced11d738a278592e3ee924312c6b6746bfb87.md    |  280 --
+ .../57e48b875e0eebf1d9624e508fe35e7db613d59f.md    |  324 --
+ .../5b23ccce8ab02e54f2a345281a5da418fca63f57.md    |  324 --
+ .../ab6d7d4fc6628ed16dc04421bac0538a061b2109.md    |  304 --
+ .../be6f5baa518ddcb206a72c218bfc52804a2e633e.md    |  324 --
+ .../ecbd3aa8d6c7d9630c03ec2ab566b905694912f4.png   |  Bin 58512 -> 0 bytes
+ .../f68ccc59ae23344273425d1774712456fa3ea503.md    |  238 --
+ .../f911466cf0ec9c465d9393b1c36bf419e0020c93.md    |  324 --
+ .../fce29ccf58eace982cadee167606e5711b75a943.md    |  182 --
+ .../0d20d6858ec757268ff341f61fed4a9f67316827.png   |  Bin
+ .../147c477ea0ec97d0bd77445b3916ee13677a2a5b.png   |  Bin
+ .../1d8cbcbd8faf54242e43bbaa84a11af897bfeb1b.md    |  304 ++
+ .../2464ba4488f30d8f526c129d78a993b7a412cd2a.png   |  Bin
+ .../283bb8371660a4200f551e1d72237a04f6784162.png   |  Bin 0 -> 69819 bytes
+ .../2bba2b32a74e88a387c5e7bdfc1f7a56acca0d06.md    |  280 ++
+ .../33816373ed870bbb739c407e53ea2f6523ef0f58.png   |  Bin
+ .../4bacbd5bf287e4f84fd3744115ab585377fc2c68.md    |  324 ++
+ .../4f039846e8f68ba0c59bd6371266031e4ddbbe96.png   |  Bin 0 -> 73900 bytes
+ .../6a6b05c373e2314da0e97a45bc7a4e77f986b04d.png   |  Bin
+ .../6b139ab535bbab39b36fc639574f3047eb71d10e.md    |  182 ++
+ .../77ab06a554489bb82b0935f93160628ef0f19141.md    |  324 ++
+ .../8c75b0ddc4416963d18ef411661e1e81d8fb597d.png   |  Bin
+ .../8f8abf7e2bb77fdbdac204e09d4b05a2cd97569d.png   |  Bin
+ .../9441532337c62417e45e0ea4068d46d3bb2f5c38.png   |  Bin
+ .../95e397e5d3978db1e28ae7ca789ce4585f127d2a.png   |  Bin
+ .../9605af7ab967084d1088916612d53b7911d4c9d4.md    |  324 ++
+ .../9c181b71c69af57238a2ffff1f3179f155973139.md    |  324 ++
+ .../a97d7620b649de7062eb5cb2c559a00c48b33f2f.png   |  Bin
+ .../b5839413d7e3345494bb4319f2df567df72e5891.md    |  324 ++
+ .../b8c6bfd7ed24d4d6a79e885ad93fb487bf3c46c8.png   |  Bin
+ .../c7230ae2b73592748b370d3265aa71e6a8ea19a4.png   |  Bin
+ .../c7d5fef66ae821b3da1675e595163b1cee352d69.png   |  Bin
+ .../d3bd21a3c0d68ebf6f2b180c968503b193a93440.png   |  Bin
+ .../e8b32618032feef82926df01e981479e267b6db7.md    |  238 ++
+ .../index.html                                     |    2 +-
+ .../results.json                                   |  596 +++-
+ tools/extract_prompt_log.py                        |   23 +-
+ 426 files changed, 30916 insertions(+), 21702 deletions(-)
+
+commit 4d58f2d84e43bc18d00408377d3bade38b8524aa
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-14T00:59:01+07:00
+
+    HW04: chuan hoa anh xa 1 TC Fail -> 1 bug chinh, ghi rieng TC dong phat hien (Bug Report, bugs/, Report, Issues #1 #3 #9)
+
+ 23120199_HW04_Report.md     | 14 +++++++-------
+ Bug_Report.md               | 37 ++++++++++++++++++++-----------------
+ bugs/BUG-01.md              |  3 ++-
+ bugs/BUG-02.md              |  2 +-
+ bugs/BUG-03.md              |  3 ++-
+ bugs/BUG-04.md              |  2 +-
+ bugs/BUG-05.md              |  2 +-
+ bugs/BUG-06.md              |  2 +-
+ bugs/BUG-07.md              |  2 +-
+ bugs/BUG-08.md              |  2 +-
+ bugs/BUG-09.md              |  3 ++-
+ bugs/BUG-10.md              |  2 +-
+ bugs/BUG-11.md              |  2 +-
+ bugs/README.md              | 12 ++++++------
+ features/FR03/bug_groups.md |  2 +-
+ 15 files changed, 48 insertions(+), 42 deletions(-)
+
+commit d901dc2f9cf3b8b12f053678da2aff95ab009cf3
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-14T00:57:22+07:00
+
+    HW04 dot 2: them 22 TC HW02 vao data (cho SV duyet), OTP literal phai toi backend, annotation Open question va tach Failed SUT/cau hoi mo trong summary
+
+ data/FR03.json                 | 411 +++++++++++++++++++++++++++++++++++++++++
+ data/FR08.json                 |  44 +++++
+ data/FR14.json                 |  61 ++++++
+ features/FR03/not_automated.md |  19 +-
+ features/FR08/not_automated.md |  16 +-
+ features/FR14/not_automated.md |  22 ++-
+ tests/FR03.spec.ts             |  10 +-
+ tests/FR14.spec.ts             |   6 +
+ tests/fixtures/ddt.ts          |   2 +
+ tools/summary.py               |  28 ++-
+ 10 files changed, 587 insertions(+), 32 deletions(-)
+
+commit e9228aaa31355a0fd1c769dac2772227889690b1
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-14T00:45:36+07:00
+
+    cập nhật số thứ tự
+
+ features/FR03/review_sv.md | 10 +++-------
+ features/FR08/review_sv.md | 10 +++-------
+ features/FR14/review_sv.md | 10 +++-------
+ 3 files changed, 9 insertions(+), 21 deletions(-)
+
+commit f5e252c783e185cd13eac665a93c3daf81f3449e
+Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
+Date:   2026-12-14T00:29:19+07:00
+
+    HW04: xuat appendix/commit_log.txt (13 commits spec)
+
+ appendix/commit_log.txt | 1003 +++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 1003 insertions(+)
+
 commit 73ce20957b33903d9c46cc55229c9224974e2c28
 Author: HuynhDucThinh <huynhducthinhmath@gmail.com>
 Date:   2026-12-14T00:29:18+07:00
