@@ -27,7 +27,7 @@ _Bảng sinh tự động bởi `python tools/summary.py` từ dữ liệu `repo
 | Số Test Cases tự động hóa (Data-Driven) | 45 (`FR-03`: 15, `FR-08`: 15, `FR-14`: 15) |
 | Số lượt chạy trình duyệt chính thức (Browser Runs) | 9 / 9 |
 | Tổng lượt thực thi (Executed / Passed / Failed / Blocked) | 135 / 48 / 87 / 0 |
-| Số commit chạm file test script (`tests/*.spec.ts`) | 12 (yêu cầu ≥ 8) |
+| Số commit chạm file test script (`tests/*.spec.ts`) | 13 (yêu cầu ≥ 8) |
 
 | Feature | Browser | Executed | Passed | Failed | Blocked | Report · `Run by` |
 |---|---|---:|---:|---:|---:|---|
