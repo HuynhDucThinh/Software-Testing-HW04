@@ -8,10 +8,10 @@
 | `BUG-01` | Hồi quy `BUG-001` | `FR-03` | `FR03-EP-TC01`, `FR03-EP-TC02` | [BUG-01.md](./BUG-01.md) | Kế thừa HW02 (SV viết) | [#1](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/1) |
 | `BUG-02` | Hồi quy `BUG-003` | `FR-03` | `FR03-EP-TC29`, `EP-TC30`, `EP-TC31`, `EP-TC22`, `EP-TC02` | [BUG-02.md](./BUG-02.md) | Kế thừa HW02 (SV viết) | [#2](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/2) |
 | `BUG-03` | **Mới ở HW04 UI** | `FR-03` | `FR03-BV-TC03`, `FR03-BV-TC06`, `FR03-EP-TC02` | [BUG-03.md](./BUG-03.md) | SV tự viết | [#3](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/3) |
-| `BUG-04` | Hồi quy `BUG-009` | `FR-14` | `FR14-EP-TC28` | [BUG-04.md](./BUG-04.md) | Kế thừa HW02 (chờ SV duyệt) | _Chờ mở Issue #4_ |
-| `BUG-05` | Hồi quy `BUG-010` | `FR-14` | `FR14-EP-TC31`, `EP-TC13`, `EP-TC17`, `SR-TC01` | [BUG-05.md](./BUG-05.md) | Kế thừa HW02 (chờ SV duyệt) | _Chờ mở Issue #5_ |
-| `BUG-06` | Hồi quy `BUG-011` | `FR-14` | `FR14-EP-TC23` | [BUG-06.md](./BUG-06.md) | Kế thừa HW02 (chờ SV duyệt) | _Chờ mở Issue #6_ |
-| `BUG-07` | Hồi quy `BUG-013` | `FR-14` | `FR14-EP-TC30`, `FR14-OB-TC01` | [BUG-07.md](./BUG-07.md) | Kế thừa HW02 (chờ SV duyệt) | _Chờ mở Issue #7_ |
+| `BUG-04` | Hồi quy `BUG-009` | `FR-14` | `FR14-EP-TC28` | [BUG-04.md](./BUG-04.md) | Kế thừa HW02 (SV viết) | [#4](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/4) |
+| `BUG-05` | Hồi quy `BUG-010` | `FR-14` | `FR14-EP-TC31`, `EP-TC13`, `EP-TC17`, `SR-TC01` | [BUG-05.md](./BUG-05.md) | Kế thừa HW02 (SV viết) | [#5](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/5) |
+| `BUG-06` | Hồi quy `BUG-011` | `FR-14` | `FR14-EP-TC23` | [BUG-06.md](./BUG-06.md) | Kế thừa HW02 (SV viết) | [#6](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/6) |
+| `BUG-07` | Hồi quy `BUG-013` | `FR-14` | `FR14-EP-TC30`, `FR14-OB-TC01` | [BUG-07.md](./BUG-07.md) | Kế thừa HW02 (SV viết) | [#7](https://github.com/HuynhDucThinh/Software-Testing-HW04/issues/7) |
 
 > **Lưu ý về các ca Fail thuộc Câu hỏi mở đặc tả (không lập Bug Report):**
 > - `FR03-SR-TC04` (Email viết IN HOA ở Bước 1 trả `404`): **Câu hỏi mở `Q6`** — đặc tả `FR-03` không quy định email phân biệt chữ hoa/thường.
