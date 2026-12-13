@@ -292,6 +292,7 @@
       "ui_oracle_status": "SV đã duyệt",
       "hw02_status": "Fail",
       "hw02_bug": "",
+      "open_question": "Q1/Q8 (cận trên độ dài tên danh mục)",
       "notes": "Phân tích giá trị biên vượt cận trên (UB + 1 = 256 ký tự). HW02 xếp ca này vào câu hỏi mở Q1/Q8, không gán bug."
     },
     {
@@ -332,6 +333,66 @@
       "hw02_status": "Fail",
       "hw02_bug": "BUG-010",
       "notes": "Edge case thực tế từ thao tác copy-paste của quản trị viên: kiểm tra chuẩn hóa trim() và chống trùng tên khác hoa/thường (phủ BUG-010)."
+    },
+    {
+      "tc_id": "FR14-BV-TC02",
+      "hw02_tc_id": "BV-TC02",
+      "source": "HW02",
+      "title": "BVA B01 $\\text{LB}+\\delta$: Thêm danh mục có độ dài tên = 2 ký tự (`\"AB\"`)",
+      "type": "Boundary",
+      "technique": "BVA",
+      "inputs": {
+        "flow": "add_category_expect_accept",
+        "auth_mode": "admin_token",
+        "category_name": "AB"
+      },
+      "expected_hw02": "`OC-ADD-OK(\"AB\")`: HTTP 2xx; tạo đúng 1 danh mục `name=\"AB\"` (độ dài 2)",
+      "expected_sha1": "792fc07594c9907d6215a14b0c5b082676eecc19",
+      "ui_oracle": "Nhập tên danh mục 'AB' (LB + 1 = 2 ký tự) và bấm 'Thêm mới': POST trả 200, lưu đúng 'AB' trong GET /api/categories và hiển thị dòng mới trên bảng UI.",
+      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "hw02_status": "Pass",
+      "hw02_bug": "",
+      "notes": "Bổ sung đợt 2 (trước đây xếp 'trùng lớp tương đương'); Điểm cận trong của biên dưới độ dài tên."
+    },
+    {
+      "tc_id": "FR14-BV-TC03",
+      "hw02_tc_id": "BV-TC03",
+      "source": "HW02",
+      "title": "BVA B01 $\\text{UB}-\\delta$: Thêm danh mục có độ dài tên = 254 ký tự (`'A'×254`)",
+      "type": "Boundary",
+      "technique": "BVA",
+      "inputs": {
+        "flow": "add_category_expect_accept",
+        "auth_mode": "admin_token",
+        "category_name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "expected_hw02": "`OC-ADD-OK('A'×254)`: HTTP 2xx; lưu đủ 254 ký tự không bị cắt cụt (Q1)",
+      "expected_sha1": "7df768091103f61f42122de3acad91afe87ec746",
+      "ui_oracle": "Nhập tên danh mục 'A'×254 (UB − 1) và bấm 'Thêm mới': lưu đủ 254 ký tự không bị cắt cụt trong GET /api/categories và hiển thị dòng mới trên bảng UI.",
+      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "hw02_status": "Pass",
+      "hw02_bug": "",
+      "notes": "Bổ sung đợt 2 (trước đây xếp 'trùng lớp tương đương'); Điểm cận trong của biên trên (giả định Q1)."
+    },
+    {
+      "tc_id": "FR14-SR-TC03",
+      "hw02_tc_id": "SR-TC03",
+      "source": "HW02",
+      "title": "Phòng chống SQL Injection qua ô Tên danh mục trên Web Admin (SEC-05)",
+      "type": "Edge",
+      "technique": "EG",
+      "inputs": {
+        "flow": "add_category_expect_accept",
+        "auth_mode": "admin_token",
+        "category_name": "Điện tử'); DROP TABLE categories; --"
+      },
+      "expected_hw02": "Xử lý an toàn bằng Parameterized Query: không lỗi 500, bảng `categories` không bị xóa mất dữ liệu",
+      "expected_sha1": "239b756cfc4537330004d4736e8bc1ff09147273",
+      "ui_oracle": "Nhập payload SQL Injection vào ô tên danh mục và bấm 'Thêm mới': không lỗi 500; tên được lưu nguyên văn như chuỗi thường; bảng danh mục còn nguyên các bản ghi cũ và tăng đúng 1 dòng.",
+      "ui_oracle_status": "AI suy ra – chờ SV duyệt",
+      "hw02_status": "Pass",
+      "hw02_bug": "",
+      "notes": "Bổ sung đợt 2 (trước đây xếp 'trùng lớp tương đương'); Kiểm chứng qua UI rằng Backend dùng parameterized query."
     }
   ]
 }

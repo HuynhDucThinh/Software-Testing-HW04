@@ -245,6 +245,12 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
         { type: 'Technique', description: `${tc.technique} / ${tc.type}` },
         { type: 'UI Oracle', description: tc.ui_oracle }
       );
+      if (tc.open_question) {
+        testInfo.annotations.push({
+          type: 'Open question',
+          description: `${tc.open_question} — đặc tả chưa quy định; nếu Fail thì thống kê riêng, không lập bug`,
+        });
+      }
 
       const adminToken = await ensureCleanCategorySeed(api, resetDb, A.seed_categories);
       const beforeCats = await api.getCategories();

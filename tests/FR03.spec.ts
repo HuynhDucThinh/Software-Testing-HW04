@@ -109,6 +109,12 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
         { type: 'Technique', description: `${tc.technique} / ${tc.type}` },
         { type: 'UI Oracle', description: tc.ui_oracle }
       );
+      if (tc.open_question) {
+        testInfo.annotations.push({
+          type: 'Open question',
+          description: `${tc.open_question} — đặc tả chưa quy định; nếu Fail thì thống kê riêng, không lập bug`,
+        });
+      }
 
       const fp = new ForgotPasswordPage(page, A.form_container_heading, A.otp_banner_prefix);
       const user = await freshUser(tc.tc_id);
@@ -417,8 +423,8 @@ test.describe(`${DATA.feature} — ${DATA.feature_name}`, () => {
             expect.soft(newLogin.status, 'Đăng nhập bằng mật khẩu mới phải trả 200 (OC-OK)').toBe(200);
             expect.soft(oldLogin.status, 'Đăng nhập bằng mật khẩu cũ phải trả 401 (OC-OK)').toBe(401);
           } else {
-            if (tc.inputs.otp_mode === 'tamper_last_digit') {
-              // Ensure EP-TC09 genuinely reached backend OTP verification instead of stopping at client password regex
+            if (tc.inputs.otp_mode === 'tamper_last_digit' || tc.inputs.otp_mode === 'literal') {
+              // Ensure OTP-negative cases genuinely reached backend OTP verification instead of stopping at client password regex
               expect
                 .soft(resetRes, 'POST /api/reset-password phải được gửi để kiểm chứng OTP sai ở backend')
                 .not.toBeNull();

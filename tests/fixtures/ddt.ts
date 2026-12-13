@@ -24,6 +24,8 @@ export interface DdtTestCase<TInputs = Record<string, unknown>> {
   ui_oracle_status?: string;
   hw02_status?: string;
   hw02_bug?: string;
+  /** Mã câu hỏi mở của đặc tả (vd: 'Q6'); TC Fail có trường này được thống kê riêng, không lập bug. */
+  open_question?: string;
   notes?: string;
 }
 

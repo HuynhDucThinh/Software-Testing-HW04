@@ -44,7 +44,19 @@ def collect_specs(suite: dict, out: list[dict]) -> None:
         collect_specs(ch, out)
 
 
-def scan_official_reports(reports_dir: Path) -> list[dict]:
+def load_open_question_ids(data_dir: Path) -> set[str]:
+    """TC có trường `open_question` trong data/<FR>.json: nếu Fail thì thống kê riêng, không tính là lỗi SUT."""
+    ids: set[str] = set()
+    for feat in ("FR03", "FR08", "FR14"):
+        p = data_dir / f"{feat}.json"
+        if p.exists():
+            payload = json.loads(p.read_text(encoding="utf-8"))
+            ids.update(t["tc_id"] for t in payload.get("testcases", []) if t.get("open_question"))
+    return ids
+
+
+def scan_official_reports(reports_dir: Path, open_ids: set[str] | None = None) -> list[dict]:
+    open_ids = open_ids or set()
     runs: list[dict] = []
     if not reports_dir.exists():
         return runs
@@ -58,8 +70,9 @@ def scan_official_reports(reports_dir: Path) -> list[dict]:
         for s in raw.get("suites", []):
             collect_specs(s, specs)
 
-        passed = failed = blocked = 0
+        passed = failed = blocked = failed_open = 0
         for sp in specs:
+            tc_id = (sp.get("title", "").split(" ") or [""])[0]
             for t in sp.get("tests", []):
                 results = t.get("results", [])
                 last = results[-1] if results else {}
@@ -71,6 +84,8 @@ def scan_official_reports(reports_dir: Path) -> list[dict]:
                     passed += 1
                 elif st in ("failed", "timedOut"):
                     failed += 1
+                    if tc_id in open_ids or any(a.get("type") == "Open question" for a in anns):
+                        failed_open += 1
 
         runs.append(
             {
@@ -81,6 +96,7 @@ def scan_official_reports(reports_dir: Path) -> list[dict]:
                 "executed": passed + failed + blocked,
                 "passed": passed,
                 "failed": failed,
+                "failed_open": failed_open,
                 "blocked": blocked,
             }
         )
@@ -93,11 +109,12 @@ def main() -> int:
     tc_counts = count_automated_tcs(repo_root / "data")
     total_automated = sum(tc_counts.values())
     spec_commits = count_spec_commits(repo_root)
-    runs = scan_official_reports(repo_root / "reports")
+    runs = scan_official_reports(repo_root / "reports", load_open_question_ids(repo_root / "data"))
 
     tot_exec = sum(r["executed"] for r in runs)
     tot_pass = sum(r["passed"] for r in runs)
     tot_fail = sum(r["failed"] for r in runs)
+    tot_fail_open = sum(r["failed_open"] for r in runs)
     tot_block = sum(r["blocked"] for r in runs)
     bugs_dir = repo_root / "bugs"
     bug_count = len(list(bugs_dir.glob("BUG-*.md"))) if bugs_dir.exists() else 0
@@ -111,6 +128,7 @@ def main() -> int:
         f"| Số Test Cases tự động hóa (Data-Driven) | {total_automated} (`FR-03`: {tc_counts['FR03']}, `FR-08`: {tc_counts['FR08']}, `FR-14`: {tc_counts['FR14']}) |\n",
         f"| Số lượt chạy trình duyệt chính thức (Browser Runs) | {len(runs)} / 9 |\n",
         f"| Tổng lượt thực thi (Executed / Passed / Failed / Blocked) | {tot_exec} / {tot_pass} / {tot_fail} / {tot_block} |\n",
+        f"| Phân rã lượt Failed | {tot_fail - tot_fail_open} do lỗi SUT (đã lập Bug Report) · {tot_fail_open} chờ làm rõ đặc tả (câu hỏi mở, không lập bug) |\n",
         f"| Số lượng Bug đã báo cáo (Markdown & GitHub Issues) | {bug_count} ([bugs/README.md](./bugs/README.md)) |\n",
         f"| Số commit chạm file test script (`tests/*.spec.ts`) | {spec_commits} (yêu cầu ≥ 8) |\n",
         "| Demo Video (Task 2 — ≥ 5 phút, Unlisted) | https://www.youtube.com/watch?v=oZPd4vldC_A (`11:22`) |\n",
@@ -120,13 +138,13 @@ def main() -> int:
     if runs:
         block_lines.extend(
             [
-                "\n| Feature | Browser | Executed | Passed | Failed | Blocked | Report · `Run by` |\n",
+                "\n| Feature | Browser | Executed | Passed | Failed (SUT / câu hỏi mở) | Blocked | Report · `Run by` |\n",
                 "|---|---|---:|---:|---:|---:|---|\n",
             ]
         )
         for r in runs:
             block_lines.append(
-                f"| `{r['feature']}` | `{r['browser']}` | {r['executed']} | {r['passed']} | {r['failed']} | {r['blocked']} | `{r['folder']}` · `{r['run_by']}` |\n"
+                f"| `{r['feature']}` | `{r['browser']}` | {r['executed']} | {r['passed']} | {r['failed']} ({r['failed'] - r['failed_open']} / {r['failed_open']}) | {r['blocked']} | `{r['folder']}` · `{r['run_by']}` |\n"
             )
 
     block_lines.append("<!-- SUMMARY:END -->")
