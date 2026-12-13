@@ -10,9 +10,9 @@
 
 | Pool | Mã | Tên tính năng | Trạng thái |
 |---|---|---|---|
-| **Pool A** | **FR-03** | Quên mật khẩu & Đặt lại mật khẩu (2 bước) | Đang chuẩn bị (Giai đoạn 0 hoàn tất) |
-| **Pool B** | **FR-08** | Thanh toán (Checkout) | Đang chuẩn bị (Giai đoạn 0 hoàn tất) |
-| **Pool C** | **FR-14** | Quản lý Danh mục (Category CRUD – Web Admin) | Đang chuẩn bị (Giai đoạn 0 hoàn tất) |
+| **Pool A** | **FR-03** | Quên mật khẩu & Đặt lại mật khẩu (2 bước) | Hoàn tất (15 TC × 3 trình duyệt · 3 Bug Reports `#1–#3`) |
+| **Pool B** | **FR-08** | Thanh toán (Checkout) | Hoàn tất (15 TC × 3 trình duyệt · 4 Bug Reports `#8–#11`) |
+| **Pool C** | **FR-14** | Quản lý Danh mục (Category CRUD – Web Admin) | Hoàn tất (15 TC × 3 trình duyệt · 4 Bug Reports `#4–#7`) |
 
 ---
 
@@ -27,6 +27,7 @@ _Bảng sinh tự động bởi `python tools/summary.py` từ dữ liệu `repo
 | Số Test Cases tự động hóa (Data-Driven) | 45 (`FR-03`: 15, `FR-08`: 15, `FR-14`: 15) |
 | Số lượt chạy trình duyệt chính thức (Browser Runs) | 9 / 9 |
 | Tổng lượt thực thi (Executed / Passed / Failed / Blocked) | 135 / 48 / 87 / 0 |
+| Số lượng Bug đã báo cáo (Markdown & GitHub Issues) | 11 ([bugs/README.md](./bugs/README.md)) |
 | Số commit chạm file test script (`tests/*.spec.ts`) | 13 (yêu cầu ≥ 8) |
 
 | Feature | Browser | Executed | Passed | Failed | Blocked | Report · `Run by` |

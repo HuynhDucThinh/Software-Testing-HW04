@@ -167,7 +167,7 @@ def main() -> int:
     # Build factual bug_groups.md (strictly factual, no AI bug prose)
     g_lines: list[str] = [
         f"# Gom nhóm dữ kiện Test Case Fail — {dataset['feature']}\n\n",
-        "> Chỉ liệt kê dữ kiện thất bại thực tế từ `results.json` để sinh viên tự phân tích nguyên nhân gốc và viết Bug Report (`🔒`).\n\n",
+        "> Chỉ liệt kê dữ kiện thất bại thực tế từ `results.json` để sinh viên tự phân tích nguyên nhân gốc và viết Bug Report.\n\n",
     ]
     if not fail_buckets:
         g_lines.append("_Không có Test Case nào ở trạng thái Fail._\n")

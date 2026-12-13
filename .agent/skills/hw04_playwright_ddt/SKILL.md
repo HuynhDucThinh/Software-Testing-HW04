@@ -34,7 +34,7 @@ Skill này đóng gói quy trình tự động hóa kiểm thử giao diện Web
    - Ảnh bằng chứng `attachEvidence()` phải chụp **đúng thời điểm màn hình thể hiện rõ lỗi** (trước khi submit đối với lỗi cho sửa/nhập giá trị sai trên form; tại màn hình giỏ hàng/bảng dữ liệu sau thao tác đối với lỗi không xóa/cập nhật state), không chỉ chụp một màn hình thông báo thành công chung ở cuối luồng.
    - Bắt buộc đính kèm annotation `"Quan sát thực tế"` (dữ kiện quan sát, hộp thoại, trạng thái API, URL cuối) vào mỗi TC để minh bạch hóa HTML Report.
 4. **Phân tách lỗi hạ tầng và lỗi SUT:** Chỉ `TimeoutError` hạ tầng mới chuyển sang `Blocked` qua `step()`; lỗi assertion phải báo `Fail` trung thực.
-5. **Vùng khóa cá nhân (`🔒`):** AI không chạy 9 lượt HTML report chính thức thay sinh viên, không gợi ý trước lỗi trong lúc sinh viên tự review Bước 5, không viết mô tả Bug Report / AI Critique / Gap Analysis.
+5. **Vùng khóa cá nhân:** AI không chạy 9 lượt HTML report chính thức thay sinh viên, không gợi ý trước lỗi trong lúc sinh viên tự review Bước 5, không viết mô tả Bug Report / AI Critique / Gap Analysis.
 
 ---
 
@@ -85,14 +85,14 @@ Skill này đóng gói quy trình tự động hóa kiểm thử giao diện Web
    ```
    Commit `HW04[<FR>] 3/7: sinh spec data-driven va bang assertions`.
 
-### Bước 4/7 — Chạy thử lượt đầu trên 3 trình duyệt (`🔒` SV chạy)
+### Bước 4/7 — Chạy thử lượt đầu trên 3 trình duyệt (SV chạy)
 - Sinh viên chạy thử với `HW04_OUT=tests/_demo/trial_<FR>` trên `chromium`, `firefox`, `webkit` để quan sát hành vi thực tế (đặc biệt kiểm tra sự sai khác kết quả giữa 3 trình duyệt để bắt lỗi race condition / Pass giả), ghi tóm tắt vào `features/<FR>/RUN.md`.
 
-### Bước 5/7 — Human Review & Sửa lỗi từng Commit (`🔒` SV review → mỗi lỗi sửa 1 commit `.spec.ts`)
+### Bước 5/7 — Human Review & Sửa lỗi từng Commit (SV review → mỗi lỗi sửa 1 commit `.spec.ts`)
 - Sinh viên đối chiếu `tests/<FR>.spec.ts` với bản đóng băng `appendix/ai-outputs/<FR>/step3/` và kết quả chạy thử, ghi nhận xét nguyên văn vào `features/<FR>/review_sv.md`.
 - Mỗi hạng mục chỉnh sửa trong `tests/<FR>.spec.ts` phải tách thành **1 commit riêng biệt** (`HW04[<FR>] 5/7a - sua: ...`, `5/7b`, `5/7c`...) để truy vết rõ trên Git log và tích lũy mốc ≥ 8 commits chạm `.spec.ts`.
 
-### Bước 6/7 — Chạy chính thức trên 3 trình duyệt (`🔒` SV tự chạy trên máy cá nhân)
+### Bước 6/7 — Chạy chính thức trên 3 trình duyệt (SV tự chạy trên máy cá nhân)
 Kiểm tra lần cuối dữ liệu đã được duyệt (`python .agent/skills/hw04_playwright_ddt/scripts/check_data.py --require-approved data/<FR>.json`), sau đó chạy:
 ```powershell
 npm run test:<fr>:chromium

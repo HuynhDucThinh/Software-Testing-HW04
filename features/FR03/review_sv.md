@@ -20,13 +20,13 @@ Danh sách lỗi dưới đây do **AI rà soát theo yêu cầu của sinh viê
 | 7 | `expect.poll` ở EP-TC30 đọc `validity` một lần trước vòng poll (poll vô tác dụng) | AI rà soát, SV xác nhận | Chưa thể hiện | `5/7f` |
 | 8 | EP-TC30: vì `type="text"` nên request vẫn gửi và nhận 404 — kết quả Fail đúng nhưng cần ghi nguyên nhân | AI rà soát, SV xác nhận | `RUN.md` | không sửa mã, chỉ ghi chú |
 
-## 3. Nhận xét tự soi của sinh viên 🔒
+## 3. Nhận xét tự soi của sinh viên
 
 - So sánh trước và sau khi sửa: Ở bản AI ban đầu (`a5343f1`), kết quả chạy là `2 Pass / 13 Fail`. Tuy nhiên, có đến 9 test case bị lỗi ở Bước 2 do locator `otpBanner` không xác định được phần tử, nên thực tế chưa kiểm tra được logic đặt lại mật khẩu. Sau khi chỉnh sửa qua 7 commit (`5/7a`–`5/7g`), kết quả đạt `6 Pass / 9 Fail / 0 Blocked` trên cả Chromium, Firefox và WebKit. Thời gian chạy trên Chromium cũng giảm từ `43.1s` xuống còn `18.3s`.
 - Đánh giá kết quả kiểm thử: Các kết quả Pass/Fail sau khi sửa phản ánh đúng hơn hoạt động thực tế của hệ thống. Chẳng hạn, `EP-TC09` đã gửi request lên backend để kiểm tra trường hợp nhập sai OTP, thay vì chỉ kiểm tra ở phía client như trước. Bên cạnh đó, 3 test case mật khẩu hợp lệ (`EP-TC02`, `BV-TC03`, `BV-TC06`) đều phát hiện được lỗi regex ở frontend khiến mật khẩu đúng theo đặc tả vẫn bị từ chối.
 - Khả năng đọc hiểu và bảo trì: Việc thêm annotation `"Quan sát thực tế"` giúp dễ theo dõi kết quả trên HTML Report, đặc biệt là nội dung OTP, `alert()` và trạng thái gọi API. Tuy nhiên, file `FR03.spec.ts` hiện có khá nhiều nhánh `switch (tc.inputs.flow)`, nên cần chú ý tổ chức lại code để tránh phức tạp khi triển khai các chức năng tương tự như `FR-14` và `FR-08`.
 
-## 4. Vì sao AI sai / bỏ sót 🔒
+## 4. Vì sao AI sai / bỏ sót
 
 1. **Chất lượng prompt / Agent Skill (v1)**
    - Prompt và template Skill v1 chưa mô tả đủ rõ một số yêu cầu khi viết test, chẳng hạn như phải neo regex URL bằng `^...$`, sử dụng timeout ngắn (`STATIC_DOM_TIMEOUT`) cho các phần tử tĩnh đã render xong và bắt buộc ghi annotation để thể hiện những gì quan sát được khi chạy test. Vì thiếu các ràng buộc này nên AI đã mắc các lỗi #3, #4, #5, #6.

@@ -99,6 +99,8 @@ def main() -> int:
     tot_pass = sum(r["passed"] for r in runs)
     tot_fail = sum(r["failed"] for r in runs)
     tot_block = sum(r["blocked"] for r in runs)
+    bugs_dir = repo_root / "bugs"
+    bug_count = len(list(bugs_dir.glob("BUG-*.md"))) if bugs_dir.exists() else 0
 
     block_lines = [
         "<!-- SUMMARY:BEGIN -->\n",
@@ -109,6 +111,7 @@ def main() -> int:
         f"| Số Test Cases tự động hóa (Data-Driven) | {total_automated} (`FR-03`: {tc_counts['FR03']}, `FR-08`: {tc_counts['FR08']}, `FR-14`: {tc_counts['FR14']}) |\n",
         f"| Số lượt chạy trình duyệt chính thức (Browser Runs) | {len(runs)} / 9 |\n",
         f"| Tổng lượt thực thi (Executed / Passed / Failed / Blocked) | {tot_exec} / {tot_pass} / {tot_fail} / {tot_block} |\n",
+        f"| Số lượng Bug đã báo cáo (Markdown & GitHub Issues) | {bug_count} ([bugs/README.md](./bugs/README.md)) |\n",
         f"| Số commit chạm file test script (`tests/*.spec.ts`) | {spec_commits} (yêu cầu ≥ 8) |\n",
     ]
 

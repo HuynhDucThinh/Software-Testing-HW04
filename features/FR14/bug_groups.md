@@ -1,6 +1,6 @@
 # Gom nhóm dữ kiện Test Case Fail — FR14
 
-> Chỉ liệt kê dữ kiện thất bại thực tế từ `results.json` để sinh viên tự phân tích nguyên nhân gốc và viết Bug Report (`🔒`).
+> Chỉ liệt kê dữ kiện thất bại thực tế từ `results.json` để sinh viên tự phân tích nguyên nhân gốc và viết Bug Report.
 
 ## Nhóm G1 (1 TC)
 

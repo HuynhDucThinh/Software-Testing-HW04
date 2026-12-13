@@ -33,18 +33,18 @@
 
 ---
 
-## 3. Những việc AI BỊ CẤM làm hộ (Rủi ro 0 điểm — Vùng khóa 🔒)
+## 3. Những việc AI BỊ CẤM làm hộ (Rủi ro 0 điểm)
 
-1. 🔒 **Không chạy hoặc giả mạo 9 lượt HTML Report chính thức:** Sinh viên tự chạy 9 lượt (`3 features × 3 browsers`) trên terminal của mình để sinh HTML report thật có `Run by: 23120199` kèm ISO timestamp. AI không chỉnh sửa nội dung HTML report.
-2. 🔒 **Không gợi ý trước lỗi script / edge case trong lúc sinh viên đang tự review (Bước 5):** Sinh viên tự đọc spec đối chiếu với bản đóng băng trước. Chỉ sau khi sinh viên ghi nhận xét xong và hỏi nguyên nhân, AI mới giải thích trung thực.
-3. 🔒 **Không viết hộ nội dung Bug Report:** Tiêu đề, các bước tái hiện, kết quả mong đợi/thực tế, phân tích nguyên nhân gốc và đánh giá Severity/Priority do sinh viên viết. AI chỉ được gom nhóm dữ kiện Fail từ `results.json` và kiểm tra thiếu trường.
-4. 🔒 **Không viết hộ các phần phản biện & đánh giá cá nhân:**
+1. **Không chạy hoặc giả mạo 9 lượt HTML Report chính thức:** Sinh viên tự chạy 9 lượt (`3 features × 3 browsers`) trên terminal của mình để sinh HTML report thật có `Run by: 23120199` kèm ISO timestamp. AI không chỉnh sửa nội dung HTML report.
+2. **Không gợi ý trước lỗi script / edge case trong lúc sinh viên đang tự review (Bước 5):** Sinh viên tự đọc spec đối chiếu với bản đóng băng trước. Chỉ sau khi sinh viên ghi nhận xét xong và hỏi nguyên nhân, AI mới giải thích trung thực.
+3. **Không viết hộ nội dung Bug Report:** Tiêu đề, các bước tái hiện, kết quả mong đợi/thực tế, phân tích nguyên nhân gốc và đánh giá Severity/Priority do sinh viên viết. AI chỉ được gom nhóm dữ kiện Fail từ `results.json` và kiểm tra thiếu trường.
+4. **Không viết hộ các phần phản biện & đánh giá cá nhân:**
    - Mục *Vì sao AI sai / bỏ sót* (Gap Analysis) của từng feature trong Main Report.
    - Bài *AI Critique* (200–300 từ).
    - Cột *Verdict* và *Lý do* trong *AI Audit Report* cùng bảng *Tự đánh giá điểm*.
    - *(AI chỉ được hỗ trợ kiểm tra chính tả, đếm số từ hoặc cảnh báo chỗ khẳng định quá mức so với dữ kiện).*
-5. 🔒 **Không làm thay bằng chứng xác thực cá nhân:** Giọng nói thuyết minh tiếng Việt trong 2 video demo, face-cam hoặc cửa sổ terminal chạy `whoami` & `hostname`.
-6. 🔒 **Không rò rỉ tài liệu tham khảo:** Thư mục `docs/` (chứa đề bài và bài tham khảo) luôn nằm trong `.gitignore`, tuyệt đối không đưa vào Git history hay gói `.zip` nộp bài.
+5. **Không làm thay bằng chứng xác thực cá nhân:** Giọng nói thuyết minh tiếng Việt trong 2 video demo, face-cam hoặc cửa sổ terminal chạy `whoami` & `hostname`.
+6. **Không rò rỉ tài liệu tham khảo:** Thư mục `docs/` (chứa đề bài và bài tham khảo) luôn nằm trong `.gitignore`, tuyệt đối không đưa vào Git history hay gói `.zip` nộp bài.
 
 ---
 
