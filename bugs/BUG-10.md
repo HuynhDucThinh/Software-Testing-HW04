@@ -6,7 +6,10 @@
 - **Mức độ nghiêm trọng (Severity):** `Medium`
 - **Mức độ ưu tiên (Priority):** `Medium`
 - **Thành phần:** Trang `http://localhost:5173/checkout` (`frontend-web/src/pages/Checkout.jsx`) và API `POST /api/checkout` (`backend/server.js`)
-- **Môi trường tái hiện (HW04):** Windows 11, Playwright 1.66.0 — tái hiện 3/3 trình duyệt (Chromium, Firefox, WebKit)
+- **Môi trường tái hiện (HW04):** Windows 11, Playwright 1.66.0 — tái hiện 3/3 trình duyệt:
+  - Chromium (`reports/FR08_chromium_20261213T220831/`)
+  - Firefox (`reports/FR08_firefox_20261213T220905/`)
+  - WebKit (`reports/FR08_webkit_20261213T221024/`)
 - **Yêu cầu liên quan:** `README.md` FR-07 (dòng 100) & FR-08 (dòng 105–106): giỏ hàng phải có sản phẩm đặt mua mới được tiến hành thanh toán; giả định `Q3` kế thừa từ HW02 (từ chối `4xx`, không tạo đơn hàng rỗng).
 - **Đối chiếu HW02:** Hồi quy từ `BUG-006` (nội dung kế thừa từ báo cáo HW02 của sinh viên `23120199`)
 
@@ -33,6 +36,6 @@
 - `backend/server.js` (dòng 301–313): Handler `POST /api/checkout` không kiểm tra số lượng sản phẩm trong giỏ hàng (`items` / `userCarts[userId]`) trước khi chạy `INSERT INTO orders`.
 
 ## Bằng chứng ảnh chụp (Playwright)
-![BUG-10 — Form /checkout rỗng 0 sản phẩm nhưng vẫn bật nút Xác Nhận Thanh Toán và tạo đơn 0 đồng](https://raw.githubusercontent.com/HuynhDucThinh/Software-Testing-HW04/main/bugs/evidence/FR08/FR08_BUG006_EP-TC06_empty_cart_checkout.png)
+![BUG-10 — Form /checkout rỗng 0 sản phẩm nhưng vẫn bật nút Xác Nhận Thanh Toán và tạo đơn 0 đồng](https://github.com/HuynhDucThinh/Software-Testing-HW04/blob/main/bugs/evidence/FR08/FR08_BUG006_EP-TC06_empty_cart_checkout.png?raw=true)
 
 *(Tệp ảnh local: `bugs/evidence/FR08/FR08_BUG006_EP-TC06_empty_cart_checkout.png`)*

@@ -32,6 +32,6 @@ const resetToken = Math.floor(1000 + Math.random() * 9000).toString();
 Công thức này chỉ sinh số từ `1000` đến `9999` nên OTP luôn có 4 chữ số. Nhãn `"Mã OTP (4 số)"` cũng được viết cứng ở `frontend-web/src/pages/ForgotPassword.jsx` dòng 69.
 
 ## Bằng chứng ảnh chụp (Playwright)
-![BUG-01 — OTP chỉ có 4 chữ số trên Web UI](https://raw.githubusercontent.com/HuynhDucThinh/Software-Testing-HW04/main/bugs/evidence/FR03/FR03-EP-TC01.png)
+![BUG-01 — OTP chỉ có 4 chữ số trên Web UI](https://github.com/HuynhDucThinh/Software-Testing-HW04/blob/main/bugs/evidence/FR03/FR03-EP-TC01.png?raw=true)
 
 *(Tệp ảnh local: `bugs/evidence/FR03/FR03-EP-TC01.png`)*

@@ -31,8 +31,8 @@
 - Phần `step === 2` (dòng 63–97) chỉ có hai thẻ `<input>` cho `resetToken` và `newPassword`; component không có state `confirmPassword` và không có bước so khớp trước khi gọi API.
 
 ## Bằng chứng ảnh chụp (Playwright)
-![BUG-02 — Thiếu chỉ báo bước & nút quay lại đăng nhập](https://raw.githubusercontent.com/HuynhDucThinh/Software-Testing-HW04/main/bugs/evidence/FR03/FR03-EP-TC29.png)
+![BUG-02 — Thiếu chỉ báo bước & nút quay lại đăng nhập](https://github.com/HuynhDucThinh/Software-Testing-HW04/blob/main/bugs/evidence/FR03/FR03-EP-TC29.png?raw=true)
 
-![BUG-02 — Ô Email dùng type=text không chặn HTML5](https://raw.githubusercontent.com/HuynhDucThinh/Software-Testing-HW04/main/bugs/evidence/FR03/FR03-EP-TC30.png)
+![BUG-02 — Ô Email dùng type=text không chặn HTML5](https://github.com/HuynhDucThinh/Software-Testing-HW04/blob/main/bugs/evidence/FR03/FR03-EP-TC30.png?raw=true)
 
-![BUG-02 — Form Bước 2 thiếu ô Xác nhận mật khẩu](https://raw.githubusercontent.com/HuynhDucThinh/Software-Testing-HW04/main/bugs/evidence/FR03/FR03-EP-TC31.png)
+![BUG-02 — Form Bước 2 thiếu ô Xác nhận mật khẩu](https://github.com/HuynhDucThinh/Software-Testing-HW04/blob/main/bugs/evidence/FR03/FR03-EP-TC31.png?raw=true)

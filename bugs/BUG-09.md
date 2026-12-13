@@ -6,7 +6,10 @@
 - **Mức độ nghiêm trọng (Severity):** `Major (High)`
 - **Mức độ ưu tiên (Priority):** `High`
 - **Thành phần:** Trang `/checkout` (`frontend-web/src/pages/Checkout.jsx`) và API `POST /api/checkout` (`backend/server.js`)
-- **Môi trường tái hiện (HW04):** Windows 11, Playwright 1.66.0 — tái hiện 3/3 trình duyệt (Chromium, Firefox, WebKit)
+- **Môi trường tái hiện (HW04):** Windows 11, Playwright 1.66.0 — tái hiện 3/3 trình duyệt:
+  - Chromium (`reports/FR08_chromium_20261213T220831/`)
+  - Firefox (`reports/FR08_firefox_20261213T220905/`)
+  - WebKit (`reports/FR08_webkit_20261213T221024/`)
 - **Yêu cầu liên quan:** `README.md` FR-08 (dòng 108): *"Sau thanh toán thành công, giỏ hàng được xóa"* (ràng buộc `R2` kế thừa từ HW02).
 - **Đối chiếu HW02:** Hồi quy từ `BUG-005` (nội dung kế thừa từ báo cáo HW02 của sinh viên `23120199`)
 
@@ -36,6 +39,6 @@
 - `backend/server.js` (dòng 301–313): Handler `POST /api/checkout` phía Backend cũng không có lệnh xóa `userCarts[userId] = []` sau khi chèn đơn hàng vào bảng `orders`.
 
 ## Bằng chứng ảnh chụp (Playwright)
-![BUG-09 — Trang /cart vẫn còn nguyên sản phẩm sau khi lần thanh toán thứ 1 đã thành công](https://raw.githubusercontent.com/HuynhDucThinh/Software-Testing-HW04/main/bugs/evidence/FR08/FR08_BUG005_BV-TC01_cart_not_cleared.png)
+![BUG-09 — Trang /cart vẫn còn nguyên sản phẩm sau khi lần thanh toán thứ 1 đã thành công](https://github.com/HuynhDucThinh/Software-Testing-HW04/blob/main/bugs/evidence/FR08/FR08_BUG005_BV-TC01_cart_not_cleared.png?raw=true)
 
 *(Tệp ảnh local: `bugs/evidence/FR08/FR08_BUG005_BV-TC01_cart_not_cleared.png`, `bugs/evidence/FR08/FR08_BUG005_EP-TC20_duplicate_checkout.png`)*

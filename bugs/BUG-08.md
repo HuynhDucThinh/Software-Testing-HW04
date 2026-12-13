@@ -6,7 +6,10 @@
 - **Mức độ nghiêm trọng (Severity):** `Critical` (Bảo mật & Logic nghiệp vụ — Price Tampering)
 - **Mức độ ưu tiên (Priority):** `High`
 - **Thành phần:** Trang `http://localhost:5173/checkout` (`frontend-web/src/pages/Checkout.jsx`) và API `POST /api/checkout` (`backend/server.js`)
-- **Môi trường tái hiện (HW04):** Windows 11, Playwright 1.66.0 — tái hiện 3/3 trình duyệt (Chromium, Firefox, WebKit)
+- **Môi trường tái hiện (HW04):** Windows 11, Playwright 1.66.0 — tái hiện 3/3 trình duyệt:
+  - Chromium (`reports/FR08_chromium_20261213T220831/`)
+  - Firefox (`reports/FR08_firefox_20261213T220905/`)
+  - WebKit (`reports/FR08_webkit_20261213T221024/`)
 - **Yêu cầu liên quan:** `README.md` FR-08 (dòng 105): *"Tổng tiền thanh toán được tính tự động từ giỏ hàng và không cho phép người dùng chỉnh sửa trực tiếp"*; (dòng 107): *"Backend phải tự tính lại tổng tiền; không chấp nhận giá trị total_amount do client gửi lên"*; giả định `Q2` kế thừa từ HW02.
 - **Đối chiếu HW02:** Hồi quy từ `BUG-004` (nội dung kế thừa từ báo cáo HW02 của sinh viên `23120199`)
 
@@ -40,8 +43,8 @@
 - `backend/server.js` (dòng 301–313): Handler `POST /api/checkout` lấy trực tiếp `const { total_amount, shipping_address } = req.body` chèn thẳng vào `INSERT INTO orders ...` mà không đọc lại danh sách sản phẩm hay đơn giá thực trong CSDL.
 
 ## Bằng chứng ảnh chụp (Playwright)
-![BUG-08 — Giao diện /checkout có ô input cho phép sửa trực tiếp tổng tiền thành 1 đồng (FR08-EP-TC14)](https://raw.githubusercontent.com/HuynhDucThinh/Software-Testing-HW04/main/bugs/evidence/FR08/FR08_BUG004_EP-TC14_tampered_1vnd.png)
+![BUG-08 — Giao diện /checkout có ô input cho phép sửa trực tiếp tổng tiền thành 1 đồng (FR08-EP-TC14)](https://github.com/HuynhDucThinh/Software-Testing-HW04/blob/main/bugs/evidence/FR08/FR08_BUG004_EP-TC14_tampered_1vnd.png?raw=true)
 
-![BUG-08 — Ô input type=number cho phép chỉnh sửa tổng tiền (FR08-EP-TC24)](https://raw.githubusercontent.com/HuynhDucThinh/Software-Testing-HW04/main/bugs/evidence/FR08/FR08_BUG004_EP-TC24_editable_total.png)
+![BUG-08 — Ô input type=number cho phép chỉnh sửa tổng tiền (FR08-EP-TC24)](https://github.com/HuynhDucThinh/Software-Testing-HW04/blob/main/bugs/evidence/FR08/FR08_BUG004_EP-TC24_editable_total.png?raw=true)
 
 *(Tệp ảnh local: `bugs/evidence/FR08/FR08_BUG004_EP-TC14_tampered_1vnd.png`, `bugs/evidence/FR08/FR08_BUG004_EP-TC24_editable_total.png`, `bugs/evidence/FR08/FR08_BUG004_SR-TC01_stale_price.png`)*

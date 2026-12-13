@@ -6,7 +6,10 @@
 - **Mức độ nghiêm trọng (Severity):** `Major (High)` (UI/UX & Access Control trên Route)
 - **Mức độ ưu tiên (Priority):** `High`
 - **Thành phần:** Giao diện Web `http://localhost:5173/checkout` (`frontend-web/src/pages/Checkout.jsx`, `frontend-web/src/App.jsx`) và API `POST /api/checkout` (`backend/server.js`)
-- **Môi trường tái hiện (HW04):** Windows 11, Playwright 1.66.0 — tái hiện 3/3 trình duyệt (Chromium, Firefox, WebKit)
+- **Môi trường tái hiện (HW04):** Windows 11, Playwright 1.66.0 — tái hiện 3/3 trình duyệt:
+  - Chromium (`reports/FR08_chromium_20261213T220831/`)
+  - Firefox (`reports/FR08_firefox_20261213T220905/`)
+  - WebKit (`reports/FR08_webkit_20261213T221024/`)
 - **Yêu cầu liên quan:** `README.md` FR-08 (dòng 104: chỉ người dùng đã đăng nhập mới tiến hành thanh toán được), FR-18/FR-22 & `api_specification.md` mục 4.3 (`shipping_address` bắt buộc), FR-21 (dòng 245: nút hành động tích cực màu xanh dương; dòng 246: đơn vị tiền luôn dùng ký hiệu `₫` và phân cách hàng nghìn).
 - **Đối chiếu HW02:** Hồi quy từ `BUG-008` (nội dung kế thừa từ báo cáo HW02 của sinh viên `23120199`)
 
@@ -39,8 +42,8 @@
 - `backend/server.js` (dòng 301–313): Không kiểm tra tính bắt buộc của `shipping_address` trước khi tạo đơn.
 
 ## Bằng chứng ảnh chụp (Playwright)
-![BUG-11 — Khách chưa đăng nhập vẫn mở thẳng được trang /checkout và thấy nút đặt hàng (FR08-EP-TC21)](https://raw.githubusercontent.com/HuynhDucThinh/Software-Testing-HW04/main/bugs/evidence/FR08/FR08_BUG008_EP-TC21_unauth_checkout.png)
+![BUG-11 — Khách chưa đăng nhập vẫn mở thẳng được trang /checkout và thấy nút đặt hàng (FR08-EP-TC21)](https://github.com/HuynhDucThinh/Software-Testing-HW04/blob/main/bugs/evidence/FR08/FR08_BUG008_EP-TC21_unauth_checkout.png?raw=true)
 
-![BUG-11 — Form /checkout thiếu ô địa chỉ, dùng số thô VND và nút đặt hàng màu xanh lá (FR08-EP-TC31)](https://raw.githubusercontent.com/HuynhDucThinh/Software-Testing-HW04/main/bugs/evidence/FR08/FR08_BUG008_EP-TC31_green_submit_and_currency.png)
+![BUG-11 — Form /checkout thiếu ô địa chỉ, dùng số thô VND và nút đặt hàng màu xanh lá (FR08-EP-TC31)](https://github.com/HuynhDucThinh/Software-Testing-HW04/blob/main/bugs/evidence/FR08/FR08_BUG008_EP-TC31_green_submit_and_currency.png?raw=true)
 
 *(Tệp ảnh local: `bugs/evidence/FR08/FR08_BUG008_EP-TC21_unauth_checkout.png`, `bugs/evidence/FR08/FR08_BUG008_EP-TC31_green_submit_and_currency.png`)*

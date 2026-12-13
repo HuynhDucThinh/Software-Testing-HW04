@@ -2,9 +2,9 @@
 
 | Trình duyệt | Thư mục HTML Report | Định danh `Run by` |
 |---|---|---|
-| `chromium` | `reports/FR08_chromium_20261212T214258` | `23120199 · 2026-12-12T21:42:58+07:00` |
-| `firefox` | `reports/FR08_firefox_20261212T214345` | `23120199 · 2026-12-12T21:43:45+07:00` |
-| `webkit` | `reports/FR08_webkit_20261212T214506` | `23120199 · 2026-12-12T21:45:06+07:00` |
+| `chromium` | `reports/FR08_chromium_20261213T220831` | `23120199 · 2026-12-13T22:08:31+07:00` |
+| `firefox` | `reports/FR08_firefox_20261213T220905` | `23120199 · 2026-12-13T22:09:05+07:00` |
+| `webkit` | `reports/FR08_webkit_20261213T221024` | `23120199 · 2026-12-13T22:10:24+07:00` |
 
 ## Bảng kết quả từng Test Case
 

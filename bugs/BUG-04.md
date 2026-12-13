@@ -37,6 +37,6 @@
 - `backend/server.js` (dòng 104–114, 253–282): Các route `POST`, `PUT`, `DELETE /api/categories` chỉ gắn middleware `authenticateToken` mà thiếu kiểm tra `if (req.user.role !== 'admin') return res.status(403).json({ error: 'Forbidden' });`.
 
 ## Bằng chứng ảnh chụp (Playwright)
-![BUG-04 — Tài khoản role=user mở được trang Quản lý Danh mục trên Web Admin](https://raw.githubusercontent.com/HuynhDucThinh/Software-Testing-HW04/main/bugs/evidence/FR14/FR14-EP-TC28.png)
+![BUG-04 — Tài khoản role=user mở được trang Quản lý Danh mục trên Web Admin](https://github.com/HuynhDucThinh/Software-Testing-HW04/blob/main/bugs/evidence/FR14/FR14-EP-TC28.png?raw=true)
 
 *(Tệp ảnh local: `bugs/evidence/FR14/FR14-EP-TC28.png`)*

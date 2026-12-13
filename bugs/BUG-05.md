@@ -39,8 +39,8 @@
 - `backend/database.js` (dòng 25–28): Bảng `categories` khai báo `name TEXT` không có ràng buộc `NOT NULL` hay `UNIQUE`.
 
 ## Bằng chứng ảnh chụp (Playwright)
-![BUG-05 — Web Admin tạo dòng danh mục có cột Tên trống rỗng (FR14-EP-TC31)](https://raw.githubusercontent.com/HuynhDucThinh/Software-Testing-HW04/main/bugs/evidence/FR14/FR14-EP-TC31.png)
+![BUG-05 — Web Admin tạo dòng danh mục có cột Tên trống rỗng (FR14-EP-TC31)](https://github.com/HuynhDucThinh/Software-Testing-HW04/blob/main/bugs/evidence/FR14/FR14-EP-TC31.png?raw=true)
 
-![BUG-05 — Web Admin cho phép tạo trùng danh mục Điện thoại lần 2 (FR14-EP-TC17)](https://raw.githubusercontent.com/HuynhDucThinh/Software-Testing-HW04/main/bugs/evidence/FR14/FR14-EP-TC17.png)
+![BUG-05 — Web Admin cho phép tạo trùng danh mục Điện thoại lần 2 (FR14-EP-TC17)](https://github.com/HuynhDucThinh/Software-Testing-HW04/blob/main/bugs/evidence/FR14/FR14-EP-TC17.png?raw=true)
 
 *(Tệp ảnh local: `bugs/evidence/FR14/FR14-EP-TC31.png`, `bugs/evidence/FR14/FR14-EP-TC17.png`)*

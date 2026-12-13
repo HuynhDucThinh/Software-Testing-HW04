@@ -39,8 +39,8 @@
 - `frontend-admin/src/App.jsx` (dòng 309–333): Phần thân bảng `<tbody>` chỉ gọi `categories.map(...)` mà không có nhánh điều kiện `categories.length === 0` để render Empty State (icon + thông báo hướng dẫn).
 
 ## Bằng chứng ảnh chụp (Playwright)
-![BUG-07 — Form thêm danh mục thiếu nhãn label kèm dấu sao bắt buộc (FR14-EP-TC30)](https://raw.githubusercontent.com/HuynhDucThinh/Software-Testing-HW04/main/bugs/evidence/FR14/FR14-EP-TC30.png)
+![BUG-07 — Form thêm danh mục thiếu nhãn label kèm dấu sao bắt buộc (FR14-EP-TC30)](https://github.com/HuynhDucThinh/Software-Testing-HW04/blob/main/bugs/evidence/FR14/FR14-EP-TC30.png?raw=true)
 
-![BUG-07 — Bảng trống không có Empty State khi xóa hết về 0 danh mục (FR14-OB-TC01)](https://raw.githubusercontent.com/HuynhDucThinh/Software-Testing-HW04/main/bugs/evidence/FR14/FR14-OB-TC01.png)
+![BUG-07 — Bảng trống không có Empty State khi xóa hết về 0 danh mục (FR14-OB-TC01)](https://github.com/HuynhDucThinh/Software-Testing-HW04/blob/main/bugs/evidence/FR14/FR14-OB-TC01.png?raw=true)
 
 *(Tệp ảnh local: `bugs/evidence/FR14/FR14-EP-TC30.png`, `bugs/evidence/FR14/FR14-OB-TC01.png`)*

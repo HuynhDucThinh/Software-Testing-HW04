@@ -34,13 +34,13 @@
 
 > **Trạng thái Lượt thử 1:** Đã rà soát và sửa 4 điểm ở Bước 5/7 (`features/FR08/review_sv.md`, commit `a47dc74`), khắc phục hoàn toàn lỗi Pass giả trên Chromium & WebKit ở `FR08-EP-TC20`.
 
-## Lượt chạy chính thức (Official Runs — Bước 6/7, sau commit `5/7a` `a47dc74`)
+## Lượt chạy chính thức (Official Runs — Bước 6/7, sau commit `5/7a` `a47dc74` & `5/7b` `164db11`)
 
 - **Thực thi bởi:** Sinh viên trực tiếp trên máy cá nhân (`Run by: 23120199`).
-- **Kết quả chính thức (nhất quán 100% trên cả 3 trình duyệt, 0 Blocked):**
+- **Kết quả chính thức (nhất quán 100% trên cả 3 trình duyệt, 0 Blocked, bộ ảnh bằng chứng không trùng lặp):**
 
 | Trình duyệt | Thư mục HTML Report chính thức | Định danh `Run by` | Pass | Fail | Blocked | Thời gian | Dung lượng |
 |---|---|---|---:|---:|---:|---:|---:|
-| `chromium` | `reports/FR08_chromium_20261212T214258/` | `23120199 · 2026-12-12T21:42:58+07:00` | 4 | 11 | 0 | 22.8s | 1.57 MB |
-| `firefox` | `reports/FR08_firefox_20261212T214345/` | `23120199 · 2026-12-12T21:43:45+07:00` | 4 | 11 | 0 | 60.6s | 1.59 MB |
-| `webkit` | `reports/FR08_webkit_20261212T214506/` | `23120199 · 2026-12-12T21:45:06+07:00` | 4 | 11 | 0 | 20.0s | 2.70 MB |
+| `chromium` | `reports/FR08_chromium_20261213T220831/` | `23120199 · 2026-12-13T22:08:31+07:00` | 4 | 11 | 0 | 16.4s | 1.70 MB |
+| `firefox` | `reports/FR08_firefox_20261213T220905/` | `23120199 · 2026-12-13T22:09:05+07:00` | 4 | 11 | 0 | 59.3s | 1.74 MB |
+| `webkit` | `reports/FR08_webkit_20261213T221024/` | `23120199 · 2026-12-13T22:10:24+07:00` | 4 | 11 | 0 | 21.9s | 3.01 MB |

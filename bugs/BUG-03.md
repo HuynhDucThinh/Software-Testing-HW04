@@ -60,6 +60,6 @@
 
 ## Bằng chứng ảnh chụp (Playwright)
 
-![BUG-03 — Regex mật khẩu frontend chặn mật khẩu hợp lệ Abcdef1!](https://raw.githubusercontent.com/HuynhDucThinh/Software-Testing-HW04/main/bugs/evidence/FR03/FR03-BV-TC03.png)
+![BUG-03 — Regex mật khẩu frontend chặn mật khẩu hợp lệ Abcdef1!](https://github.com/HuynhDucThinh/Software-Testing-HW04/blob/main/bugs/evidence/FR03/FR03-BV-TC03.png?raw=true)
 
 *(Tệp ảnh local: `bugs/evidence/FR03/FR03-BV-TC03.png`)*

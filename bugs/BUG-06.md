@@ -36,6 +36,6 @@
 - `backend/database.js` (dòng 66–73): Bảng `products` khai báo cột `category_id INTEGER` nhưng không khai báo ràng buộc khóa ngoại `FOREIGN KEY (category_id) REFERENCES categories(id)` và không bật `PRAGMA foreign_keys = ON`.
 
 ## Bằng chứng ảnh chụp (Playwright)
-![BUG-06 — Danh mục #1 Điện thoại bị xóa mất dù đang có 2 sản phẩm tham chiếu](https://raw.githubusercontent.com/HuynhDucThinh/Software-Testing-HW04/main/bugs/evidence/FR14/FR14-EP-TC23.png)
+![BUG-06 — Danh mục #1 Điện thoại bị xóa mất dù đang có 2 sản phẩm tham chiếu](https://github.com/HuynhDucThinh/Software-Testing-HW04/blob/main/bugs/evidence/FR14/FR14-EP-TC23.png?raw=true)
 
 *(Tệp ảnh local: `bugs/evidence/FR14/FR14-EP-TC23.png`)*
